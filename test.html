@@ -280,6 +280,8 @@ main input,main select,main textarea{font-size:16px}
 #mdtabs::before{content:"Vyer"}
 #mdsel::before{content:"Enhet och år"}
 #mdact::before{content:"Verktyg"}
+.scroll{max-height:none!important}
+.scroll:has(>.daytbl){overflow:visible!important}
 .daytbl,.daytbl tbody{display:block;width:100%}
 .daytbl thead{display:none}
 .daytbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
