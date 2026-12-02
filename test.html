@@ -580,7 +580,7 @@ function supSync(){
 }
 
 var db=null, canWrite=true, E={}, M={}, pending={}, S=clone(DEFAULTS), settingsExists=false;
-var V={view:'day',m:(new Date().getFullYear()===YEAR?new Date().getMonth():0)};
+var V={view:'dash',m:(new Date().getFullYear()===YEAR?new Date().getMonth():0)};
 var VIEWS=[['dash','Översikt'],['day','Dag för dag'],['food','Inköp'],['waste','Waste & P-Mat'],['tfc','Teoretisk foodcost'],['pl','Resultat'],['over','Årsöversikt'],['set','Inställningar']];
 
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -6610,6 +6610,17 @@ function i18nSet(){
     i18nApply();
   }else if(I18.obs){I18.obs.disconnect();I18.obs=null;}
 }
+function unitPick(){
+  var skip=false;try{skip=sessionStorage.getItem('skipPick')==='1';sessionStorage.removeItem('skipPick');}catch(x){}
+  if(skip||G.units<2||document.getElementById('unitpick'))return;
+  var nm={1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'},uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];
+  var o=document.createElement('div');o.id='unitpick';
+  o.style.cssText='position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#3a3b35 0%,#282925 55%,#1c1d1a 100%);padding:20px;box-sizing:border-box;overflow:auto';
+  var h='<div style="width:min(420px,100%);color:#fff;font-family:var(--f-body)"><div style="font:800 clamp(26px,7vw,34px)/1.1 var(--f-body);margin:0 0 8px">Välj enhet</div><div style="color:#cf9d71;margin:0 0 24px;font-size:14px">Vilken restaurang vill du jobba i?</div>';
+  for(var n=1;n<=G.units&&n<=5;n++){var gi=G.info['u'+n]||{};h+='<button type="button" data-pu="'+n+'" style="display:block;width:100%;text-align:left;margin:0 0 14px;padding:20px 22px;border:0;border-left:8px solid '+uc[(n-1)%uc.length]+';border-radius:8px;background:#fff;color:#282925;font:800 19px var(--f-body);cursor:pointer;min-height:64px">'+esc(nm[n]||[gi.name,gi.city].filter(Boolean).join(' ')||('Enhet '+n))+'</button>';}
+  o.innerHTML=h+'</div>';document.body.appendChild(o);
+  o.addEventListener('click',function(e){var b=e.target.closest('button[data-pu]');if(!b)return;var n=parseInt(b.dataset.pu,10);V.view='dash';if(n!==UNIT)unitSwitch(n);else{renderChrome();renderView();}o.remove();window.scrollTo(0,0);});
+}
 function unitReset(){
   M={};E={};S=clone(DEFAULTS);settingsExists=false;pending={};hasPending={};lastWrite={};
   TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};
@@ -6897,7 +6908,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   var el=e.target;if(!el||!el.dataset)return;
   if(el.id==='unitsel'){unitSwitch(parseInt(el.value,10)||1);return;}
-  if(el.id==='yearsel'){try{localStorage.setItem('yearSel',el.value);}catch(x){}location.reload();return;}
+  if(el.id==='yearsel'){try{localStorage.setItem('yearSel',el.value);sessionStorage.setItem('skipPick','1');}catch(x){}location.reload();return;}
   var g=el.dataset.g;if(!g)return;
   if(g==='lang'){G.lang=el.value==='en'?'en':'sv';try{localStorage.setItem('langSel',G.lang);}catch(x){}gSave();renderChrome();renderView();i18nSet();return;}
   if(g==='units'){G.units=Math.max(1,Math.min(5,parseInt(el.value,10)||1));gSave();if(UNIT>G.units){unitSwitch(1);}else{renderChrome();}return;}
@@ -6951,6 +6962,7 @@ renderView();
     if(snap.exists){var d=clone(snap.data());G.units=Math.max(1,Math.min(5,parseInt(d.units,10)||1));G.info=d.info||{};if(d.lang==='en'||d.lang==='sv'){G.lang=d.lang;try{localStorage.setItem('langSel',G.lang);}catch(x){}}}
     if(UNIT>G.units){unitSwitch(1);}
     renderChrome();
+    if(!window._unitPicked){window._unitPicked=1;unitPick();}
     if(G.lang!==oldL){renderView();}
     i18nSet();
   },function(er){console.error(er);});
