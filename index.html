@@ -305,15 +305,15 @@ input,select,textarea{border-radius:8px}
     if(/network/.test(c))return 'Ingen nätverksanslutning.';
     return 'Inloggningen misslyckades ('+(c||'okänt fel')+').';}
   document.getElementById('authform').addEventListener('submit',function(ev){
-    ev.preventDefault();msg.style.color='#9a1d2b';msg.textContent='';
+    ev.preventDefault();msg.style.color='#ffb3ba';msg.textContent='';
     auth.signInWithEmailAndPassword(document.getElementById('authem').value.trim(),document.getElementById('authpw').value)
       .catch(function(e){msg.textContent=errTxt(e);});
   });
   document.getElementById('authreset').addEventListener('click',function(){
     var em=document.getElementById('authem').value.trim();
-    if(!em){msg.style.color='#9a1d2b';msg.textContent='Skriv din e-post först.';return;}
-    auth.sendPasswordResetEmail(em).then(function(){msg.style.color='#17622e';msg.textContent='Om adressen finns skickas en återställningslänk.';})
-      .catch(function(e){msg.style.color='#9a1d2b';msg.textContent=errTxt(e);});
+    if(!em){msg.style.color='#ffb3ba';msg.textContent='Skriv din e-post först.';return;}
+    auth.sendPasswordResetEmail(em).then(function(){msg.style.color='#9be3a8';msg.textContent='Om adressen finns skickas en återställningslänk.';})
+      .catch(function(e){msg.style.color='#ffb3ba';msg.textContent=errTxt(e);});
   });
   auth.onAuthStateChanged(function(u){
     if(u){
@@ -389,7 +389,6 @@ input,select,textarea{border-radius:8px}
 })();
 </script>
 <!-- ===== slut Firebase-lager ===== -->
-
 <script>
 (function(){
 'use strict';
