@@ -324,6 +324,7 @@ main input,main select,main textarea{font-size:16px}
 }
 #mbnav{display:none}
 @media(max-width:760px){
+#livest{bottom:78px!important;right:10px!important}
 body{padding-bottom:88px!important}
 #hbg{display:none!important}
 header.top{padding-block:6px 4px!important;margin-bottom:4px}
@@ -6645,13 +6646,112 @@ function unitPick(){
   o.innerHTML=h+'</div>';document.body.appendChild(o);
   o.addEventListener('click',function(e){var b=e.target.closest('button[data-pu]');if(!b)return;var n=parseInt(b.dataset.pu,10);V.view='dash';if(n!==UNIT)unitSwitch(n);else{renderChrome();renderView();}o.remove();window.scrollTo(0,0);});
 }
+
+// ---------- live: Baemingo (försäljning) + Personalkollen (timmar) via ops-data-workern ----------
+var LIVE={url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null};
+function liveOK(){try{return !!(window.firebase&&firebase.auth&&firebase.auth().currentUser);}catch(x){return false;}}
+function liveCall(b){
+  return firebase.auth().currentUser.getIdToken().then(function(tok){
+    return fetch(LIVE.url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(b)});
+  }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();});
+}
+function liveDate(off){return new Date(Date.now()-off*86400000).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});}
+function liveStatus(t,err){
+  var e=document.getElementById('livest');
+  if(!e){e=document.createElement('button');e.id='livest';e.type='button';e.title='Hämta från Baemingo och Personalkollen nu';
+    e.style.cssText='position:fixed;right:12px;bottom:10px;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:600 11.5px var(--f-body);color:var(--muted);box-shadow:0 2px 8px rgba(0,0,0,.08)';
+    e.onclick=function(){liveSync(true);};document.body.appendChild(e);}
+  e.textContent=t;e.style.color=err?'#b3261e':'var(--muted)';
+}
+function livePages(u,path,query){
+  var all=[],cursor=null,n=0;
+  function page(){
+    var q={};Object.keys(query||{}).forEach(function(k){q[k]=query[k];});if(cursor)q.cursor=cursor;
+    return liveCall({kind:'pk',unit:u,path:path,query:q}).then(function(j){
+      (j.results||[]).forEach(function(x){all.push(x);});
+      var m=j.next&&/[?&]cursor=([^&]+)/.exec(j.next);
+      if(m&&++n<12){cursor=decodeURIComponent(m[1]);return page();}
+      return all;
+    });
+  }
+  return page();
+}
+function liveNames(map){
+  var dl=document.getElementById('exnames');if(!dl){dl=document.createElement('datalist');dl.id='exnames';document.body.appendChild(dl);}
+  dl.innerHTML=Object.keys(map).map(function(k){return map[k];}).filter(Boolean).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join('');
+}
+function liveStaff(u){
+  if(LIVE.staff[u]){liveNames(LIVE.staff[u]);return Promise.resolve(LIVE.staff[u]);}
+  return livePages(u,'staffs',{}).then(function(list){
+    var map={};list.forEach(function(x){map[String(x.id)]=((x.first_name||'')+' '+(x.last_name||'')).trim();});
+    LIVE.staff[u]=map;liveNames(map);return map;
+  });
+}
+function liveSet(ds,field,v){
+  var m=parseInt(ds.slice(5,7),10)-1,d=parseInt(ds.slice(8,10),10),id=mid(m),k='d'+(d<10?'0':'')+d+'.'+field;
+  if(!M[id])M[id]={};
+  var cur=getPath(M[id],k);
+  if(cur!=null&&Math.abs(cur-v)<(field==='hrs'?0.005:0.5))return false;
+  setPath(M[id],k,v);
+  writeDoc('months/'+id,id,patchOf(k,v),function(){return clone(M[id]);});
+  return true;
+}
+function liveSync(force){
+  if(!liveOK()||!db||!canWrite)return;
+  if(LIVE.busy){LIVE.again=true;return;}
+  LIVE.busy=true;LIVE.again=false;
+  var u=UNIT,yr=YEAR,today=liveDate(0),errs=[],changed=0,days=[];
+  for(var i=0;i<=7;i++){var ds=liveDate(i);if(+ds.slice(0,4)===yr)days.push(ds);}
+  if(!days.length){LIVE.busy=false;return;}
+  liveStatus('Hämtar från Baemingo och Personalkollen…');
+  var excl=exList().map(function(x){return x.toLowerCase();});
+  var chain=liveStaff(u).catch(function(){errs.push('personalen');return {};}).then(function(staff){
+    return livePages(u,'logged-times',{start__gte:days[days.length-1],start__lt:liveDate(-1)}).then(function(list){
+      var sum={};days.forEach(function(d){sum[d]=0;});
+      list.forEach(function(x){
+        if(x.is_canceled||!x.start)return;
+        var d=String(x.start).slice(0,10);if(!(d in sum))return;
+        var sid=(/staffs\/(\d+)/.exec(String(x.staff||''))||[])[1],nm=(staff[sid]||'').toLowerCase();
+        if(nm&&excl.indexOf(nm)>=0)return;
+        var sec=x.work_time;
+        if(sec==null&&x.real_start&&!x.stop)sec=Math.max(0,(Date.now()-new Date(x.real_start).getTime())/1000-(x.breaks_duration||0));
+        sum[d]+=(+sec||0);
+      });
+      if(u!==UNIT)return;
+      days.forEach(function(d){var h=Math.round(sum[d]/36)/100;var m=parseInt(d.slice(5,7),10)-1,dd=parseInt(d.slice(8,10),10),ex=getPath(M[mid(m)]||{},'d'+(dd<10?'0':'')+dd+'.hrs');if(h>0||ex!=null){if(liveSet(d,'hrs',h))changed++;}});
+    });
+  }).catch(function(){errs.push('Personalkollen');});
+  days.forEach(function(d){
+    chain=chain.then(function(){
+      if(u!==UNIT)return;
+      var key=u+d;if(!force&&LIVE.seen[key]&&d!==today&&d!==liveDate(1))return;
+      return liveCall({kind:'baemingo',unit:u,date:d}).then(function(j){
+        LIVE.seen[key]=1;if(u!==UNIT)return;
+        var m=parseInt(d.slice(5,7),10)-1,dd=parseInt(d.slice(8,10),10),ex=getPath(M[mid(m)]||{},'d'+(dd<10?'0':'')+dd+'.act');
+        if((j.orders>0||ex!=null)&&j.orders>0){if(liveSet(d,'act',Math.round(j.net)))changed++;}
+      }).catch(function(){if(errs.indexOf('Baemingo')<0)errs.push('Baemingo');});
+    });
+  });
+  chain.then(function(){
+    LIVE.busy=false;
+    if(changed){var f=document.activeElement;if(!(f&&f.closest&&f.closest('#view')&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))refresh();else setTimeout(function(){refresh();},3000);}
+    var t=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
+    liveStatus(errs.length?('Live: kunde inte hämta '+errs.join(' och ')):('Live · uppdaterad '+t),!!errs.length);
+    if(LIVE.again)setTimeout(function(){liveSync();},500);
+  });
+}
+function liveInit(){
+  if(LIVE.timer||!liveOK())return;
+  LIVE.timer=setInterval(function(){if(document.visibilityState==='visible')liveSync();},300000);
+  setTimeout(function(){liveSync();},2500);
+}
 function unitReset(){
   M={};E={};S=clone(DEFAULTS);settingsExists=false;pending={};hasPending={};lastWrite={};
   TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};
 }
 function unitSwitch(n){
   if(n===UNIT)return;UNIT=n;try{localStorage.setItem('unitSel',String(n));}catch(x){}
-  unitReset();unitKeysSync();renderChrome();if(db)startUnit();renderView();i18nSet();
+  unitReset();unitKeysSync();renderChrome();if(db)startUnit();renderView();i18nSet();setTimeout(function(){liveSync();},1200);
 }
 function fcParse(str,def){
   var t=String(str==null?'':str).trim();if(!t)t=def||'';
@@ -6680,7 +6780,7 @@ function htmlOther(){
    +'<label>Enheter</label><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0;width:100%;max-width:520px"><button type="button" class="btn alt" id="unitcurtain" aria-expanded="'+(UNITOPEN?'true':'false')+'" style="text-align:left;display:flex;justify-content:space-between;gap:12px"><span>'+esc((gInfo().name?gInfo().name:'Enhet '+UNIT))+'</span><span id="unitarrow">'+(UNITOPEN?'▴':'▾')+'</span></button><div id="unitlist" style="overflow:hidden;transition:max-height .3s ease,opacity .3s ease;max-height:'+(UNITOPEN?'600px':'0')+';opacity:'+(UNITOPEN?'1':'0')+'"><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:2px 0">'+[1,2,3,4,5].slice(0,G.units).map(function(n){var i=G.info['u'+n]||{};return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:nowrap;width:100%"><button type="button" class="btn'+(n===UNIT?'':' alt')+'" data-unitgo="'+n+'" style="flex:1 1 auto;min-width:200px;text-align:left"'+(n===UNIT?' aria-current="true"':'')+'>'+esc((i.name?i.name:'Enhet '+n)+(i.city?' · '+i.city:''))+(n===UNIT?' ✓':'')+'</button><button type="button" class="btn alt" data-unitdel="'+n+'"'+((!canWrite||n===1||n!==G.units)?' disabled title="'+(n===1?'Första enheten kan inte raderas':'Radera de senare enheterna först')+'"':'')+' style="color:#b3261e;white-space:nowrap;flex:0 0 auto">Radera enhet</button></div>';}).join('')+(G.units<5?'<button type="button" class="btn alt" data-unitadd="1" style="min-width:220px;margin-top:6px"'+dis+'>+ Lägg till ny enhet</button>':'<span class="tfnote">Max 5 enheter.</span>')+'</div>'+'</div>'+'</div>'
    +'<label>Valuta</label><select data-sset="currency" data-noi18n="1"'+dis+'>'+opt('SEK','SEK (kr)',S.currency)+opt('EUR','EUR (€)',S.currency)+opt('USD','USD ($)',S.currency)+'</select>'
    +'<label>Måttenhet</label><select data-sset="measure"'+dis+'>'+opt('metric','Metriskt (kg, g, l)',S.measure)+opt('us','Amerikanskt (lb, oz, fl oz)',S.measure)+'</select>'
-   +'<label>Exkludera från stämplade timmar</label><span style="display:block;min-width:0"><span id="exchips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></span><input id="exin" class="t" autocomplete="off" placeholder="Skriv ett namn och tryck Enter"'+dis+'><span class="note" style="display:block;margin:4px 0 0">Personer här räknas inte med när stämplade timmar hämtas från Personalkollen. Tryck Enter för att lägga till fler. Sparas per enhet.</span></span>'
+   +'<label>Exkludera från stämplade timmar</label><span style="display:block;min-width:0"><span id="exchips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></span><input id="exin" class="t" list="exnames" autocomplete="off" placeholder="Skriv ett namn och tryck Enter"'+dis+'><span class="note" style="display:block;margin:4px 0 0">Personer här räknas inte med när stämplade timmar hämtas från Personalkollen. Tryck Enter för att lägga till fler. Sparas per enhet.</span></span>'
    +'</div>'
    +'<p class="note">Flera enheter: välj enhet i rullgardinen uppe till höger. Varje enhet har egna siffror och inställningar. Namn, stad och logotyp sparas per enhet. Valuta och måttenhet byter bara visningen, inga belopp eller mängder räknas om. Språket gäller hela programmet; text som översätts för första gången kan ta någon sekund.</p></div></div>';
 }
@@ -6992,6 +7092,7 @@ renderView();
     i18nSet();
   },function(er){console.error(er);});
   startUnit();
+  var _lw=0,_li=setInterval(function(){if(liveOK()){clearInterval(_li);liveInit();}else if(++_lw>40)clearInterval(_li);},500);
 })();
 })();
 </script>
