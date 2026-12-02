@@ -525,6 +525,15 @@ thead th{font-weight:600;letter-spacing:.02em}
   #mdact #moremenu .btn{background:var(--surface);box-shadow:var(--shadow);text-align:center}
   #mdact #chbtn{width:100%}
 }
+/* mjukare tabeller så alla flikar matchar översikten */
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--plan:#fffcee;--actual:#f3f7fc;--sat:#fffaf0;--sun:#fff4e0}}
+:root[data-theme="light"]{--plan:#fffcee;--actual:#f3f7fc;--sat:#fffaf0;--sun:#fff4e0}
+td.pos{background:color-mix(in srgb,var(--good-ink) 8%,transparent)}td.neg{background:color-mix(in srgb,var(--bad-ink) 8%,transparent)}
+th{background:#f4f7f8;color:var(--muted);font-weight:600}
+.panel .scroll{border-radius:0 0 12px 12px}
+tbody tr:hover td:not(.pos):not(.neg){background-color:#f6f9fa}
+.panel>h2,.panel>.hd{letter-spacing:.06em}
+
 
 </style>
 
