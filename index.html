@@ -6486,6 +6486,7 @@ function exChips(){
 function exSetList(l){
   if(!db||!canWrite)return;var v=l.join('; ');S.exclStaff=v;
   writeDoc('settings/main','settings',patchOf('exclStaff',v),function(){return clone(S);});exChips();
+  clearTimeout(window._exT);window._exT=setTimeout(function(){try{liveSync(true);}catch(e){}},700);
 }
 function exAdd(inp){
   var t=(inp.value||'').trim().replace(/;+$/,'');if(!t)return true;
