@@ -458,7 +458,7 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xspark polygon{fill:rgba(27,138,74,.10)}.xspark polyline{fill:none;stroke:rgba(27,138,74,.55);stroke-width:2;vector-effect:non-scaling-stroke}
 .d-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:16px;margin-bottom:16px}
 .d-k{background:var(--surface);padding:16px 18px 15px;min-width:0}
-.d-k .l{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.d-k .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;font-size:12.5px;font-weight:500;color:var(--muted)}
 .d-k .xtg{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--head);border-radius:99px;padding:1px 8px;white-space:nowrap}
 .d-k .v{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:8px 0 8px;white-space:nowrap}
 .d-k .v .xar{font-size:16px;font-weight:700}.xar.pos{color:var(--ok)}.xar.neg{color:var(--bad)}
@@ -2685,7 +2685,7 @@ function htmlDash(){
     var dt=days[idx],isT=dt.toDateString()===t.toDateString(),isAct=r.act!=null,v=isAct?r.act:(r.fc||r.plan||null);
     var cmp=(v!=null&&r.py)?v/r.py-1:null,tone=!isAct?'':(cmp==null?'n':(cmp>=compGoal()?'g':'r'));
     var dev=isAct&&r.py?r.act/r.py-1:null,tdv=(r.hrs!=null&&r.tgt!=null)?r.hrs-r.tgt:null;
-    cbars+='<div class="dc'+(isT?' today':'')+'"'+(dt.getFullYear()===YEAR?' data-dy="'+dt.getMonth()+','+dt.getDate()+'" title="Tryck för att fylla i utfall"':'')+'>'
+    cbars+='<div class="xdc'+(isT?' xtoday':'')+'"'+(dt.getFullYear()===YEAR?' data-dy="'+dt.getMonth()+','+dt.getDate()+'" title="Tryck för att fylla i utfall"':'')+'>'
      +'<div class="xdv">'+(v!=null?nf(v):'–')+'</div><div class="xdn">'+(isAct?'utfall':(r.fc!=null?'trend':(r.plan?'plan':'')))+'</div>'
      +'<div class="xplot" style="height:'+H+'px">'+(v!=null?'<div class="xbar '+(isAct?'xact x'+tone:'xfc')+'" style="height:'+hgt(v)+'px"></div>':'')
      +(r.plan?'<div class="xpl" title="Plan" style="bottom:'+hgt(r.plan)+'px"></div>':'')
