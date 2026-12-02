@@ -238,13 +238,13 @@ input,select,textarea{border-radius:8px}
 .bar{height:5px;background:var(--sub)}
 .bar>b{background:var(--teal-2)}
 #chpanel,#revp,#revw .rvwb{border-radius:14px}
-.form input[data-g]{width:150px}.form select{width:150px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 8px;font:13px var(--f-body)}header.top{justify-content:flex-start}#unitbox{margin-left:auto}#rname{font-size:13px;font-weight:500;color:var(--muted)}
+.form input[data-g]{width:150px}.form select{width:150px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 8px;font:13px var(--f-body)}header.top{justify-content:flex-start}#unitbox{margin-left:auto}#rname{font-size:13px;font-weight:500;color:var(--muted)}#unitnow{display:block;width:fit-content;margin-top:8px;padding:6px 16px;border-radius:999px;font:700 16px var(--f-body);letter-spacing:.04em;color:#fff}#unitnow[hidden]{display:none}
 ::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--teal-2) 30%,transparent);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 </style>
 
 <div class="wrap">
   <header class="top">
-    <h1><img id="rlogo" alt="" hidden style="height:34px;max-width:140px;object-fit:contain;vertical-align:middle;margin-right:12px">OPS Navigator Pro <small>2026</small><small id="rname"></small></h1>
+    <h1><img id="rlogo" alt="" hidden style="height:34px;max-width:140px;object-fit:contain;vertical-align:middle;margin-right:12px">OPS Navigator Pro <small>2026</small><small id="rname"></small><span id="unitnow" hidden></span></h1>
     <div id="unitbox"></div>
     <div class="sync" id="sync" role="status"><i></i><span>Ansluter…</span></div>
   </header>
@@ -2067,6 +2067,7 @@ function renderChrome(){
   var ub=$('#unitbox');if(ub){ub.innerHTML=G.units>1?'<select id="unitsel" aria-label="Enhet" style="font:600 13px var(--f-body);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--hd)">'+[1,2,3,4,5].slice(0,G.units).map(function(n){var i=G.info['u'+n]||{};return '<option value="'+n+'"'+(n===UNIT?' selected':'')+'>'+esc((i.name?i.name:'Enhet '+n)+(i.city?' · '+i.city:''))+'</option>';}).join('')+'</select>':'';}
   var lg=$('#rlogo'),li=(G.info['u'+UNIT]||{}).logo;if(lg){if(li){lg.src=li;lg.hidden=false;}else{lg.removeAttribute('src');lg.hidden=true;}}
   var rn=$('#rname');if(rn){var gi=G.info['u'+UNIT]||{};rn.textContent=[gi.name,gi.city].filter(Boolean).join(' · ');rn.style.marginLeft='10px';}
+  var un=$('#unitnow');if(un){if(G.units>1){var uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];var gu=G.info['u'+UNIT]||{};un.textContent=({1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'})[UNIT]||[gu.name,gu.city].filter(Boolean).join(' ')||'Enhet '+UNIT;un.style.background=uc[(UNIT-1)%uc.length];un.hidden=false;}else{un.hidden=true;}}
   $('#months').innerHTML=MONTHS.map(function(n,i){return '<button data-m="'+i+'" aria-pressed="'+(V.m===i)+'">'+n.slice(0,3)+'</button>';}).join('');
 }
 // Sorterbara kolumner i foodcost-tabeller (klick på rubrik: högst först, klick igen: lägst först)
