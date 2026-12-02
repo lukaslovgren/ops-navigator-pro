@@ -3924,7 +3924,8 @@ function tfSalesView(C){
     return '<tr data-rk="sales" data-rhay="'+esc(sh)+'"'+(sq&&sh.indexOf(tfNorm(sq))<0?' style="display:none"':'')+'><td>'+esc(it.n)+'</td><td class="n">'+nf(it.qty,it.qty%1?2:0)+'</td><td class="n">'+nf(tfSalesOf(it))+'</td><td><select data-tfk="map:'+i+'"'+(canWrite?'':' disabled')+'><option value="">— koppla till recept rätt —</option><option value="-"'+(r.id==='-'?' selected':'')+'>Ej råvaruförsäljning (utesluts)</option>'+dishes.map(function(d){return '<option value="'+d.id+'"'+(r.id===d.id?' selected':'')+'>'+esc(d.n)+'</option>';}).join('')+'<optgroup label="Inköpta råvaror (såld direkt)">'+tfSortN(TF.lib.ing).map(function(x){return '<option value="i:'+x.id+'"'+(r.id==='i:'+x.id?' selected':'')+'>'+esc(x.n)+'</option>';}).join('')+'</optgroup></select></td><td>'+flag+(r.st==='inc'?' <span class="tfnote">'+esc(tfErrTxt(r.err))+'</span>':'')+'</td><td class="n">'+(r.cost!=null?nk(r.cost):'')+'</td><td class="n">'+(r.cost!=null?nk(r.cost*it.qty):'')+'</td></tr>';
   }).join('');
   var tot='<p class="tfnote">'+R.n+' produkter inlästa för '+MONTHS[V.m].toLowerCase()+'. '+(R.nUn?'<b>'+R.nUn+' saknar recept</b> ('+nf(R.unNet)+' kr) och räknas inte som noll i kostnaden. ':'')+(R.nInc?'<b>'+R.nInc+' har ofullständigt recept</b>. ':'')+'</p>'+(R.nUn?'<button class="btn" data-tfa="mkdishall" style="margin:0 8px 8px 0"'+(canWrite?'':' disabled')+'>Skapa recept för alla som saknas ('+R.nUn+')</button>':'');
-  return '<div class="panel"><h2>Läs in</h2><div class="body"><p class="tfnote" style="margin-top:0">Läs in försäljningsrapporten (Excel) för <b>'+MONTHS[V.m].toLowerCase()+' '+YEAR+'</b>, månaden som är vald ovan. Läser du in igen ersätts månadens försäljning.</p><label class="btn" style="cursor:pointer">Läs in<input type="file" data-tff="sales" accept=".xlsx,.csv,.txt,.tsv" hidden></label></div></div>'
+  var lv=TF.sales[ym]&&TF.sales[ym].live,lvT=lv?new Date(lv).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'}):'';
+  return '<div class="panel"><h2>Läs in</h2><div class="body">'+(lv?'<p style="margin-top:0"><b>Läses in automatiskt varje dag från Baemingo.</b> Senast uppdaterad '+lvT+' ('+(((TF.live||{})[ym]&&Object.keys(TF.live[ym]).length)||0)+' dagar i '+MONTHS[V.m].toLowerCase()+'). Du behöver inte ladda upp någon rapport.</p>':'')+'<p class="tfnote" style="margin-top:0">'+(lv?'Vill du ändå ersätta med en rapport (t.ex. vid månadsslut) kan du läsa in den här. Då slutar automatiken uppdatera månaden. ':'')+'Läs in försäljningsrapporten (Excel) för <b>'+MONTHS[V.m].toLowerCase()+' '+YEAR+'</b>, månaden som är vald ovan. Läser du in igen ersätts månadens försäljning.</p><label class="btn" style="cursor:pointer">Läs in<input type="file" data-tff="sales" accept=".xlsx,.csv,.txt,.tsv" hidden></label></div></div>'
    +'<div class="panel"><h2>Försäljning '+MONTHS[V.m].toLowerCase()+'</h2>'+(R.n?'<div class="body" style="padding-bottom:0"><input id="rcq_sales" class="sbox" type="search" placeholder="Sök produkt" value="'+esc((TV.rq||{}).sales||'')+'" style="width:380px;max-width:100%"> <button type="button" class="btn '+(TV.sOnlyUn?'':'alt')+'" data-tfa="sonly" style="margin-left:6px">'+(TV.sOnlyUn?'✓ ':'')+'Visa endast ej kopplade produkter</button> <span class="tfnote" id="rcqn_sales"></span></div><div class="scroll"><table class="tf"><thead><tr><th class="l">'+sCh('n','Produkt')+'</th><th>'+sCh('qty','Antal')+'</th><th>'+sCh('net','Netto (kr)')+'</th><th class="l">Koppling</th><th class="l"><button type="button" data-tfa="ssort" title="Sortera: ej kopplade först, kopplade först, ursprunglig ordning" style="all:unset;cursor:pointer;font-weight:inherit;text-transform:inherit;letter-spacing:inherit">Status '+(TV.sSort==='unm'?'▲ ej kopplade först':TV.sSort==='ok'?'▼ kopplade först':'↕')+'</button></th><th>'+sCh('cost','Kostnad/port.')+'</th><th>'+sCh('tc','Teoretisk kostnad')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="body">'+tot+'<button class="btn alt" data-tfa="clearsales"'+(canWrite?'':' disabled')+'>Rensa månadens försäljning</button></div>':'<div class="body tfnote">Ingen försäljning inläst för månaden.</div>')+'</div>'+tfRecModal(C);
 }
 
@@ -6649,7 +6650,7 @@ function unitPick(){
 }
 
 // ---------- live: Baemingo (försäljning) + Personalkollen (timmar) via ops-data-workern ----------
-var LIVE={url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null,ready:{},wait:0};
+var LIVE={url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null,ready:{},tready:{},wait:0,ibusy:false};
 function liveOK(){try{return !!(window.firebase&&firebase.auth&&firebase.auth().currentUser);}catch(x){return false;}}
 function liveCall(b){
   return firebase.auth().currentUser.getIdToken().then(function(tok){
@@ -6741,6 +6742,7 @@ function liveSync(force){
     var t=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
     liveStatus(errs.length?('Live: kunde inte hämta '+errs.join(' och ')):('Live · uppdaterad '+t),!!errs.length);
     if(LIVE.again)setTimeout(function(){liveSync();},500);
+    try{liveItems();}catch(e){}
   });
 }
 function liveInit(){
@@ -6748,9 +6750,56 @@ function liveInit(){
   LIVE.timer=setInterval(function(){if(document.visibilityState==='visible')liveSync();},300000);
   setTimeout(function(){liveSync();},2500);
 }
+
+// ---- daglig produktförsäljning från Baemingo till Teoretisk foodcost (ersätter månadsrapporten) ----
+function liveBuild(ym){
+  var days=(TF.live&&TF.live[ym])||{},by={},ks=Object.keys(days).sort(),P=[];
+  ks.forEach(function(k){var o;try{o=JSON.parse(days[k]);}catch(e){return;}P.push(o);
+    (o.i||[]).forEach(function(x){var kk=tfNorm(x[1]),y=by[kk]||(by[kk]={n:x[1],qty:0,net:0,g:0,cat:x[0]||''});y.qty+=x[2];y.g+=x[3];y.net+=x[4];if(!y.cat)y.cat=x[0]||'';});});
+  P.forEach(function(o){(o.r||[]).forEach(function(x){var y=by[tfNorm(x[1])];if(y){y.qty-=x[2];y.g-=x[3];y.net-=x[4];}});});
+  var items=Object.keys(by).map(function(k){var y=by[k];y.qty=Math.round(y.qty*100)/100;y.g=Math.round(y.g*100)/100;y.net=Math.round(y.net*100)/100;return y;}).filter(function(y){return y.qty!==0||y.net!==0;});
+  var tot=Math.round(items.reduce(function(s,y){return s+y.net;},0)*100)/100;
+  return {items:items,total:tot,days:ks.length};
+}
+function liveItemsFor(mo,until,hot,prev){
+  var u=UNIT,ym=mid(mo),s=TF.sales[ym];
+  if(s&&s.items&&s.items.length&&!s.live)return Promise.resolve(); // månaden har en uppladdad rapport: rör den inte
+  if(prev&&!(s&&s.live))return Promise.resolve();
+  TF.live=TF.live||{};var days=TF.live[ym]||(TF.live[ym]={}),todo=[],patch={},n=0;
+  for(var d=1;d<=until;d++){var k=(d<10?'0':'')+d;if(!days[k]||d>=hot)todo.push(k);}
+  if(!todo.length)return Promise.resolve();
+  var chain=Promise.resolve();
+  todo.forEach(function(k){chain=chain.then(function(){
+    if(u!==UNIT)return;
+    return liveCall({kind:'baemingo',unit:u,date:ym+'-'+k,items:true}).then(function(j){
+      if(u!==UNIT||!j||!j.its)return;
+      var js=JSON.stringify({i:j.its,r:j.rits||[]});
+      if(days[k]!==js){days[k]=js;patch[k]=js;n++;}
+    }).catch(function(){});
+  });});
+  return chain.then(function(){
+    if(u!==UNIT||!n)return;
+    var B=liveBuild(ym);
+    return db.doc(up('tfc/L'+ym)).set({days:patch},{merge:true}).then(function(){
+      TF.sales[ym]={items:B.items,total:B.total,live:Date.now()};tfSave('s'+ym);
+    });
+  });
+}
+function liveItems(){
+  if(!liveOK()||!db||!canWrite||LIVE.ibusy||!LIVE.tready[UNIT])return;
+  var d0=new Date();if(d0.getFullYear()!==YEAR)return;
+  var mo=d0.getMonth(),t=d0.getDate();LIVE.ibusy=true;
+  var p=liveItemsFor(mo,t,t-1,false);
+  if(t<=2&&mo>0){var last=new Date(YEAR,mo,0).getDate();p=p.then(function(){return liveItemsFor(mo-1,last,last-1,true);});}
+  p.then(function(){
+    LIVE.ibusy=false;
+    var fo=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view');
+    if(V.view==='tfc'&&!fo)renderView();else if(V.view==='dash'||V.view==='pl')refresh();
+  }).catch(function(e){LIVE.ibusy=false;console.error(e);});
+}
 function unitReset(){
   M={};E={};S=clone(DEFAULTS);settingsExists=false;pending={};hasPending={};lastWrite={};
-  TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};
+  TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};TF.live={};LIVE.tready={};
 }
 function unitSwitch(n){
   if(n===UNIT)return;UNIT=n;try{localStorage.setItem('unitSel',String(n));}catch(x){}
@@ -7060,14 +7109,15 @@ function startUnit(){
       if(!d.exists||hasPending['tfc/'+d.id]||Date.now()-(lastWrite['tfc/'+d.id]||0)<4000)return;
       var data=clone(d.data());
       if(d.id==='lib'){TF.lib={ing:data.ing||[],prep:data.prep||[],dish:data.dish||[],map:data.map||{},excl:data.excl||[],alias:data.alias||{},basis:data.basis||'gross'};}
-      else if(/^s\d{4}-\d{2}$/.test(d.id)){TF.sales[d.id.slice(1)]={items:data.items||[],total:data.total};}
+      else if(/^s\d{4}-\d{2}$/.test(d.id)){TF.sales[d.id.slice(1)]={items:data.items||[],total:data.total};if(data.live)TF.sales[d.id.slice(1)].live=data.live;}
+      else if(/^L\d{4}-\d{2}$/.test(d.id)){TF.live=TF.live||{};TF.live[d.id.slice(1)]=data.days||{};}
       else if(/^c\d{4}-\d{2}$/.test(d.id)){TF.closed[d.id.slice(1)]=data;}
       else if(/^w\d{4}-\d{2}$/.test(d.id)){TF.waste[d.id.slice(1)]={items:data.items||[]};}
       else if(d.id==='quotes'){TF.quotes={list:data.list||[],choice:data.choice||{}};}
     });
     var fo=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view');
     if(V.view==='tfc'&&!fo)renderView();
-    firstT=false;
+    firstT=false;LIVE.tready=LIVE.tready||{};LIVE.tready[UNIT]=1;setTimeout(function(){try{liveItems();}catch(e){}},1500);
   },function(er){console.error(er);}));
   UNS.push(db.doc(up('settings/main')).onSnapshot(function(snap){
     settingsExists=snap.exists;
