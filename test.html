@@ -268,7 +268,18 @@ body.mopen #mdrawer{transform:none}
 .months button{flex:0 0 auto;min-height:38px;padding:6px 14px!important}
 .btn{min-height:42px}
 main input,main select,main textarea{font-size:16px}
-.cards{grid-template-columns:1fr!important}
+.cards,.cards.sym{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.card{padding:10px!important;min-height:0!important}
+.card .v{font-size:19px!important}
+.card .l{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+#view h1{font-size:19px!important;line-height:1.25!important;text-align:left!important}
+.grid2{grid-template-columns:minmax(0,1fr)!important}
+[data-dy]{flex:0 0 92px!important;min-width:92px!important}
+[data-dy]>*{white-space:normal}
+#mdtabs::before,#mdsel::before,#mdact::before{display:block;font:600 11px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px 4px}
+#mdtabs::before{content:"Vyer"}
+#mdsel::before{content:"Enhet och år"}
+#mdact::before{content:"Verktyg"}
 .daytbl,.daytbl tbody{display:block;width:100%}
 .daytbl thead{display:none}
 .daytbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
@@ -291,7 +302,8 @@ main input,main select,main textarea{font-size:16px}
 .daytbl td:nth-child(13)::before{content:"Bokade gäster"}
 .daytbl td:nth-child(14)::before{content:"Kommentar"}
 .daytbl td:nth-child(14){grid-column:1/-1}
-.daytbl input{width:100%!important;box-sizing:border-box;min-height:42px}
+.daytbl input{width:100%!important;box-sizing:border-box;min-height:42px;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--bg)!important;padding:8px 10px!important;text-align:right}
+.daytbl td:nth-child(14) input{text-align:left}
 .daytbl .rvb{min-width:44px}
 .daytbl tr.tot td:nth-child(1){grid-column:1/-1}
 .daytbl tr.tot td:nth-child(2){font:inherit;color:inherit;text-align:left!important}
