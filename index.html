@@ -269,7 +269,6 @@ input,select,textarea{border-radius:8px}
 #authov button.go:hover{background:#cf9d71}
 #authov button.lnk{background:none;border:0;color:#cf9d71;cursor:pointer;font:inherit;font-size:13px;padding:14px 0 0;text-decoration:underline}
 #authmsg{min-height:20px;font-size:13px;color:#ffcfd2;margin:0 0 6px}
-#chbtn,#chpanel{display:none!important}
 #authout{position:fixed;right:8px;bottom:8px;z-index:9999;font:12px 'Courier New',monospace;background:#282925;border:1px solid #cf9d71;border-radius:3px;padding:4px 9px;color:#fff;cursor:pointer;opacity:.8}
 #authout:hover{opacity:1}
 </style>
@@ -336,23 +335,7 @@ input,select,textarea{border-radius:8px}
   var MODELS={quick:['gemini-flash-lite-latest'],'default':['gemini-flash-latest','gemini-flash-lite-latest'],complex:['gemini-flash-latest','gemini-flash-lite-latest']};
   function b64(blob){return new Promise(function(res){var f=new FileReader();f.onload=function(){res(String(f.result).split(',')[1]);};f.readAsDataURL(blob);});}
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
-  async function sample(input,opts){
-    opts=opts||{};
-    if(opts.tools&&opts.tools.length)throw {code:'error',message:'Chatten är inte tillgänglig på hemsidan.'};
-    var msgs=typeof input==='string'?[{role:'user',content:input}]:input;
-    var contents=[];
-    msgs.forEach(function(m){
-      var role=m.role==='assistant'?'model':'user';
-      if(contents.length&&contents[contents.length-1].role===role)contents[contents.length-1].parts.push({text:String(m.content)});
-      else contents.push({role:role,parts:[{text:String(m.content)}]});
-    });
-    if(opts.images&&opts.images.length){
-      var ip=[];
-      for(var i=0;i<opts.images.length;i++){var im=opts.images[i];ip.push({inlineData:{mimeType:im.type||'image/jpeg',data:await b64(im)}});}
-      var lastc=contents[contents.length-1];lastc.parts=ip.concat(lastc.parts);
-    }
-    var tiers=MODELS[opts.modelTier||'default']||MODELS['default'];
-    var body={contents:contents,generationConfig:{maxOutputTokens:8192,temperature:0}};
+  async function gcall(body,tiers,opts){
     var lastErr=null;
     for(var mi=0;mi<tiers.length;mi++){
       body.model=tiers[mi];
@@ -370,12 +353,53 @@ input,select,textarea{border-radius:8px}
           var em=(j.error&&j.error.message)||String(resp.status);
           throw {code:/token|too (long|large)|exceeds/i.test(em)?'prompt_too_large':'error',message:em};
         }
-        var cand=(j.candidates||[])[0]||{},txt=((cand.content||{}).parts||[]).map(function(p){return p.text||'';}).join('');
-        if(opts.onText)opts.onText({text:txt,delta:''});
-        return {text:txt,truncated:cand.finishReason==='MAX_TOKENS'};
+        return (j.candidates||[])[0]||{};
       }
     }
     throw lastErr||{code:'error'};
+  }
+  async function sample(input,opts){
+    opts=opts||{};
+    var tools=opts.tools||[];
+    var msgs=typeof input==='string'?[{role:'user',content:input}]:input;
+    var contents=[];
+    msgs.forEach(function(m){
+      var role=m.role==='assistant'?'model':'user';
+      if(contents.length&&contents[contents.length-1].role===role)contents[contents.length-1].parts.push({text:String(m.content)});
+      else contents.push({role:role,parts:[{text:String(m.content)}]});
+    });
+    if(opts.images&&opts.images.length){
+      var ip=[];
+      for(var i=0;i<opts.images.length;i++){var im=opts.images[i];ip.push({inlineData:{mimeType:im.type||'image/jpeg',data:await b64(im)}});}
+      var lastc=contents[contents.length-1];lastc.parts=ip.concat(lastc.parts);
+    }
+    var tiers=MODELS[opts.modelTier||'default']||MODELS['default'];
+    var body={contents:contents,generationConfig:{maxOutputTokens:8192,temperature:0}};
+    if(tools.length){body.tools=[{functionDeclarations:tools.map(function(t){
+      var sc=JSON.parse(JSON.stringify(t.inputSchema||{type:'object',properties:{}}));
+      if(sc.required&&!sc.required.length)delete sc.required;
+      return {name:t.name,description:t.description,parameters:sc};})}];}
+    for(var round=0;round<10;round++){
+      var cand=await gcall(body,tiers,opts);
+      var parts=((cand.content||{}).parts)||[];
+      var calls=parts.filter(function(p){return p.functionCall;});
+      if(!calls.length){
+        var txt=parts.map(function(p){return p.text||'';}).join('');
+        if(opts.onText)opts.onText({text:txt,delta:''});
+        return {text:txt,truncated:cand.finishReason==='MAX_TOKENS'};
+      }
+      body.contents.push({role:'model',parts:parts});
+      var resps=[];
+      for(var ci=0;ci<calls.length;ci++){
+        if(opts.signal&&opts.signal.aborted)throw {code:'cancelled'};
+        var fc=calls[ci].functionCall,tl=tools.filter(function(t){return t.name===fc.name;})[0],out;
+        try{out=tl?await tl.execute(fc.args||{}):{fel:'Okänt verktyg: '+fc.name};}
+        catch(e){out={fel:String((e&&e.message)||e)};}
+        resps.push({functionResponse:{name:fc.name,response:{result:out===undefined?null:out}}});
+      }
+      body.contents.push({role:'user',parts:resps});
+    }
+    throw {code:'error',message:'För många steg i svaret.'};
   }
   sample.json=async function(input,opts){var r=await sample(input,opts);return JSON.parse(r.text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,''));};
   sample.limits=async function(){return {images:{maxCount:4}};};
