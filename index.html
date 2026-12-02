@@ -324,6 +324,7 @@ main input,main select,main textarea{font-size:16px}
 }
 #mbnav{display:none}
 @media(max-width:760px){
+#livest{bottom:78px!important;right:10px!important}
 body{padding-bottom:88px!important}
 #hbg{display:none!important}
 header.top{padding-block:6px 4px!important;margin-bottom:4px}
@@ -555,7 +556,7 @@ var MONTHS=['Januari','Februari','Mars','April','Maj','Juni','Juli','Augusti','S
 var WD=['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
 // Måltimmar: golvtimmar per försäljningsnivå (från Excel-fliken Måltimmar)
 var HT=[[0,20],[5000,27],[7500,28],[10000,29],[12500,31],[15000,33],[17500,35],[20000,37],[22500,39],[25000,41],[27500,42],[30000,43],[32500,44],[35000,45],[37500,47],[40000,48],[42500,50],[45000,52],[47500,55],[50000,57],[52500,59],[55000,62],[57500,65],[60000,68],[62500,69],[65000,71],[67500,74],[70000,77],[72500,78],[75000,81],[77500,83],[80000,85],[82500,86],[85000,89],[87500,90],[90000,91],[92500,93],[95000,97],[97500,99],[100000,102],[102500,104],[105000,106],[107500,109],[110000,110],[112500,111],[115000,113],[117500,114],[120000,116],[122500,118],[125000,120],[127500,122],[130000,123],[132500,124],[135000,126],[137500,127],[140000,128],[142500,130],[145000,132],[147500,135],[150000,137],[152500,139],[155000,143],[157500,145],[160000,148]];
-var DEFAULTS={mailTo:'',fcLimit:0.2,hourCost:260,fixedDay:1900,plHour:270,wineCl:15,fcInc:'4210, 4320, 4340, 4350, 4360, 4390, 4399',plFixed:72000,franchise:0.07,otherDefault:403000,
+var DEFAULTS={mailTo:'',exclStaff:'',fcLimit:0.2,hourCost:260,fixedDay:1900,plHour:270,wineCl:15,fcInc:'4210, 4320, 4340, 4350, 4360, 4390, 4399',plFixed:72000,franchise:0.07,otherDefault:403000,
   fixed:{f1:{n:'Lokalhyra',v:164000},f2:{n:'El',v:21000},f3:{n:'Gas',v:21000},f4:{n:'Övriga lokalkostnader',v:30500},f5:{n:'Fastighetsskatt',v:28000},f6:{n:'Förbrukningsmaterial',v:20500},f7:{n:'Marknadsföring',v:12000},f8:{n:'Kassasystem (POS-avgifter)',v:16500},f9:{n:'Leveransplattformar (Foodora, Uber, Wolt)',v:3000},f10:{n:'Företagsförsäkringar',v:5000},f11:{n:'Redovisning',v:25000},f12:{n:'Revisor',v:4500},f13:{n:'IT och telefoni',v:12500},f14:{n:'Konsultarvoden',v:25000},f15:{n:'Bankkostnader',v:700},f16:{n:'Övrigt (avgifter, programvara, resor m.m.)',v:6500}},
   targets:{s1:{n:'Martin Servera',p:0.11},s2:{n:'Anora',p:0.03},s3:{n:'Galatea',p:0.03},s4:{n:'Johan i Hallen',p:0.03},s5:{n:'Sorunda',p:0.03},s6:{n:'Leverantör 6',p:0},s7:{n:'Leverantör 7',p:0}}};
 DEFAULTS.currency='SEK';DEFAULTS.measure='metric';DEFAULTS.revGoal=4.4;DEFAULTS.compGoal=0;DEFAULTS.ht={};HT.forEach(function(r,i){DEFAULTS.ht['h'+String(i).padStart(3,'0')]={f:r[0],h:r[1]};});
@@ -580,7 +581,7 @@ function supSync(){
 }
 
 var db=null, canWrite=true, E={}, M={}, pending={}, S=clone(DEFAULTS), settingsExists=false;
-var V={view:'day',m:(new Date().getFullYear()===YEAR?new Date().getMonth():0)};
+var V={view:'dash',m:(new Date().getFullYear()===YEAR?new Date().getMonth():0)};
 var VIEWS=[['dash','Översikt'],['day','Dag för dag'],['food','Inköp'],['waste','Waste & P-Mat'],['tfc','Teoretisk foodcost'],['pl','Resultat'],['over','Årsöversikt'],['set','Inställningar']];
 
 function clone(o){return JSON.parse(JSON.stringify(o));}
@@ -2672,7 +2673,7 @@ function syncInputs(){
     else if(/^rgM\./.test(i.dataset.s))i.placeholder=nf(S.revGoal>0?S.revGoal:4.4,2);
     else if(/^cgM\./.test(i.dataset.s))i.placeholder=nf((S.compGoal||0)*100,((S.compGoal||0)*100%1)?1:0);
   });
-  put('fixtot',nf(fixedSum()));fcChips();
+  put('fixtot',nf(fixedSum()));fcChips();exChips();
 }
 function refresh(){
   if(V.view==='set'){syncInputs();return;}
@@ -6477,6 +6478,30 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-fcrm]');if(!b)return;
   var a=b.dataset.fcrm;fcSetList(fcList().filter(function(x){return x!==a;}));
 });
+function exList(){return String(S.exclStaff||'').split(/;/).map(function(x){return x.trim();}).filter(Boolean);}
+function exChips(){
+  var w=document.getElementById('exchips');if(!w)return;
+  w.innerHTML=exList().map(function(a){return '<span class="flag mute" style="display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;font-size:12.5px;font-weight:500">'+esc(a)+(canWrite?'<button type="button" data-exrm="'+esc(a)+'" aria-label="Ta bort '+esc(a)+'" style="background:none;border:0;cursor:pointer;color:inherit;font-size:15px;line-height:1;padding:0 2px">×</button>':'')+'</span>';}).join('');
+}
+function exSetList(l){
+  if(!db||!canWrite)return;var v=l.join('; ');S.exclStaff=v;
+  writeDoc('settings/main','settings',patchOf('exclStaff',v),function(){return clone(S);});exChips();
+}
+function exAdd(inp){
+  var t=(inp.value||'').trim().replace(/;+$/,'');if(!t)return true;
+  var l=exList();t.split(/;/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(n){if(l.map(function(x){return x.toLowerCase();}).indexOf(n.toLowerCase())<0)l.push(n);});
+  inp.value='';exSetList(l);return true;
+}
+document.addEventListener('keydown',function(e){
+  var el=e.target;if(!el||el.id!=='exin')return;
+  if(e.key==='Enter'||e.key===';'){e.preventDefault();exAdd(el);}
+  else if(e.key==='Backspace'&&!el.value){var l=exList();if(l.length){l.pop();exSetList(l);}}
+});
+document.addEventListener('change',function(e){var el=e.target;if(el&&el.id==='exin')exAdd(el);});
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-exrm]');if(!b)return;
+  var a=b.dataset.exrm;exSetList(exList().filter(function(x){return x!==a;}));
+});
 function mailList(){return (S.mailTo||'').split(/[;,\s]+/).map(function(x){return x.trim();}).filter(Boolean);}
 function mailChips(){
   var w=document.getElementById('mtochips');if(!w)return;
@@ -6610,13 +6635,125 @@ function i18nSet(){
     i18nApply();
   }else if(I18.obs){I18.obs.disconnect();I18.obs=null;}
 }
+function unitPick(){
+  var skip=false;try{skip=sessionStorage.getItem('skipPick')==='1';sessionStorage.removeItem('skipPick');}catch(x){}
+  if(skip||G.units<2||document.getElementById('unitpick'))return;
+  var nm={1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'},uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];
+  var o=document.createElement('div');o.id='unitpick';
+  o.style.cssText='position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#3a3b35 0%,#282925 55%,#1c1d1a 100%);padding:20px;box-sizing:border-box;overflow:auto';
+  var h='<div style="width:min(420px,100%);color:#fff;font-family:var(--f-body)"><div style="font:800 clamp(26px,7vw,34px)/1.1 var(--f-body);margin:0 0 8px">Välj enhet</div><div style="color:#cf9d71;margin:0 0 24px;font-size:14px">Vilken restaurang vill du jobba i?</div>';
+  for(var n=1;n<=G.units&&n<=5;n++){var gi=G.info['u'+n]||{};h+='<button type="button" data-pu="'+n+'" style="display:block;width:100%;text-align:left;margin:0 0 14px;padding:20px 22px;border:0;border-left:8px solid '+uc[(n-1)%uc.length]+';border-radius:8px;background:#fff;color:#282925;font:800 19px var(--f-body);cursor:pointer;min-height:64px">'+esc(nm[n]||[gi.name,gi.city].filter(Boolean).join(' ')||('Enhet '+n))+'</button>';}
+  o.innerHTML=h+'</div>';document.body.appendChild(o);
+  o.addEventListener('click',function(e){var b=e.target.closest('button[data-pu]');if(!b)return;var n=parseInt(b.dataset.pu,10);V.view='dash';if(n!==UNIT)unitSwitch(n);else{renderChrome();renderView();}o.remove();window.scrollTo(0,0);});
+}
+
+// ---------- live: Baemingo (försäljning) + Personalkollen (timmar) via ops-data-workern ----------
+var LIVE={url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null,ready:{},wait:0};
+function liveOK(){try{return !!(window.firebase&&firebase.auth&&firebase.auth().currentUser);}catch(x){return false;}}
+function liveCall(b){
+  return firebase.auth().currentUser.getIdToken().then(function(tok){
+    return fetch(LIVE.url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(b)});
+  }).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();});
+}
+function liveDate(off){return new Date(Date.now()-off*86400000).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});}
+function liveStatus(t,err){
+  var e=document.getElementById('livest');
+  if(!e){e=document.createElement('button');e.id='livest';e.type='button';e.title='Hämta från Baemingo och Personalkollen nu';
+    e.style.cssText='position:fixed;right:12px;bottom:10px;z-index:60;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:600 11.5px var(--f-body);color:var(--muted);box-shadow:0 2px 8px rgba(0,0,0,.08)';
+    e.onclick=function(){liveSync(true);};document.body.appendChild(e);}
+  e.textContent=t;e.style.color=err?'#b3261e':'var(--muted)';
+}
+function livePages(u,path,query){
+  var all=[],cursor=null,n=0;
+  function page(){
+    var q={};Object.keys(query||{}).forEach(function(k){q[k]=query[k];});if(cursor)q.cursor=cursor;
+    return liveCall({kind:'pk',unit:u,path:path,query:q}).then(function(j){
+      (j.results||[]).forEach(function(x){all.push(x);});
+      var m=j.next&&/[?&]cursor=([^&]+)/.exec(j.next);
+      if(m&&++n<12){cursor=decodeURIComponent(m[1]);return page();}
+      return all;
+    });
+  }
+  return page();
+}
+function liveNames(map){
+  var dl=document.getElementById('exnames');if(!dl){dl=document.createElement('datalist');dl.id='exnames';document.body.appendChild(dl);}
+  dl.innerHTML=Object.keys(map).map(function(k){return map[k];}).filter(Boolean).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join('');
+}
+function liveStaff(u){
+  if(LIVE.staff[u]){liveNames(LIVE.staff[u]);return Promise.resolve(LIVE.staff[u]);}
+  return livePages(u,'staffs',{}).then(function(list){
+    var map={};list.forEach(function(x){map[String(x.id)]=((x.first_name||'')+' '+(x.last_name||'')).trim();});
+    LIVE.staff[u]=map;liveNames(map);return map;
+  });
+}
+function liveSet(ds,field,v){
+  if(typeof v!=='number'||!isFinite(v))return false;
+  var m=parseInt(ds.slice(5,7),10)-1,d=parseInt(ds.slice(8,10),10),id=mid(m),k='d'+(d<10?'0':'')+d+'.'+field;
+  var cur=M[id]?getPath(M[id],k):undefined;
+  if(cur!=null&&Math.abs(cur-v)<(field==='hrs'?0.005:0.5))return false;
+  if(M[id])setPath(M[id],k,v);
+  E[id]=true;
+  db.doc(up('months/'+id)).set(patchOf(k,v),{merge:true}).catch(function(e){console.error(e);});
+  return true;
+}
+function liveSync(force){
+  if(!liveOK()||!db||!canWrite)return;
+  if(LIVE.busy){LIVE.again=true;return;}
+  if(!LIVE.ready[UNIT]){if(++LIVE.wait<30)setTimeout(function(){liveSync();},1000);return;}
+  LIVE.wait=0;LIVE.busy=true;LIVE.again=false;
+  var u=UNIT,yr=YEAR,today=liveDate(0),errs=[],changed=0,days=[];
+  for(var i=0;i<=7;i++){var ds=liveDate(i);if(+ds.slice(0,4)===yr)days.push(ds);}
+  if(!days.length){LIVE.busy=false;return;}
+  liveStatus('Hämtar från Baemingo och Personalkollen…');
+  var excl=exList().map(function(x){return x.toLowerCase();});
+  var chain=liveStaff(u).catch(function(){errs.push('personalen');return {};}).then(function(staff){
+    return livePages(u,'logged-times',{start__gte:days[days.length-1],start__lt:liveDate(-1)}).then(function(list){
+      var sum={};days.forEach(function(d){sum[d]=0;});
+      list.forEach(function(x){
+        if(x.is_canceled||!x.start)return;
+        var d=String(x.start).slice(0,10);if(!(d in sum))return;
+        var sid=(/staffs\/(\d+)/.exec(String(x.staff||''))||[])[1],nm=(staff[sid]||'').toLowerCase();
+        if(nm&&excl.indexOf(nm)>=0)return;
+        var sec=x.work_time;
+        if(sec==null&&x.real_start&&!x.stop)sec=Math.max(0,(Date.now()-new Date(x.real_start).getTime())/1000-(x.breaks_duration||0));
+        sum[d]+=(+sec||0);
+      });
+      if(u!==UNIT)return;
+      days.forEach(function(d){var h=Math.round(sum[d]/36)/100;var m=parseInt(d.slice(5,7),10)-1,dd=parseInt(d.slice(8,10),10),ex=getPath(M[mid(m)]||{},'d'+(dd<10?'0':'')+dd+'.hrs');if(h>0){if(liveSet(d,'hrs',h))changed++;}});
+    });
+  }).catch(function(){errs.push('Personalkollen');});
+  days.forEach(function(d){
+    chain=chain.then(function(){
+      if(u!==UNIT)return;
+      var key=u+d;if(!force&&LIVE.seen[key]&&d!==today&&d!==liveDate(1))return;
+      return liveCall({kind:'baemingo',unit:u,date:d}).then(function(j){
+        LIVE.seen[key]=1;if(u!==UNIT)return;
+        var m=parseInt(d.slice(5,7),10)-1,dd=parseInt(d.slice(8,10),10),ex=getPath(M[mid(m)]||{},'d'+(dd<10?'0':'')+dd+'.act');
+        if(j.orders>0){if(liveSet(d,'act',Math.round(j.net)))changed++;}
+      }).catch(function(){if(errs.indexOf('Baemingo')<0)errs.push('Baemingo');});
+    });
+  });
+  chain.then(function(){
+    LIVE.busy=false;
+    if(changed){var f=document.activeElement;if(!(f&&f.closest&&f.closest('#view')&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))refresh();else setTimeout(function(){refresh();},3000);}
+    var t=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
+    liveStatus(errs.length?('Live: kunde inte hämta '+errs.join(' och ')):('Live · uppdaterad '+t),!!errs.length);
+    if(LIVE.again)setTimeout(function(){liveSync();},500);
+  });
+}
+function liveInit(){
+  if(LIVE.timer||!liveOK())return;
+  LIVE.timer=setInterval(function(){if(document.visibilityState==='visible')liveSync();},300000);
+  setTimeout(function(){liveSync();},2500);
+}
 function unitReset(){
   M={};E={};S=clone(DEFAULTS);settingsExists=false;pending={};hasPending={};lastWrite={};
   TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};
 }
 function unitSwitch(n){
   if(n===UNIT)return;UNIT=n;try{localStorage.setItem('unitSel',String(n));}catch(x){}
-  unitReset();unitKeysSync();renderChrome();if(db)startUnit();renderView();i18nSet();
+  LIVE.ready={};unitReset();unitKeysSync();renderChrome();if(db)startUnit();renderView();i18nSet();setTimeout(function(){liveSync();},1200);
 }
 function fcParse(str,def){
   var t=String(str==null?'':str).trim();if(!t)t=def||'';
@@ -6645,6 +6782,7 @@ function htmlOther(){
    +'<label>Enheter</label><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0;width:100%;max-width:520px"><button type="button" class="btn alt" id="unitcurtain" aria-expanded="'+(UNITOPEN?'true':'false')+'" style="text-align:left;display:flex;justify-content:space-between;gap:12px"><span>'+esc((gInfo().name?gInfo().name:'Enhet '+UNIT))+'</span><span id="unitarrow">'+(UNITOPEN?'▴':'▾')+'</span></button><div id="unitlist" style="overflow:hidden;transition:max-height .3s ease,opacity .3s ease;max-height:'+(UNITOPEN?'600px':'0')+';opacity:'+(UNITOPEN?'1':'0')+'"><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:2px 0">'+[1,2,3,4,5].slice(0,G.units).map(function(n){var i=G.info['u'+n]||{};return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:nowrap;width:100%"><button type="button" class="btn'+(n===UNIT?'':' alt')+'" data-unitgo="'+n+'" style="flex:1 1 auto;min-width:200px;text-align:left"'+(n===UNIT?' aria-current="true"':'')+'>'+esc((i.name?i.name:'Enhet '+n)+(i.city?' · '+i.city:''))+(n===UNIT?' ✓':'')+'</button><button type="button" class="btn alt" data-unitdel="'+n+'"'+((!canWrite||n===1||n!==G.units)?' disabled title="'+(n===1?'Första enheten kan inte raderas':'Radera de senare enheterna först')+'"':'')+' style="color:#b3261e;white-space:nowrap;flex:0 0 auto">Radera enhet</button></div>';}).join('')+(G.units<5?'<button type="button" class="btn alt" data-unitadd="1" style="min-width:220px;margin-top:6px"'+dis+'>+ Lägg till ny enhet</button>':'<span class="tfnote">Max 5 enheter.</span>')+'</div>'+'</div>'+'</div>'
    +'<label>Valuta</label><select data-sset="currency" data-noi18n="1"'+dis+'>'+opt('SEK','SEK (kr)',S.currency)+opt('EUR','EUR (€)',S.currency)+opt('USD','USD ($)',S.currency)+'</select>'
    +'<label>Måttenhet</label><select data-sset="measure"'+dis+'>'+opt('metric','Metriskt (kg, g, l)',S.measure)+opt('us','Amerikanskt (lb, oz, fl oz)',S.measure)+'</select>'
+   +'<label>Exkludera från stämplade timmar</label><span style="display:block;min-width:0"><span id="exchips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></span><input id="exin" class="t" list="exnames" autocomplete="off" placeholder="Skriv ett namn och tryck Enter"'+dis+'><span class="note" style="display:block;margin:4px 0 0">Personer här räknas inte med när stämplade timmar hämtas från Personalkollen. Tryck Enter för att lägga till fler. Sparas per enhet.</span></span>'
    +'</div>'
    +'<p class="note">Flera enheter: välj enhet i rullgardinen uppe till höger. Varje enhet har egna siffror och inställningar. Namn, stad och logotyp sparas per enhet. Valuta och måttenhet byter bara visningen, inga belopp eller mängder räknas om. Språket gäller hela programmet; text som översätts för första gången kan ta någon sekund.</p></div></div>';
 }
@@ -6897,7 +7035,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   var el=e.target;if(!el||!el.dataset)return;
   if(el.id==='unitsel'){unitSwitch(parseInt(el.value,10)||1);return;}
-  if(el.id==='yearsel'){try{localStorage.setItem('yearSel',el.value);}catch(x){}location.reload();return;}
+  if(el.id==='yearsel'){try{localStorage.setItem('yearSel',el.value);sessionStorage.setItem('skipPick','1');}catch(x){}location.reload();return;}
   var g=el.dataset.g;if(!g)return;
   if(g==='lang'){G.lang=el.value==='en'?'en':'sv';try{localStorage.setItem('langSel',G.lang);}catch(x){}gSave();renderChrome();renderView();i18nSet();return;}
   if(g==='units'){G.units=Math.max(1,Math.min(5,parseInt(el.value,10)||1));gSave();if(UNIT>G.units){unitSwitch(1);}else{renderChrome();}return;}
@@ -6908,6 +7046,7 @@ function startUnit(){
   var firstM=true,firstS=true,firstT=true;
   UNS.forEach(function(u){try{if(u)u();}catch(x){}});UNS=[];
   UNS.push(db.collection(up('months')).onSnapshot(function(snap){
+    if(typeof LIVE!=='undefined')LIVE.ready[UNIT]=1;
     snap.docs.forEach(function(d){
       E[d.id]=d.exists;
       if(d.exists&&!hasPending['months/'+d.id])M[d.id]=clone(d.data());
@@ -6951,10 +7090,12 @@ renderView();
     if(snap.exists){var d=clone(snap.data());G.units=Math.max(1,Math.min(5,parseInt(d.units,10)||1));G.info=d.info||{};if(d.lang==='en'||d.lang==='sv'){G.lang=d.lang;try{localStorage.setItem('langSel',G.lang);}catch(x){}}}
     if(UNIT>G.units){unitSwitch(1);}
     renderChrome();
+    if(!window._unitPicked){window._unitPicked=1;unitPick();}
     if(G.lang!==oldL){renderView();}
     i18nSet();
   },function(er){console.error(er);});
   startUnit();
+  var _lw=0,_li=setInterval(function(){if(liveOK()){clearInterval(_li);liveInit();}else if(++_lw>40)clearInterval(_li);},500);
 })();
 })();
 </script>
