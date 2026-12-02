@@ -2672,7 +2672,7 @@ function syncInputs(){
     else if(/^rgM\./.test(i.dataset.s))i.placeholder=nf(S.revGoal>0?S.revGoal:4.4,2);
     else if(/^cgM\./.test(i.dataset.s))i.placeholder=nf((S.compGoal||0)*100,((S.compGoal||0)*100%1)?1:0);
   });
-  put('fixtot',nf(fixedSum()));fcChips();
+  put('fixtot',nf(fixedSum()));fcChips();exChips();
 }
 function refresh(){
   if(V.view==='set'){syncInputs();return;}
@@ -6477,6 +6477,30 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-fcrm]');if(!b)return;
   var a=b.dataset.fcrm;fcSetList(fcList().filter(function(x){return x!==a;}));
 });
+function exList(){return String(S.exclStaff||'').split(/;/).map(function(x){return x.trim();}).filter(Boolean);}
+function exChips(){
+  var w=document.getElementById('exchips');if(!w)return;
+  w.innerHTML=exList().map(function(a){return '<span class="flag mute" style="display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;font-size:12.5px;font-weight:500">'+esc(a)+(canWrite?'<button type="button" data-exrm="'+esc(a)+'" aria-label="Ta bort '+esc(a)+'" style="background:none;border:0;cursor:pointer;color:inherit;font-size:15px;line-height:1;padding:0 2px">×</button>':'')+'</span>';}).join('');
+}
+function exSetList(l){
+  if(!db||!canWrite)return;var v=l.join('; ');S.exclStaff=v;
+  writeDoc('settings/main','settings',patchOf('exclStaff',v),function(){return clone(S);});exChips();
+}
+function exAdd(inp){
+  var t=(inp.value||'').trim().replace(/;+$/,'');if(!t)return true;
+  var l=exList();t.split(/;/).map(function(x){return x.trim();}).filter(Boolean).forEach(function(n){if(l.map(function(x){return x.toLowerCase();}).indexOf(n.toLowerCase())<0)l.push(n);});
+  inp.value='';exSetList(l);return true;
+}
+document.addEventListener('keydown',function(e){
+  var el=e.target;if(!el||el.id!=='exin')return;
+  if(e.key==='Enter'||e.key===';'){e.preventDefault();exAdd(el);}
+  else if(e.key==='Backspace'&&!el.value){var l=exList();if(l.length){l.pop();exSetList(l);}}
+});
+document.addEventListener('change',function(e){var el=e.target;if(el&&el.id==='exin')exAdd(el);});
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-exrm]');if(!b)return;
+  var a=b.dataset.exrm;exSetList(exList().filter(function(x){return x!==a;}));
+});
 function mailList(){return (S.mailTo||'').split(/[;,\s]+/).map(function(x){return x.trim();}).filter(Boolean);}
 function mailChips(){
   var w=document.getElementById('mtochips');if(!w)return;
@@ -6656,7 +6680,7 @@ function htmlOther(){
    +'<label>Enheter</label><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:0;width:100%;max-width:520px"><button type="button" class="btn alt" id="unitcurtain" aria-expanded="'+(UNITOPEN?'true':'false')+'" style="text-align:left;display:flex;justify-content:space-between;gap:12px"><span>'+esc((gInfo().name?gInfo().name:'Enhet '+UNIT))+'</span><span id="unitarrow">'+(UNITOPEN?'▴':'▾')+'</span></button><div id="unitlist" style="overflow:hidden;transition:max-height .3s ease,opacity .3s ease;max-height:'+(UNITOPEN?'600px':'0')+';opacity:'+(UNITOPEN?'1':'0')+'"><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch;padding:2px 0">'+[1,2,3,4,5].slice(0,G.units).map(function(n){var i=G.info['u'+n]||{};return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:nowrap;width:100%"><button type="button" class="btn'+(n===UNIT?'':' alt')+'" data-unitgo="'+n+'" style="flex:1 1 auto;min-width:200px;text-align:left"'+(n===UNIT?' aria-current="true"':'')+'>'+esc((i.name?i.name:'Enhet '+n)+(i.city?' · '+i.city:''))+(n===UNIT?' ✓':'')+'</button><button type="button" class="btn alt" data-unitdel="'+n+'"'+((!canWrite||n===1||n!==G.units)?' disabled title="'+(n===1?'Första enheten kan inte raderas':'Radera de senare enheterna först')+'"':'')+' style="color:#b3261e;white-space:nowrap;flex:0 0 auto">Radera enhet</button></div>';}).join('')+(G.units<5?'<button type="button" class="btn alt" data-unitadd="1" style="min-width:220px;margin-top:6px"'+dis+'>+ Lägg till ny enhet</button>':'<span class="tfnote">Max 5 enheter.</span>')+'</div>'+'</div>'+'</div>'
    +'<label>Valuta</label><select data-sset="currency" data-noi18n="1"'+dis+'>'+opt('SEK','SEK (kr)',S.currency)+opt('EUR','EUR (€)',S.currency)+opt('USD','USD ($)',S.currency)+'</select>'
    +'<label>Måttenhet</label><select data-sset="measure"'+dis+'>'+opt('metric','Metriskt (kg, g, l)',S.measure)+opt('us','Amerikanskt (lb, oz, fl oz)',S.measure)+'</select>'
-   +'<label>Exkludera från stämplade timmar</label><span style="display:block;min-width:0"><input class="t" data-sset="exclStaff" data-noi18n="1" value="'+esc(S.exclStaff||'')+'" placeholder="Namn, separerade med komma (t.ex. Anna Andersson, Kalle Svensson)" autocomplete="off"'+dis+'><span class="note" style="display:block;margin:4px 0 0">Personer här räknas inte med när stämplade timmar hämtas från Personalkollen. Sparas per enhet.</span></span>'
+   +'<label>Exkludera från stämplade timmar</label><span style="display:block;min-width:0"><span id="exchips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></span><input id="exin" class="t" autocomplete="off" placeholder="Skriv ett namn och tryck Enter"'+dis+'><span class="note" style="display:block;margin:4px 0 0">Personer här räknas inte med när stämplade timmar hämtas från Personalkollen. Tryck Enter för att lägga till fler. Sparas per enhet.</span></span>'
    +'</div>'
    +'<p class="note">Flera enheter: välj enhet i rullgardinen uppe till höger. Varje enhet har egna siffror och inställningar. Namn, stad och logotyp sparas per enhet. Valuta och måttenhet byter bara visningen, inga belopp eller mängder räknas om. Språket gäller hela programmet; text som översätts för första gången kan ta någon sekund.</p></div></div>';
 }
