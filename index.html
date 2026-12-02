@@ -239,11 +239,94 @@ input,select,textarea{border-radius:8px}
 .bar>b{background:var(--teal-2)}
 #chpanel,#revp,#revw .rvwb{border-radius:14px}
 .form input[data-g]{width:150px}.form select{width:150px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:7px 8px;font:13px var(--f-body)}header.top{justify-content:flex-start}#unitbox{margin-left:auto}#rname{font-size:13px;font-weight:500;color:var(--muted)}#unitnow{display:block;width:fit-content;margin-top:8px;padding:6px 16px;border-radius:999px;font:700 16px var(--f-body);letter-spacing:.04em;color:#fff}#unitnow[hidden]{display:none}
+#mdrawer,#mback,#hbg{display:none}
+@media(max-width:760px){
+body.mopen{overflow:hidden}
+header.top{position:sticky;top:0;z-index:60;background:var(--bg);flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;padding-block:8px 6px!important;margin-bottom:6px}
+header.top h1{font-size:18px!important;margin:0!important;flex:1;min-width:0;line-height:1.2}
+header.top h1 img{height:26px!important;max-width:90px!important;margin-right:8px!important}
+#rname{display:none!important}
+#unitnow{font-size:13px!important;padding:3px 11px!important;margin-top:5px!important}
+#hbg{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--hd);font-size:22px;line-height:1;cursor:pointer;padding:0}
+#mback{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80}
+body.mopen #mback{display:block}
+#mdrawer{display:block;position:fixed;top:0;bottom:0;left:0;width:min(86vw,340px);background:var(--bg);z-index:90;overflow:auto;padding:14px 14px 28px;box-sizing:border-box;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.25)}
+body.mopen #mdrawer{transform:none}
+#mdrawer .mdh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:17px;color:var(--hd)}
+#mdrawer #mclose{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:22px;line-height:1;cursor:pointer;color:var(--hd)}
+#mdrawer nav.tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;border:0;margin:0 0 14px}
+#mdrawer nav.tabs button{width:100%;text-align:left;font-size:16px;padding:13px 14px;border:0;border-radius:10px;background:none;color:var(--ink)}
+#mdrawer nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+#mdrawer #unitbox{margin:0 0 12px!important;display:flex;flex-direction:column;gap:8px}
+#mdrawer #unitbox select{width:100%;min-height:44px;font-size:16px!important;margin:0!important}
+#mdrawer #mdact>div{display:flex!important;flex-direction:column-reverse;align-items:stretch!important;gap:10px!important}
+#mdrawer #mdact>div>div{display:flex;flex-direction:column;gap:8px}
+#mdrawer #mdact .btn{width:100%;min-height:44px;font-size:15px}
+#mdrawer .sync{margin:0}
+#mdrawer #authout{position:static!important;display:block;width:100%;margin-top:14px;min-height:44px;font-size:13px;opacity:1;text-align:center;white-space:normal;word-break:break-all}
+.months{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin-bottom:10px}
+.months button{flex:0 0 auto;min-height:38px;padding:6px 14px!important}
+.btn{min-height:42px}
+main input,main select,main textarea{font-size:16px}
+.cards,.cards.sym{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.card{padding:10px!important;min-height:0!important}
+.card .v{font-size:19px!important}
+.card .l{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25}
+#view h1{font-size:19px!important;line-height:1.25!important;text-align:left!important}
+.grid2{grid-template-columns:minmax(0,1fr)!important}
+[data-dy]{flex:0 0 92px!important;min-width:92px!important}
+[data-dy]>*{white-space:normal}
+#mdtabs::before,#mdsel::before,#mdact::before{display:block;font:600 11px var(--f-body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:2px 0 6px 4px}
+#mdtabs::before{content:"Vyer"}
+#mdsel::before{content:"Enhet och år"}
+#mdact::before{content:"Verktyg"}
+.scroll{max-height:none!important}
+.scroll:has(>.daytbl){overflow:visible!important}
+.daytbl,.daytbl tbody{display:block;width:100%}
+.daytbl thead{display:none}
+.daytbl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px;margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.daytbl tr.sat,.daytbl tr.sun{background:var(--accent-soft)}
+.daytbl tr.today{outline:2px solid var(--accent)}
+.daytbl td{display:block!important;padding:0!important;border:0!important;background:none!important;position:static!important;min-width:0;width:auto!important;text-align:left!important}
+.daytbl td::before{display:block;font:600 10.5px var(--f-body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.daytbl td:nth-child(1),.daytbl td:nth-child(2){font:700 16px var(--f-body);color:var(--hd)}
+.daytbl td:nth-child(2){text-align:right!important}
+.daytbl td:nth-child(3)::before{content:"Plan (kr)"}
+.daytbl td:nth-child(4)::before{content:"Faktiskt (kr)"}
+.daytbl td:nth-child(5)::before{content:"Avvikelse"}
+.daytbl td:nth-child(6)::before{content:"Föregående år (kr)"}
+.daytbl td:nth-child(7)::before{content:"Comp sales"}
+.daytbl td:nth-child(8)::before{content:"Mål timmar"}
+.daytbl td:nth-child(9)::before{content:"Faktiska timmar"}
+.daytbl td:nth-child(10)::before{content:"Vs mål"}
+.daytbl td:nth-child(11)::before{content:"Labor %"}
+.daytbl td:nth-child(12)::before{content:"Recensioner"}
+.daytbl td:nth-child(13)::before{content:"Bokade gäster"}
+.daytbl td:nth-child(14)::before{content:"Kommentar"}
+.daytbl td:nth-child(14){grid-column:1/-1}
+.daytbl input{width:100%!important;box-sizing:border-box;min-height:42px;border:1px solid var(--line)!important;border-radius:8px!important;background:var(--bg)!important;padding:8px 10px!important;text-align:right}
+.daytbl td:nth-child(14) input{text-align:left}
+.daytbl .rvb{min-width:44px}
+.daytbl tr.tot td:nth-child(1){grid-column:1/-1}
+.daytbl tr.tot td:nth-child(2){font:inherit;color:inherit;text-align:left!important}
+.daytbl tr.tot td:nth-child(2)::before{content:"Plan (kr)"}
+.daytbl tr.tot td:nth-child(3)::before{content:"Faktiskt (kr)"}
+.daytbl tr.tot td:nth-child(4)::before{content:"Avvikelse"}
+.daytbl tr.tot td:nth-child(5)::before{content:"Föregående år (kr)"}
+.daytbl tr.tot td:nth-child(6)::before{content:"Comp sales"}
+.daytbl tr.tot td:nth-child(7)::before{content:"Mål timmar"}
+.daytbl tr.tot td:nth-child(8)::before{content:"Faktiska timmar"}
+.daytbl tr.tot td:nth-child(9)::before{content:"Vs mål"}
+.daytbl tr.tot td:nth-child(10)::before{content:"Labor %"}
+.daytbl tr.tot td:nth-child(11)::before{content:"Recensioner"}
+.daytbl tr.tot td:nth-child(12){grid-column:1/-1}
+.daytbl tr.tot td:nth-child(12)::before{content:none}
+}
 ::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--teal-2) 30%,transparent);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 </style>
 
 <div class="wrap">
-  <header class="top">
+  <header class="top"><button id="hbg" type="button" aria-label="Meny" aria-expanded="false">☰</button>
     <h1><img id="rlogo" alt="" hidden style="height:34px;max-width:140px;object-fit:contain;vertical-align:middle;margin-right:12px">OPS Navigator Pro <small id="yrh"></small><small id="rname"></small><span id="unitnow" hidden></span></h1>
     <div id="unitbox"></div>
     <div class="sync" id="sync" role="status"><i></i><span>Ansluter…</span></div>
@@ -320,7 +403,7 @@ input,select,textarea{border-radius:8px}
       if(!document.getElementById('authout')){
         var b=document.createElement('button');b.id='authout';b.type='button';b.textContent='Logga ut ('+(u.email||'')+')';
         b.onclick=function(){auth.signOut().then(function(){location.reload();});};
-        document.body.appendChild(b);
+        document.body.appendChild(b);if(window.opsMobileSync)window.opsMobileSync();
       }
       resolveReady();
     }else{ov.style.display='flex';}
@@ -2093,7 +2176,7 @@ function renderChrome(){
   var ub=$('#unitbox');if(ub){ub.innerHTML=yearSelHTML()+(G.units>1?'<select id="unitsel" aria-label="Enhet" style="font:600 13px var(--f-body);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--hd)">'+[1,2,3,4,5].slice(0,G.units).map(function(n){var i=G.info['u'+n]||{};return '<option value="'+n+'"'+(n===UNIT?' selected':'')+'>'+esc((i.name?i.name:'Enhet '+n)+(i.city?' · '+i.city:''))+'</option>';}).join('')+'</select>':'');}
   var lg=$('#rlogo'),li=(G.info['u'+UNIT]||{}).logo;if(lg){if(li){lg.src=li;lg.hidden=false;}else{lg.removeAttribute('src');lg.hidden=true;}}
   var rn=$('#rname');if(rn){var gi=G.info['u'+UNIT]||{};rn.textContent=[gi.name,gi.city].filter(Boolean).join(' · ');rn.style.marginLeft='10px';}
-  var un=$('#unitnow');if(un){if(G.units>1){var uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];var gu=G.info['u'+UNIT]||{};un.textContent=({1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'})[UNIT]||[gu.name,gu.city].filter(Boolean).join(' ')||'Enhet '+UNIT;un.style.background=uc[(UNIT-1)%uc.length];un.hidden=false;}else{un.hidden=true;}}
+  var un=$('#unitnow');if(un){if(G.units>1){var uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];var gu=G.info['u'+UNIT]||{};un.textContent=({1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'})[UNIT]||[gu.name,gu.city].filter(Boolean).join(' ')||'Enhet '+UNIT;un.style.background=uc[(UNIT-1)%uc.length];un.hidden=false;if(rn)rn.style.display='none';}else{un.hidden=true;if(rn)rn.style.display='';}}
   $('#months').innerHTML=MONTHS.map(function(n,i){return '<button data-m="'+i+'" aria-pressed="'+(V.m===i)+'">'+n.slice(0,3)+'</button>';}).join('');
 }
 // Sorterbara kolumner i foodcost-tabeller (klick på rubrik: högst först, klick igen: lägst först)
@@ -2224,7 +2307,7 @@ function htmlDay(){
     +'<td>'+inp(k+'.guests')+'</td><td>'+inp(k+'.cmt','t','t')+'</td></tr>';
   }
   return cards([['Försäljning','c1'],['Timmar mot mål','c2'],['Comp sales','c5']])
-  +'<div class="panel"><div class="scroll"><table><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="l">Kommentar</th></tr></thead><tbody>'+rows
+  +'<div class="panel"><div class="scroll"><table class="daytbl"><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="l">Kommentar</th></tr></thead><tbody>'+rows
   +'<tr class="tot"><td class="c l" colspan="2">Summa</td><td class="c" data-c="t.plan"></td><td class="c" data-c="t.act"></td><td class="c" data-c="t.diff"></td><td class="c" data-c="t.py"></td><td class="c" data-c="t.comp"></td><td class="c" data-c="t.tgt"></td><td class="c" data-c="t.hrs"></td><td class="c" data-c="t.vs"></td><td class="c" data-c="t.lab"></td><td class="c" data-c="t.rev"></td><td colspan="2" class="c l" data-c="t.note"></td></tr>'
   +'</tbody></table></div></div>'
   +'<p class="note">Mål timmar slås upp i måltimmarstabellen på faktisk försäljning, eller plan om faktiskt saknas, och är 0 för dagar utan försäljning. Skriv ett eget tal i rutan för att ändra målet för just den dagen. Rensa rutan för att gå tillbaka till tabellens värde. Comp sales = utfall jämfört med samma dag föregående år, på dagar där båda finns. Labor % = (timmar × timkostnad + fast kostnad per dag) ÷ försäljning. Vs mål: plus betyder fler timmar än målet. Värdena ändras i Inställningar.</p>';
@@ -5233,6 +5316,45 @@ async function chSend(){
 }
 
 chBoot();
+(function(){
+  var mq=window.matchMedia?window.matchMedia('(max-width:760px)'):null,dr=null;
+  function el(i){return document.getElementById(i);}
+  function closeM(){document.body.classList.remove('mopen');var b=el('hbg');if(b)b.setAttribute('aria-expanded','false');}
+  function openM(){document.body.classList.add('mopen');var b=el('hbg');if(b)b.setAttribute('aria-expanded','true');}
+  function build(){
+    if(dr)return;
+    dr=document.createElement('aside');dr.id='mdrawer';dr.setAttribute('aria-label','Meny');
+    dr.innerHTML='<div class="mdh"><b>Meny</b><button type="button" id="mclose" aria-label="Stäng meny">×</button></div><div id="mdtabs"></div><div id="mdsel"></div><div id="mdact"></div><div id="mdout"></div>';
+    var bk=document.createElement('div');bk.id='mback';
+    document.body.appendChild(bk);document.body.appendChild(dr);
+    bk.addEventListener('click',closeM);el('mclose').addEventListener('click',closeM);
+    dr.addEventListener('click',function(e){var t=e.target;if(t.closest&&(t.closest('#tabs button')||t.closest('#mdact button')||t.closest('#authout')))setTimeout(closeM,60);});
+    dr.addEventListener('change',function(){setTimeout(closeM,60);});
+  }
+  function apply(){
+    var m=mq&&mq.matches,hd=document.querySelector('header.top'),wr=document.querySelector('.wrap'),
+        tabs=el('tabs'),ub=el('unitbox'),sy=el('sync'),wd=sy&&sy.parentNode,ao=el('authout');
+    if(!hd||!wr||!tabs||!ub||!wd||wd===hd)return;
+    if(m){
+      build();
+      if(tabs.parentNode!==el('mdtabs'))el('mdtabs').appendChild(tabs);
+      if(ub.parentNode!==el('mdsel'))el('mdsel').appendChild(ub);
+      if(wd.parentNode!==el('mdact'))el('mdact').appendChild(wd);
+      if(ao&&ao.parentNode!==el('mdout'))el('mdout').appendChild(ao);
+    }else{
+      closeM();
+      if(ub.parentNode!==hd)hd.appendChild(ub);
+      if(wd.parentNode!==hd)hd.appendChild(wd);
+      if(tabs.parentNode!==wr)wr.insertBefore(tabs,el('months'));
+      if(ao&&ao.parentNode!==document.body)document.body.appendChild(ao);
+    }
+  }
+  var hb=el('hbg');if(hb)hb.addEventListener('click',openM);
+  if(mq){if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);}
+  window.opsMobileSync=apply;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM();});
+  apply();
+})();
 function loadPdfJs(){
   return new Promise(function(res,rej){
     function ready(){var lib=window.pdfjsLib;try{if(lib&&lib.GlobalWorkerOptions&&!lib.GlobalWorkerOptions.workerSrc)lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}catch(e){}res(lib);}
