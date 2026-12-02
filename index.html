@@ -327,7 +327,7 @@ input,select,textarea{border-radius:8px}
     }catch(e){rej(e);}});}};
 
   var WORKER_URL='https://wild-snowflake-eb02.fz2vkk4d8n.workers.dev';
-  var MODELS={quick:'gemini-3.1-flash-lite','default':'gemini-3.7-flash',complex:'gemini-3.7-flash'};
+  var MODELS={quick:['gemini-flash-lite-latest'],'default':['gemini-flash-latest','gemini-flash-lite-latest'],complex:['gemini-flash-latest','gemini-flash-lite-latest']};
   function b64(blob){return new Promise(function(res){var f=new FileReader();f.onload=function(){res(String(f.result).split(',')[1]);};f.readAsDataURL(blob);});}
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
   async function sample(input,opts){
@@ -345,25 +345,31 @@ input,select,textarea{border-radius:8px}
       for(var i=0;i<opts.images.length;i++){var im=opts.images[i];ip.push({inlineData:{mimeType:im.type||'image/jpeg',data:await b64(im)}});}
       var lastc=contents[contents.length-1];lastc.parts=ip.concat(lastc.parts);
     }
-    var body={model:MODELS[opts.modelTier||'default']||MODELS['default'],contents:contents,generationConfig:{maxOutputTokens:8192,temperature:0}};
-    for(var attempt=0;attempt<3;attempt++){
-      if(opts.signal&&opts.signal.aborted)throw {code:'cancelled'};
-      var tok;try{tok=await auth.currentUser.getIdToken();}catch(e){throw {code:'session_expired'};}
-      var resp;
-      try{resp=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body),signal:opts.signal});}
-      catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw {code:'network',message:e&&e.message};}
-      if(resp.status===429&&attempt<2){await sleep(20000);continue;}
-      if(resp.status===429)throw {code:'rate_limited'};
-      if(resp.status===401)throw {code:'session_expired'};
-      var j=await resp.json().catch(function(){return {};});
-      if(!resp.ok){
-        var em=(j.error&&j.error.message)||String(resp.status);
-        throw {code:/token|too (long|large)|exceeds/i.test(em)?'prompt_too_large':'error',message:em};
+    var tiers=MODELS[opts.modelTier||'default']||MODELS['default'];
+    var body={contents:contents,generationConfig:{maxOutputTokens:8192,temperature:0}};
+    var lastErr=null;
+    for(var mi=0;mi<tiers.length;mi++){
+      body.model=tiers[mi];
+      for(var attempt=0;attempt<3;attempt++){
+        if(opts.signal&&opts.signal.aborted)throw {code:'cancelled'};
+        var tok;try{tok=await auth.currentUser.getIdToken();}catch(e){throw {code:'session_expired'};}
+        var resp;
+        try{resp=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body),signal:opts.signal});}
+        catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw {code:'network',message:e&&e.message};}
+        if(resp.status===401)throw {code:'session_expired'};
+        if(resp.status===429){lastErr={code:'rate_limited'};if(attempt<2){await sleep(20000);continue;}break;}
+        var j=await resp.json().catch(function(){return {};});
+        if(resp.status===503||resp.status===404){lastErr={code:'error',message:(j.error&&j.error.message)||String(resp.status)};if(resp.status===503&&attempt<1){await sleep(4000);continue;}break;}
+        if(!resp.ok){
+          var em=(j.error&&j.error.message)||String(resp.status);
+          throw {code:/token|too (long|large)|exceeds/i.test(em)?'prompt_too_large':'error',message:em};
+        }
+        var cand=(j.candidates||[])[0]||{},txt=((cand.content||{}).parts||[]).map(function(p){return p.text||'';}).join('');
+        if(opts.onText)opts.onText({text:txt,delta:''});
+        return {text:txt,truncated:cand.finishReason==='MAX_TOKENS'};
       }
-      var cand=(j.candidates||[])[0]||{},txt=((cand.content||{}).parts||[]).map(function(p){return p.text||'';}).join('');
-      if(opts.onText)opts.onText({text:txt,delta:''});
-      return {text:txt,truncated:cand.finishReason==='MAX_TOKENS'};
     }
+    throw lastErr||{code:'error'};
   }
   sample.json=async function(input,opts){var r=await sample(input,opts);return JSON.parse(r.text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,''));};
   sample.limits=async function(){return {images:{maxCount:4}};};
