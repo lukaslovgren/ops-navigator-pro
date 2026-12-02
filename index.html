@@ -256,20 +256,26 @@ input,select,textarea{border-radius:8px}
 
 <!-- ===== Firebase-lager: ersätter Claudes databas och lägger till inloggning ===== -->
 <style>
-#authov{position:fixed;inset:0;z-index:99999;background:#f3f5f6;display:none;align-items:center;justify-content:center;font-family:'IBM Plex Sans',system-ui,sans-serif}
-#authov .box{background:#fff;border:1px solid #dbe2e6;border-radius:10px;padding:28px 26px;width:min(340px,90vw);box-shadow:0 6px 24px rgba(0,0,0,.08)}
-#authov h1{font-size:18px;margin:0 0 4px;color:#18242b}
-#authov p{margin:0 0 16px;color:#5d6d76;font-size:13px}
-#authov input{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px 11px;border:1px solid #dbe2e6;border-radius:6px;font:inherit}
-#authov button.go{width:100%;padding:10px;border:0;border-radius:6px;background:#0d6a73;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-#authov button.lnk{background:none;border:0;color:#0d6a73;cursor:pointer;font:inherit;font-size:12px;padding:8px 0 0}
-#authmsg{min-height:18px;font-size:12px;color:#9a1d2b;margin:2px 0 8px}
+#authov{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;font-family:'Courier New',ui-monospace,Menlo,monospace;color:#fff;background:radial-gradient(ellipse at 50% 0%,#3a3b35 0%,#282925 55%,#1c1d1a 100%)}
+#authov:before{content:"";position:absolute;inset:0;opacity:.07;background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 14px)}
+#authov .box{position:relative;width:min(360px,88vw);text-align:left;padding:8px}
+#authov .logo{width:64px;height:64px;margin:0 0 22px;background:#fff;color:#282925;display:flex;align-items:center;justify-content:center;font:900 44px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-2px;border-radius:3px}
+#authov h1{font:800 clamp(26px,7vw,34px)/1.1 'Helvetica Neue',Arial,sans-serif;margin:0 0 14px;color:#fff;letter-spacing:-.5px}
+#authov p.tag{display:inline-block;margin:0 0 24px;padding:5px 10px;background:#cf9d71;color:#282925;font-size:13px}
+#authov input{display:block;width:100%;box-sizing:border-box;margin:0 0 12px;padding:13px 14px;background:rgba(255,255,255,.06);border:2px solid #cf9d71;border-radius:3px;color:#fff;font:inherit;font-size:15px;outline:0}
+#authov input::placeholder{color:rgba(255,255,255,.5)}
+#authov input:focus{background:rgba(255,255,255,.12);border-color:#fff}
+#authov button.go{width:100%;padding:13px;border:2px solid #cf9d71;border-radius:3px;background:#fff;color:#282925;font:800 15px 'Helvetica Neue',Arial,sans-serif;cursor:pointer;transition:.15s}
+#authov button.go:hover{background:#cf9d71}
+#authov button.lnk{background:none;border:0;color:#cf9d71;cursor:pointer;font:inherit;font-size:13px;padding:14px 0 0;text-decoration:underline}
+#authmsg{min-height:20px;font-size:13px;color:#ffcfd2;margin:0 0 6px}
 #chbtn,#chpanel{display:none!important}
-#authout{position:fixed;right:8px;bottom:8px;z-index:9999;font:12px 'IBM Plex Sans',system-ui,sans-serif;background:#fff;border:1px solid #dbe2e6;border-radius:6px;padding:4px 9px;color:#5d6d76;cursor:pointer;opacity:.75}
+#authout{position:fixed;right:8px;bottom:8px;z-index:9999;font:12px 'Courier New',monospace;background:#282925;border:1px solid #cf9d71;border-radius:3px;padding:4px 9px;color:#fff;cursor:pointer;opacity:.8}
 #authout:hover{opacity:1}
 </style>
 <div id="authov"><form class="box" id="authform" autocomplete="on">
-<h1>OPS Navigator Pro</h1><p>Logga in för att fortsätta.</p>
+<div class="logo">V</div>
+<h1>OPS Navigator Pro</h1><p class="tag">Logga in för att fortsätta.</p>
 <input id="authem" type="email" name="email" placeholder="E-post" autocomplete="username" required>
 <input id="authpw" type="password" name="password" placeholder="Lösenord" autocomplete="current-password" required>
 <div id="authmsg"></div>
