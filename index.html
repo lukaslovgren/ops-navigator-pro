@@ -264,6 +264,7 @@ input,select,textarea{border-radius:8px}
 #authov button.go{width:100%;padding:10px;border:0;border-radius:6px;background:#0d6a73;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #authov button.lnk{background:none;border:0;color:#0d6a73;cursor:pointer;font:inherit;font-size:12px;padding:8px 0 0}
 #authmsg{min-height:18px;font-size:12px;color:#9a1d2b;margin:2px 0 8px}
+#chbtn,#chpanel{display:none!important}
 #authout{position:fixed;right:8px;bottom:8px;z-index:9999;font:12px 'IBM Plex Sans',system-ui,sans-serif;background:#fff;border:1px solid #dbe2e6;border-radius:6px;padding:4px 9px;color:#5d6d76;cursor:pointer;opacity:.75}
 #authout:hover{opacity:1}
 </style>
@@ -324,11 +325,54 @@ input,select,textarea{border-radius:8px}
       var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=o.filename||'fil';
       document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);res({});
     }catch(e){rej(e);}});}};
+
+  var WORKER_URL='https://wild-snowflake-eb02.fz2vkk4d8n.workers.dev';
+  var MODELS={quick:'gemini-3.1-flash-lite','default':'gemini-3.7-flash',complex:'gemini-3.7-flash'};
+  function b64(blob){return new Promise(function(res){var f=new FileReader();f.onload=function(){res(String(f.result).split(',')[1]);};f.readAsDataURL(blob);});}
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  async function sample(input,opts){
+    opts=opts||{};
+    if(opts.tools&&opts.tools.length)throw {code:'error',message:'Chatten är inte tillgänglig på hemsidan.'};
+    var msgs=typeof input==='string'?[{role:'user',content:input}]:input;
+    var contents=[];
+    msgs.forEach(function(m){
+      var role=m.role==='assistant'?'model':'user';
+      if(contents.length&&contents[contents.length-1].role===role)contents[contents.length-1].parts.push({text:String(m.content)});
+      else contents.push({role:role,parts:[{text:String(m.content)}]});
+    });
+    if(opts.images&&opts.images.length){
+      var ip=[];
+      for(var i=0;i<opts.images.length;i++){var im=opts.images[i];ip.push({inlineData:{mimeType:im.type||'image/jpeg',data:await b64(im)}});}
+      var lastc=contents[contents.length-1];lastc.parts=ip.concat(lastc.parts);
+    }
+    var body={model:MODELS[opts.modelTier||'default']||MODELS['default'],contents:contents,generationConfig:{maxOutputTokens:8192,temperature:0}};
+    for(var attempt=0;attempt<3;attempt++){
+      if(opts.signal&&opts.signal.aborted)throw {code:'cancelled'};
+      var tok;try{tok=await auth.currentUser.getIdToken();}catch(e){throw {code:'session_expired'};}
+      var resp;
+      try{resp=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tok},body:JSON.stringify(body),signal:opts.signal});}
+      catch(e){if(e&&e.name==='AbortError')throw {code:'cancelled'};throw {code:'network',message:e&&e.message};}
+      if(resp.status===429&&attempt<2){await sleep(20000);continue;}
+      if(resp.status===429)throw {code:'rate_limited'};
+      if(resp.status===401)throw {code:'session_expired'};
+      var j=await resp.json().catch(function(){return {};});
+      if(!resp.ok){
+        var em=(j.error&&j.error.message)||String(resp.status);
+        throw {code:/token|too (long|large)|exceeds/i.test(em)?'prompt_too_large':'error',message:em};
+      }
+      var cand=(j.candidates||[])[0]||{},txt=((cand.content||{}).parts||[]).map(function(p){return p.text||'';}).join('');
+      if(opts.onText)opts.onText({text:txt,delta:''});
+      return {text:txt,truncated:cand.finishReason==='MAX_TOKENS'};
+    }
+  }
+  sample.json=async function(input,opts){var r=await sample(input,opts);return JSON.parse(r.text.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g,''));};
+  sample.limits=async function(){return {images:{maxCount:4}};};
   window.claude={use:function(n){
     if(n==='db')return readyP.then(function(){return fs;});
     if(n==='user')return Promise.resolve({can:function(){return true;},isOwner:function(){return true;},canEdit:function(){return true;}});
     if(n==='downloads')return Promise.resolve(dl);
-    return Promise.resolve(null); // sample (Claude-funktioner) finns inte utanför claude.ai
+    if(n==='sample')return Promise.resolve(WORKER_URL?sample:null);
+    return Promise.resolve(null);
   }};
 })();
 </script>
