@@ -2764,7 +2764,7 @@ function htmlDash(){
   var esc2=esc,actCards='',nOk=0,okList='';
   var splitT=function(s){var m=s.search(/\. (?=[A-ZÅÄÖ])/);return m>0?[s.slice(0,m),s.slice(m+2)]:[s,''];};
   var goOf=function(s){
-    if(/^(Foodcost|Teoretisk foodcost|Faktisk foodcost)/.test(s))return ['tfc:an','Öppna analys'];
+    if(/^(Foodcost|Teoretisk foodcost|Faktisk foodcost)/.test(s))return ['food:'+mm,'Öppna inköp'];
     if(/^P-mat/.test(s))return ['waste','Lägg in P-mat'];
     if(/^Waste/.test(s))return ['waste','Öppna waste'];
     if(/^Recensioner/.test(s))return ['day','Lägg in recensioner'];
@@ -2816,7 +2816,7 @@ function htmlDash(){
   var hMonth='<div class="panel d-month"><h2>Resultat '+mn2+' <small>'+YEAR+' · hela månaden</small></h2><div class="body"><div class="d-kpis">'+MP.join('')+'</div></div></div>';
   return h+hHero+'<div class="d-kpis">'+KP.join('')+'</div>'+hMiss+hChart+hMonth+hTodo;
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
 
 function htmlOver(){
