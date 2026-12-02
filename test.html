@@ -388,7 +388,7 @@ input,select,textarea,button,td,th,.card .v{font-variant-numeric:tabular-nums}
 header.top{padding-block:18px 10px;align-items:center;gap:10px 14px;flex-wrap:wrap}
 header.top h1{font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin:0}
 header.top h1::before{content:'OP';display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#0f4c5c;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
-#yrh,#rname,#unitnow{display:none!important}
+@media (min-width:761px){#yrh,#rname,#unitnow{display:none!important}}
 #unitbox{margin-left:auto;display:flex;gap:8px;align-items:center}
 #unitbox select{font:500 13px var(--f-body)!important;color:var(--ink)!important;border:0!important;background:var(--surface)!important;border-radius:10px!important;padding:8px 10px!important;box-shadow:var(--shadow)}
 header.top>div:last-child{display:flex;gap:12px;align-items:center}
@@ -515,6 +515,12 @@ thead th{font-weight:600;letter-spacing:.02em}
   .xac{flex-wrap:wrap;gap:10px 12px}.xac .xtx{flex-basis:calc(100% - 50px)}.xac .btn{margin-left:46px}
   .xlegend{gap:8px 16px;font-size:13px}
   #moremenu{right:-4px}
+  #mdact .hdr-actions{flex-direction:column;align-items:stretch;gap:8px;width:100%}
+  #mdact .mmwrap{width:100%}
+  #mdact #morebtn{display:none}
+  #mdact #moremenu[hidden],#mdact #moremenu{display:flex!important;position:static;box-shadow:none;padding:0;min-width:0;background:none;gap:8px}
+  #mdact #moremenu .btn{background:var(--surface);box-shadow:var(--shadow);text-align:center}
+  #mdact #chbtn{width:100%}
 }
 
 </style>
