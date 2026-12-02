@@ -465,6 +465,7 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xst{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c3ccd2;flex:none;margin-left:auto}.xst.pos{background:var(--ok)}.xst.neg{background:var(--bad)}.xst.warn{background:var(--warn)}
 .d-k .xpb{height:6px;border-radius:99px;background:var(--head);overflow:hidden;margin-bottom:9px}.d-k .xpb i{display:block;height:100%;border-radius:99px;background:#9aa8b0}.d-k .xpb i.pos{background:var(--ok)}.d-k .xpb i.neg{background:var(--bad)}
 .d-k .s{font-size:12.5px;color:var(--muted);line-height:1.4}
+.d-k.xmiss{background:#fdf2f1;box-shadow:inset 0 0 0 1.5px #f0b4af,var(--shadow)}.d-k.xmiss .v>span:first-child{color:var(--bad)}.d-k.xmiss .s{color:#a5453e}.d-k .xtg.xbad{background:var(--bad);color:#fff}.d-k.xmiss .xtg:not(.xbad){background:#fbe0dd;color:#a5453e}
 .d-miss{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px 18px;color:var(--muted);font-size:14px;margin-bottom:16px}
 .d-miss b{color:var(--ink);font-weight:600}
 /* diagram */
@@ -2779,7 +2780,7 @@ function htmlDash(){
   // nyckeltal
   var miss=[],addMiss=function(x){if(miss.indexOf(x)<0)miss.push(x);};
   var arrowOf=function(tx){return /^\+/.test(tx)?'↑':/^[−-]/.test(tx)?'↓':'';};
-  var tile=function(l,v,s,c,o){o=o||{};var ar=o.ar?arrowOf(v):'';return '<div class="d-k"><div class="l"><span>'+l+'</span>'+(o.tag?'<span class="xtg">'+o.tag+'</span>':'')+'</div><div class="v"><span>'+v+'</span>'+(ar?'<span class="xar '+(c||'')+'">'+ar+'</span>':'')+'<i class="xst '+(c||'')+'"></i></div>'+(o.bar!=null?'<div class="xpb"><i class="'+(c||'')+'" style="width:'+Math.round(Math.max(0,Math.min(1,o.bar))*100)+'%"></i></div>':'')+'<div class="s">'+s+'</div></div>';};
+  var tile=function(l,v,s,c,o){o=o||{};var ar=o.ar?arrowOf(v):'';return '<div class="d-k'+(c==='neg'?' xmiss':'')+'"><div class="l"><span>'+l+'</span>'+(c==='neg'?'<span class="xtg xbad">Under mål</span>':'')+(o.tag?'<span class="xtg">'+o.tag+'</span>':'')+'</div><div class="v"><span>'+v+'</span>'+(ar?'<span class="xar '+(c||'')+'">'+ar+'</span>':'')+'<i class="xst '+(c||'')+'"></i></div>'+(o.bar!=null?'<div class="xpb"><i class="'+(c||'')+'" style="width:'+Math.round(Math.max(0,Math.min(1,o.bar))*100)+'%"></i></div>':'')+'<div class="s">'+s+'</div></div>';};
   var isDone=A.filled>=7||end<t,KP=[],MP=[],hd=A.hrs-A.tgt,rw=revAgg(days),rm=revAgg(mDays),mn2=MONTHS[mm].toLowerCase();
   if(vsPy!=null)KP.push(tile('COMP SALE vecka '+wn,dashSgn(vsPy),A.pyBase>0?'mot '+nf(A.pyBase)+' kr föregående år':'väntar på utfall',cl(cA(vsPy)),{ar:1}));else addMiss('jämförelsetal');
   if(A.hrs)KP.push(tile('Timmar mot mål vecka '+wn,(hd>0?'+':hd<0?'−':'')+nf(Math.abs(hd))+' tim','mål '+nf(A.tgt)+' tim · faktiskt '+nf(A.hrs),cl(hd,true),{ar:1,bar:A.tgt>0?A.hrs/A.tgt:null}));else addMiss('timmar');
