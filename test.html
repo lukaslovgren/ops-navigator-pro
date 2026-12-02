@@ -2772,7 +2772,7 @@ function htmlDash(){
     if(/timmar|timmål|^Timmar/i.test(s))return ['day','Öppna dag för dag'];
     return ['day','Öppna dag för dag'];
   };
-  var cardOf=function(o){var s=splitT(o.t),g=goOf(o.t);return '<div class="xac '+o.sev+'"><span class="xic">'+(o.sev==='neg'?'!':'?')+'</span><div class="xtx"><b>'+esc(s[0])+'</b>'+(s[1]?'<span>'+esc(s[1])+'</span>':'')+'</div><button type="button" class="btn alt" data-go="'+g[0]+'">'+g[1]+'</button></div>';};
+  var cardOf=function(o){var s=splitT(o.t),g=goOf(o.t);return '<div class="xac '+o.sev+'"><span class="xic">'+(o.sev==='neg'?'!':'?')+'</span><div class="xtx"><b>'+esc(s[0])+'</b>'+(s[1]?'<span>'+esc(s[1])+'</span>':'')+'</div><button type="button" class="btn alt" data-xgo="'+g[0]+'">'+g[1]+'</button></div>';};
   var items=todo.map(function(x){return typeof x==='string'?{t:x,sev:'warn'}:{t:x.t,sev:x.c==='pos'?'pos':'neg'};});
   var sevO={neg:0,warn:1,pos:2};
   items=items.map(function(o,i){o.i=i;return o;}).sort(function(a,b){return sevO[a.sev]-sevO[b.sev]||a.i-b.i;});
@@ -2801,7 +2801,7 @@ function htmlDash(){
   if(!rm.n)MP.push(tile('Recensioner '+mn2,'–','inga recensioner inlagda',''));else if(rm.n)MP.push(tile('Recensioner '+mn2,rm.avg.toFixed(2).replace('.',','),rm.n+' st · mål '+nf(revGoal(),(revGoal()%1)?2:0),rm.avg<revGoal()?'neg':'pos'));
   MP.push(fcv2!=null?tile('Foodcost '+mn2,pf(fcv2),fcAct!=null?('faktisk enligt inventering'+(theo!=null?' · teoretisk '+pf(theo):'')):'teoretisk (utgående inventering saknas)',fcAct!=null?cl(fcAct-lim,true):'',{tag:'mål '+pf(lim,0),bar:lim>0?fcv2/lim:null}):tile('Foodcost '+mn2,'–','saknar försäljningsrapport',''));
   MP.push(tile('Waste & P-mat '+mn2,nf(WM.w+WM.p)+' kr','waste '+nf(WM.w)+' · P-mat '+nf(WM.p),''));
-  var hMiss=miss.length?'<div class="d-miss"><b>Saknas:</b><span>'+miss.join(' · ')+'</span><button type="button" class="xlnk" data-go="day">Fyll i →</button></div>':'';
+  var hMiss=miss.length?'<div class="d-miss"><b>Saknas:</b><span>'+miss.join(' · ')+'</span><button type="button" class="xlnk" data-xgo="day">Fyll i →</button></div>':'';
   // huvudsiffror
   var vals=rows.map(function(r){return r.act!=null?r.act:(r.fc||r.plan||0);}),vmax=Math.max.apply(null,vals.concat([1])),strong=null;
   rows.forEach(function(r,i2){if(vals[i2]>0&&(!strong||vals[i2]>strong.v))strong={v:vals[i2],d:r.dt};});
@@ -2816,7 +2816,7 @@ function htmlDash(){
   var hMonth='<div class="panel d-month"><h2>Resultat '+mn2+' <small>'+YEAR+' · hela månaden</small></h2><div class="body"><div class="d-kpis">'+MP.join('')+'</div></div></div>';
   return h+hHero+'<div class="d-kpis">'+KP.join('')+'</div>'+hMiss+hChart+hMonth+hTodo;
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;var g=String(b.dataset.go).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
 
 function htmlOver(){
