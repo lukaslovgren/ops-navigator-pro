@@ -525,6 +525,22 @@ thead th{font-weight:600;letter-spacing:.02em}
   #mdact #moremenu .btn{background:var(--surface);box-shadow:var(--shadow);text-align:center}
   #mdact #chbtn{width:100%}
 }
+/* optimering foodcost */
+.xo-sc{width:100%;height:auto;display:block;margin:4px 0 18px}.xo-ax{font-size:11px;fill:var(--muted);font-family:var(--f-num)}.xo-at{font-size:11.5px;fill:var(--muted);font-weight:600}.xo-ql{font-size:11px;font-weight:700;letter-spacing:.08em}
+.xo-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.xo-qc{background:var(--surface);border-radius:12px;padding:16px;box-shadow:var(--shadow)}.xo-qc p{font-size:12.5px;color:var(--muted);line-height:1.45;margin:6px 0 12px}
+.xo-qh{display:flex;align-items:center;gap:8px}.xo-qh i{width:10px;height:10px;border-radius:50%;flex:none}.xo-qh b{font-size:15px}.xo-qh span{margin-left:auto;font-size:12px;color:var(--muted)}
+.xo-qc.ok .xo-qh i{background:var(--ok)}.xo-qc.warn .xo-qh i{background:var(--warn)}.xo-qc.acc .xo-qh i{background:var(--accent)}.xo-qc.bad .xo-qh i{background:var(--bad)}
+.xo-qc.ok{box-shadow:inset 0 3px 0 var(--ok),var(--shadow)}.xo-qc.warn{box-shadow:inset 0 3px 0 var(--warn),var(--shadow)}.xo-qc.acc{box-shadow:inset 0 3px 0 var(--accent),var(--shadow)}.xo-qc.bad{box-shadow:inset 0 3px 0 var(--bad),var(--shadow)}
+.xo-qc ul{list-style:none;margin:0;padding:0}.xo-qc li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.xo-qc li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xo-qc li em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap;font-family:var(--f-num)}
+.xo-more{font-size:12px;color:var(--muted);padding-top:8px}
+.xo-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.xo-h{font-size:13.5px;font-weight:700;color:var(--hd)}.xo-h2{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.xo-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 72px;gap:12px;align-items:center;padding:5px 0;font-size:13px}.xo-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xo-b{position:relative;height:10px;border-radius:99px;background:var(--head);display:block}.xo-b i{display:block;height:100%;border-radius:99px}.xo-b i.ok{background:var(--ok)}.xo-b i.bad{background:var(--bad)}.xo-b u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--hd);border-radius:2px;text-decoration:none}
+.xo-v{text-align:right;font-family:var(--f-num);font-weight:600;white-space:nowrap}
+.xo-det summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--hd);list-style:none}.xo-det summary::-webkit-details-marker{display:none}.xo-det summary::before{content:'▸';margin-right:8px;color:var(--muted)}.xo-det[open] summary::before{content:'▾'}
+@media(max-width:760px){.xo-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;gap:8px}}
 /* mjukare tabeller så alla flikar matchar översikten */
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--plan:#fffcee;--actual:#f3f7fc;--sat:#fffaf0;--sun:#fff4e0}}
 :root[data-theme="light"]{--plan:#fffcee;--actual:#f3f7fc;--sat:#fffaf0;--sun:#fff4e0}
@@ -4582,17 +4598,54 @@ function htmlOpt(C){
     var ex=Object.keys(extra).map(function(k){return extra[k];}).filter(function(e){return e.qty>0&&e.net>0;}).sort(function(a,b){return b.net-a.net;});
     if(gl.length<2&&!ex.length)return;
     var key=gs==='tot'?'tot':'m',all=gl.slice().sort(function(a,b){return b[key]-a[key];});
-    var rowf=function(r,i){return '<tr><td class="n" style="color:var(--muted)">'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+nm(r.qty,0)+'</td><td class="n">'+nk(r.p)+'</td><td class="n">'+nk(r.c)+'</td><td class="n '+(r.m<0?'neg':'')+'" style="font-weight:700">'+nk(r.m)+' kr</td><td class="n '+(r.pc<0?'neg':'')+'">'+pf(r.pc,0)+'</td><td class="n">'+pf(r.fc,0)+'</td><td class="n '+(r.tot<0?'neg':'')+'">'+nf(r.tot)+' kr</td></tr>';};
-    var tbl=function(rows){return '<div class="scroll" style="max-height:640px"><table class="tf"><thead><tr><th>#</th><th class="l">Maträtt</th><th>Sålda</th><th>Pris/portion</th><th>Råvara/portion</th><th>Bruttomarginal/portion</th><th>Marginal %</th><th>Foodcost %</th><th>Totalt i månaden</th></tr></thead><tbody>'+rows.map(rowf).join('')+ex.map(function(e){return '<tr style="color:var(--muted)"><td class="n">–</td><td>'+esc(e.n)+'</td><td class="n">'+nm(e.qty,0)+'</td><td class="n">'+nk(e.net/e.qty)+'</td><td class="n" colspan="5" style="text-align:left">Kan inte rankas: '+esc(e.why)+'</td></tr>';}).join('')+'</tbody></table></div>';};
-    h+='<div class="panel"><h2>Bruttomarginal per rätt: från bäst till sämst</h2><div class="body"><div class="toolbar" style="margin:0 0 6px"><span class="tfnote" style="margin:0">Bruttomarginal = försäljningspris (netto) minus råvarukostnad, i kronor. Rangordna efter:</span><span class="seg"><button data-tfa="gmsort" data-k="port" aria-pressed="'+(gs==='port')+'">Kronor per portion</button><button data-tfa="gmsort" data-k="tot" aria-pressed="'+(gs==='tot'?'true':'false')+'">Totalt i månaden</button></span></div></div>'+tbl(all)+'<div class="body"><p class="tfnote" style="margin:0">Skrolla i listan. Nummer 1 har högst bruttomarginal, sista rankade raden lägst. '+all.length+' rätter har fullständigt recept och rankas'+(ex.length?'; '+ex.length+' sålda produkter saknar recept eller råvarupris och ligger sist utan ranking (koppla dem under Försäljning).':'.')+'</p></div></div>';
-
-    // lista 2: foodcost % från lägst (bäst) till högst (sämst)
+    var tQty=0,tNet=0,tCost=0;gl.forEach(function(r){tQty+=r.qty;tNet+=r.p*r.qty;tCost+=r.c*r.qty;});
+    var avgFc=tNet>0?tCost/tNet:0,avgM=tQty>0?(tNet-tCost)/tQty:0,popT=gl.length?0.7*tQty/gl.length:0,totM=tNet-tCost;
+    var quad=function(r){var hiP=r.qty>=popT,hiM=r.m>=avgM;return hiP&&hiM?'s':hiP?'w':hiM?'p':'d';};
+    var Q={s:[],w:[],p:[],d:[]};gl.forEach(function(r){Q[quad(r)].push(r);});
+    Object.keys(Q).forEach(function(k){Q[k].sort(function(a,b){return b.tot-a.tot;});});
+    var over=gl.filter(function(r){return r.fc>T;}).map(function(r){r.ex=r.qty*(r.c-T*r.p);return r;}).sort(function(a,b){return b.ex-a.ex;}),sumEx=0;over.forEach(function(r){sumEx+=r.ex;});
+    var bestM=gl.slice().sort(function(a,b){return b.m-a.m;})[0];
+    var otile=function(l,v,s2,c){return '<div class="d-k'+(c==='neg'?' xmiss':c==='pos'?' xhit':'')+'"><div class="l"><span>'+l+'</span>'+(c==='neg'?'<span class="xtg xbad">Över mål</span>':c==='pos'?'<span class="xtg xgood">På mål</span>':'')+'</div><div class="v"><span>'+v+'</span></div><div class="s">'+s2+'</div></div>';};
+    h+='<div class="d-kpis">'
+      +otile('Foodcost i snitt',pf(avgFc),'viktat på sålda portioner · mål '+nm(tg,1)+' %',avgFc>T?'neg':'pos')
+      +otile('Rätter över målet',over.length+' av '+gl.length,over.length?'ca '+nf(sumEx)+' kr i månaden över målnivån':'alla rätter ligger under målnivån',over.length?'neg':'pos')
+      +otile('Bruttomarginal i månaden',nf(totM)+' kr','snitt '+nm(avgM,0)+' kr per portion','')
+      +otile('Högst marginal per portion',bestM?nm(bestM.m,0)+' kr':'–',bestM?esc(bestM.n):'','')+'</div>';
+    var W=760,H=340,pl=54,pr=14,pt=14,pb=40,iw=W-pl-pr,ih=H-pt-pb;
+    var mxQ=Math.max.apply(null,gl.map(function(r){return r.qty;}).concat([1]))*1.06,mxM=Math.max.apply(null,gl.map(function(r){return r.m;}).concat([1]))*1.08,mnM=Math.min.apply(null,gl.map(function(r){return r.m;}).concat([0]));
+    var sx=function(v){return pl+v/mxQ*iw;},sy=function(v){return pt+(mxM-v)/(mxM-mnM)*ih;},mxS=Math.max.apply(null,gl.map(function(r){return r.p*r.qty;}).concat([1]));
+    var qc={s:'var(--ok)',w:'var(--warn)',p:'var(--accent)',d:'var(--bad)'},qx=sx(popT),qy=sy(avgM);
+    var sv='<svg class="xo-sc" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Menymatris: sålda portioner mot bruttomarginal">'
+     +'<rect x="'+qx+'" y="'+pt+'" width="'+(pl+iw-qx)+'" height="'+(qy-pt)+'" fill="var(--ok)" opacity=".08"/>'
+     +'<rect x="'+qx+'" y="'+qy+'" width="'+(pl+iw-qx)+'" height="'+(pt+ih-qy)+'" fill="var(--warn)" opacity=".10"/>'
+     +'<rect x="'+pl+'" y="'+pt+'" width="'+(qx-pl)+'" height="'+(qy-pt)+'" fill="var(--accent)" opacity=".07"/>'
+     +'<rect x="'+pl+'" y="'+qy+'" width="'+(qx-pl)+'" height="'+(pt+ih-qy)+'" fill="var(--bad)" opacity=".08"/>';
+    for(var gi=0;gi<=4;gi++){var xv=mxQ*gi/4,yv=mnM+(mxM-mnM)*gi/4;
+      sv+='<text x="'+sx(xv)+'" y="'+(pt+ih+16)+'" text-anchor="middle" class="xo-ax">'+nm(xv,0)+'</text><text x="'+(pl-8)+'" y="'+(sy(yv)+4)+'" text-anchor="end" class="xo-ax">'+nm(yv,0)+'</text>';}
+    sv+='<line x1="'+qx+'" y1="'+pt+'" x2="'+qx+'" y2="'+(pt+ih)+'" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".6"/><line x1="'+pl+'" y1="'+qy+'" x2="'+(pl+iw)+'" y2="'+qy+'" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".6"/>'
+     +'<text x="'+(pl+iw-8)+'" y="'+(pt+16)+'" text-anchor="end" class="xo-ql" fill="var(--ok)">STJÄRNOR</text><text x="'+(pl+iw-8)+'" y="'+(pt+ih-8)+'" text-anchor="end" class="xo-ql" fill="#a86b00">ARBETSHÄSTAR</text><text x="'+(pl+8)+'" y="'+(pt+16)+'" class="xo-ql" fill="var(--accent)">PUSSEL</text><text x="'+(pl+8)+'" y="'+(pt+ih-8)+'" class="xo-ql" fill="var(--bad)">HUNDAR</text>'
+     +'<text x="'+(pl+iw/2)+'" y="'+(H-4)+'" text-anchor="middle" class="xo-at">Sålda portioner i månaden →</text><text transform="translate(12 '+(pt+ih/2)+') rotate(-90)" text-anchor="middle" class="xo-at">Bruttomarginal kr/portion →</text>';
+    gl.forEach(function(r){var q=quad(r);sv+='<circle cx="'+sx(r.qty).toFixed(1)+'" cy="'+sy(r.m).toFixed(1)+'" r="'+(4+Math.sqrt(r.p*r.qty/mxS)*9).toFixed(1)+'" fill="'+qc[q]+'" fill-opacity=".72" stroke="#fff" stroke-width="1.2"><title>'+esc(r.n)+' · '+nm(r.qty,0)+' sålda · '+nm(r.m,0)+' kr marginal/portion · foodcost '+pf(r.fc,0)+'</title></circle>';});
+    sv+='</svg>';
+    var qd={s:['Stjärnor','Säljer bra och tjänar bra. Behåll och lyft fram.','ok'],w:['Arbetshästar','Säljer mycket men låg marginal. Höj priset lite eller sänk råvarukostnaden.','warn'],p:['Pussel','Bra marginal men säljer lite. Lyft fram i menyn och be personalen tipsa.','acc'],d:['Hundar','Låg marginal och lite försäljning. Gör om eller överväg att ta bort.','bad']};
+    var qcard=function(k){var L=Q[k],q=qd[k];return '<div class="xo-qc '+q[2]+'"><div class="xo-qh"><i></i><b>'+q[0]+'</b><span>'+L.length+' rätter</span></div><p>'+q[1]+'</p>'+(L.length?'<ul>'+L.slice(0,6).map(function(r){return '<li><span>'+esc(r.n)+'</span><em>'+nm(r.qty,0)+' st · '+nm(r.m,0)+' kr</em></li>';}).join('')+'</ul>'+(L.length>6?'<div class="xo-more">+ '+(L.length-6)+' till</div>':''):'<div class="xo-more">Inga rätter här</div>')+'</div>';};
+    h+='<div class="panel"><h2>Meny-matris: vad ska du lyfta, justera eller ta bort?</h2><div class="body"><p class="tfnote" style="margin:0 0 10px">Varje prick är en maträtt. Ju längre till höger, desto fler sålda. Ju högre upp, desto mer tjänar du per portion. Större prick = större försäljning i kronor. De streckade linjerna visar snittet (marginal '+nm(avgM,0)+' kr per portion; populär = minst 70 % av en jämn fördelning, ca '+nm(popT,0)+' portioner). Håll muspekaren över en prick för att se rätten.</p>'+sv+'<div class="xo-q">'+qcard('s')+qcard('w')+qcard('p')+qcard('d')+'</div></div></div>';
+    var oc=over.slice(0,8).map(function(r){var np=Math.ceil(r.c/T/5)*5,nc=T*r.p;return '<div class="xac neg"><span class="xic">!</span><div class="xtx"><b>'+esc(r.n)+': foodcost '+pf(r.fc,0)+' mot mål '+nm(tg,0)+' %</b><span>Höj priset från ca '+nm(r.p,0)+' till ca '+nm(np,0)+' kr (netto, exkl. moms), eller sänk råvarukostnaden från '+nm(r.c,0)+' till '+nm(nc,0)+' kr per portion. '+nm(r.qty,0)+' sålda: ca '+nf(r.ex)+' kr i månaden över målnivån.</span></div></div>';}).join('');
+    h+='<div class="panel"><h2>Rätter att åtgärda</h2><div class="body"><div class="toolbar" style="margin:0 0 12px;gap:10px;align-items:center"><span class="tfnote" style="margin:0">Målnivå foodcost:</span><input id="antgt" type="text" inputmode="decimal" value="'+String(tg).replace('.',',')+'" aria-label="Målnivå foodcost i procent" style="width:64px;text-align:right"><span class="tfnote" style="margin:0">% · rätter över målet, störst effekt först</span></div>'
+      +(oc||'<div class="d-allok"><i class="xst pos"></i> Alla rätter ligger under målnivån på '+nm(tg,1)+' %.</div>')+(over.length>8?'<p class="tfnote" style="margin:10px 0 0">+ '+(over.length-8)+' rätter till över målet, se tabellen längst ner.</p>':'')+'</div></div>';
+    var bar=function(label,val,txt,frac,tone,mark){return '<div class="xo-r"><span class="xo-n" title="'+esc(label)+'">'+esc(label)+'</span><span class="xo-b"><i class="'+tone+'" style="width:'+Math.max(2,Math.min(100,frac*100)).toFixed(1)+'%"></i>'+(mark!=null?'<u style="left:'+Math.min(100,mark*100).toFixed(1)+'%"></u>':'')+'</span><span class="xo-v">'+txt+'</span></div>';};
+    var topN=all.slice(0,8),botN=all.slice(-5).reverse(),mx1=Math.max.apply(null,all.map(function(r){return Math.max(r[key],0);}).concat([1]));
+    var rowM=function(r){return bar(r.n,r[key],(gs==='tot'?nf(r.tot)+' kr':nm(r.m,0)+' kr'),Math.max(r[key],0)/mx1,r[key]<0?'bad':'ok');};
+    var byFc=gl.slice().sort(function(a,b){return b.fc-a.fc;}),mx2=Math.max(T*1.6,byFc.length?byFc[0].fc:0.1);
+    var rowF=function(r){return bar(r.n,r.fc,pf(r.fc,0),r.fc/mx2,r.fc>T?'bad':'ok',T/mx2);};
+    h+='<div class="panel"><h2>Rangordning</h2><div class="body"><div class="xo-2"><div><div class="toolbar" style="margin:0 0 10px"><b class="xo-h">Högst bruttomarginal</b><span class="seg"><button data-tfa="gmsort" data-k="port" aria-pressed="'+(gs==='port')+'">Kr per portion</button><button data-tfa="gmsort" data-k="tot" aria-pressed="'+(gs==='tot'?'true':'false')+'">Totalt i månaden</button></span></div>'+topN.map(rowM).join('')+'<div class="xo-h xo-h2">Lägst bruttomarginal</div>'+botN.map(rowM).join('')+'</div>'
+      +'<div><div class="toolbar" style="margin:0 0 10px"><b class="xo-h">Högst foodcost %</b><span class="tfnote" style="margin:0">svart streck = mål '+nm(tg,0)+' %</span></div>'+byFc.slice(0,8).map(rowF).join('')+'<div class="xo-h xo-h2">Lägst foodcost %</div>'+byFc.slice(-5).reverse().map(rowF).join('')+'</div></div></div></div>';
     var FS=TV.fcSort||{k:'fc',d:'asc'},fkey={qty:function(r){return r.qty;},p:function(r){return r.p;},c:function(r){return r.c;},fc:function(r){return r.c/r.p;},m:function(r){return r.m;},tot:function(r){return r.tot;}}[FS.k]||function(r){return r.c/r.p;};
     var fl=gl.slice().sort(function(a,b){return (fkey(a)-fkey(b))*(FS.d==='desc'?-1:1);});
     var fth=function(k,t){return '<th><button type="button" data-tfa="fcsort" data-k="'+k+'" title="Sortera" style="all:unset;cursor:pointer;font-weight:inherit;text-transform:inherit;letter-spacing:inherit">'+t+' '+(FS.k===k?(FS.d==='asc'?'▲':'▼'):'↕')+'</button></th>';};
-    var rowf2=function(r,i){var f=r.c/r.p;return '<tr><td class="n" style="color:var(--muted)">'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+nm(r.qty,0)+'</td><td class="n">'+nk(r.p)+'</td><td class="n">'+nk(r.c)+'</td><td class="n '+(f>T?'neg':'')+'" style="font-weight:700">'+pf(f)+'</td><td class="n">'+nk(r.m)+' kr</td><td class="n">'+nf(r.tot)+' kr</td></tr>';};
-    var tbl2='<div class="scroll" style="max-height:640px"><table class="tf"><thead><tr><th>#</th><th class="l">Maträtt</th>'+fth('qty','Sålda')+fth('p','Pris/portion')+fth('c','Råvara/portion')+fth('fc','Foodcost %')+fth('m','Bruttomarginal/portion')+fth('tot','Totalt i månaden')+'</tr></thead><tbody>'+fl.map(rowf2).join('')+ex.map(function(e){return '<tr style="color:var(--muted)"><td class="n">–</td><td>'+esc(e.n)+'</td><td class="n">'+nm(e.qty,0)+'</td><td class="n">'+nk(e.net/e.qty)+'</td><td class="n" colspan="4" style="text-align:left">Kan inte rankas: '+esc(e.why)+'</td></tr>';}).join('')+'</tbody></table></div>';
-    h+='<div class="panel"><h2>Foodcost % per rätt: från lägst till högst</h2><div class="body"><p class="tfnote" style="margin:0">Foodcost % = råvarukostnad ÷ försäljningspris (netto). Lägst procent är bäst. Rött = över målnivån på '+nm(tg,1)+' % (ändras under Analys resultat).</p></div>'+tbl2+'<div class="body"><p class="tfnote" style="margin:0">Skrolla i listan. '+fl.length+' rätter rankas.</p></div></div>';
+    var rowf2=function(r,i){var f=r.c/r.p;return '<tr><td class="n" style="color:var(--muted)">'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+nm(r.qty,0)+'</td><td class="n">'+nm(r.p,0)+'</td><td class="n">'+nm(r.c,0)+'</td><td class="n '+(f>T?'neg':'')+'" style="font-weight:700">'+pf(f)+'</td><td class="n">'+nm(r.m,0)+' kr</td><td class="n">'+nf(r.tot)+' kr</td></tr>';};
+    var tbl2='<div class="scroll" style="max-height:640px"><table class="tf"><thead><tr><th>#</th><th class="l">Maträtt</th>'+fth('qty','Sålda')+fth('p','Pris/portion')+fth('c','Råvara/portion')+fth('fc','Foodcost %')+fth('m','Bruttomarginal/portion')+fth('tot','Totalt i månaden')+'</tr></thead><tbody>'+fl.map(rowf2).join('')+ex.map(function(e){return '<tr style="color:var(--muted)"><td class="n">–</td><td>'+esc(e.n)+'</td><td class="n">'+nm(e.qty,0)+'</td><td class="n">'+nm(e.net/e.qty,0)+'</td><td class="n" colspan="4" style="text-align:left">Kan inte rankas: '+esc(e.why)+'</td></tr>';}).join('')+'</tbody></table></div>';
+    h+='<div class="panel"><details id="optall"'+(TV.optOpen?' open':'')+' class="xo-det"><summary>Visa alla '+fl.length+' rätter i tabell (sorterbar)</summary>'+tbl2+'<div class="body"><p class="tfnote" style="margin:0">Foodcost % = råvarukostnad ÷ försäljningspris (netto). Rött = över målnivån på '+nm(tg,1)+' %.'+(ex.length?' '+ex.length+' sålda produkter saknar recept eller råvarupris och kan inte rankas (koppla dem under Försäljning).':'')+'</p></div></details></div>';
   })();
   h+=htmlSimplify(C,R);
   return h;
@@ -4917,6 +4970,7 @@ document.addEventListener('change',function(e){
   var v=parseFloat(String(el.value).replace(',','.'));if(!(v>0&&v<=90))return;
   TV.target=v;try{localStorage.setItem('tfTarget',String(v));}catch(x){}renderView();
 });
+document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='optall')TV.optOpen=e.target.open;},true);
 try{var _t=parseFloat(localStorage.getItem('tfTarget'));if(_t>0)TV.target=_t;}catch(x){}
 document.addEventListener('input',function(e){
   var el=e.target;if(V.view!=='tfc'||TV.sub!=='waste'||!el.matches||!el.matches('[data-wd]'))return;
