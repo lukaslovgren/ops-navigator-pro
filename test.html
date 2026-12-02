@@ -501,7 +501,7 @@ thead th{font-weight:600;letter-spacing:.02em}
 .d-ok summary::-webkit-details-marker{display:none}.d-ok summary .xst{margin:0}
 .d-ok ul{margin:6px 0 4px;padding-left:34px;color:var(--muted);font-size:14px}.d-ok li{margin:6px 0}
 .d-allok{display:flex;align-items:center;gap:8px;color:var(--ok);font-weight:600}.d-allok .xst{margin:0}
-.d-month .d-kpis{margin-bottom:0}
+.d-month .d-kpis{margin-bottom:0;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.d-month .d-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* mobil */
 @media (max-width:760px){
   header.top{padding-block:12px 6px}
