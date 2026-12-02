@@ -2789,7 +2789,7 @@ function htmlDash(){
   if(fcv2!=null)KP.push(tile('Foodcost '+mn2,pf(fcv2),fcAct!=null?('faktisk enligt inventering'+(theo!=null?' · teoretisk '+pf(theo):'')):'teoretisk (utgående inventering saknas)',fcAct!=null?cl(fcAct-lim,true):'',{tag:'mål '+pf(lim,0),bar:lim>0?fcv2/lim:null}));else KP.push(tile('Foodcost '+mn2,'–','saknar försäljningsrapport',''));
   if(!isDone){if(wBase>0)KP.push(tile('Kvar att köpa in vecka '+wn,(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr','av budget '+nf(wBud)+' kr · inköpt '+nf(wReal)+' kr'+(wLeft<0?' · över budget':''),wLeft<0?'neg':'pos',{bar:wBud>0?wReal/wBud:0}));else KP.push(tile('Kvar att köpa in vecka '+wn,'–','saknar försäljning för inköpsbudget',''));}
   KP.push(tile('Waste & P-mat '+mn2,nf(WM.w+WM.p)+' kr',(MS>0?pf((WM.w+WM.p)/MS)+' av försäljningen · ':'')+'waste '+nf(WM.w)+' · P-mat '+nf(WM.p),''));
-  if(aveG!=null)KP.push(tile('Snitt per gäst',nf(aveG)+' kr',nf(A.guests)+' gäster',''));else KP.push(tile('Snitt per gäst','–','inga gäster inlagda',''));
+  
   if(rw.n)KP.push(tile('Recensioner vecka '+wn,rw.avg.toFixed(2).replace('.',','),rw.n+' st · mål '+nf(revGoal(),(revGoal()%1)?2:0),rw.avg<revGoal()?'neg':'pos'));else KP.push(tile('Recensioner vecka '+wn,'–','inga recensioner inlagda',''));
   if(noP.length)addMiss('P-mat '+noP.length+(noP.length===1?' dag':' dagar'));
   if((A.remain>0&&remPlan<=0)||(mL.n&&mL.pr<=0))addMiss('plan för kommande dagar');
