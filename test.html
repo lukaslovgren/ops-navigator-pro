@@ -2814,7 +2814,7 @@ function htmlDash(){
    +(remPlan>0?'<div><span>Utfall + plan</span><b>'+nf(planLand)+' kr</b></div>':'')
    +'</div>'+spark+'</div></div>';
   var hMonth='<div class="panel d-month"><h2>Resultat '+mn2+' <small>'+YEAR+' · hela månaden</small></h2><div class="body"><div class="d-kpis">'+MP.join('')+'</div></div></div>';
-  return h+hHero+'<div class="d-kpis">'+KP.join('')+'</div>'+hMiss+hChart+hMonth+hBW+hTodo;
+  return h+hHero+'<div class="d-kpis">'+KP.join('')+'</div>'+hMiss+hChart+hMonth+hTodo;
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;var g=String(b.dataset.go).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
