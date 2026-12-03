@@ -868,6 +868,7 @@ function calcMonth(m){
     var labc=isNum(x.labc)?x.labc:null,dcost=labc!=null?labc+S.plFixed/n:(hrs!=null?hrs*S.plHour+S.plFixed/n:null);
     var lab=(actIn&&dcost!=null)?dcost/act:null;
     var py=isNum(x.py)?x.py:null, comp=(actIn&&py>0)?act/py-1:null;
+    if(new Date(YEAR,m,d)>=CMP_TODAY()){diff=null;comp=null;vs=null;lab=null;} // idag/kommande: pågående dag jämförs inte mot plan, fjolår eller målt timmar
     if(py!=null)T.pyAll+=py; if(comp!=null&&new Date(YEAR,m,d)<CMP_TODAY()){T.pyAct+=act;T.pyBase+=py;T.pyDays++;}
     var dow=new Date(YEAR,m,d).getDay();
     var day={d:d,dow:dow,plan:plan,act:act,hrs:hrs,sales:sales,tgt:tgt,sem:sem,tgtAuto:tgtAuto,py:py,comp:comp,diff:diff,vs:vs,lab:lab,labc:labc,dcost:dcost,guests:x.guests,cmt:x.cmt,rev:x.rev,buy:{},buyTot:0,buyEstTot:0};
@@ -883,7 +884,7 @@ function calcMonth(m){
     if(new Date(YEAR,m,d)<CMP_TODAY()){T.hrsC+=hrs||0;T.vsC+=vs||0;if(hrs!=null)T.tgtFC+=tgt;}
     T.sales+=sales; T.hoursEff+=hrs!=null?hrs:tgt; T.buy+=day.buyTot;
     if(act!=null)T.filled++; if(diff!=null)T.planF=(T.planF||0)+(plan||0);
-    if(actIn&&dcost!=null){T.laborCost+=dcost;T.laborSales+=act;}
+    if(actIn&&dcost!=null&&new Date(YEAR,m,d)<CMP_TODAY()){T.laborCost+=dcost;T.laborSales+=act;}
     T.staffSum=(T.staffSum||0)+(labc!=null?labc:(hrs!=null?hrs:tgt)*S.plHour);if(labc!=null)T.nLabc=(T.nLabc||0)+1;
   }
   T.lab=T.laborSales>0?T.laborCost/T.laborSales:null;
@@ -2748,8 +2749,8 @@ function htmlDash(){
   rows.forEach(function(r,idx){
     var H=170,hgt=function(x){return Math.max(0,Math.round(x/mx*H));};
     var dt=days[idx],isT=dt.toDateString()===t.toDateString(),isAct=r.act!=null,v=isAct?r.act:(r.fc||r.plan||null);
-    var cmp=(v!=null&&r.py)?v/r.py-1:null,tone=!isAct?'':(cmp==null?'n':(cmp>=compGoal()?'g':'r'));
-    var dev=isAct&&r.py?r.act/r.py-1:null,tdv=(r.hrs!=null&&r.tgt!=null)?r.hrs-r.tgt:null;
+    var cmp=(v!=null&&r.py&&!isT)?v/r.py-1:null,tone=!isAct?'':(cmp==null?'n':(cmp>=compGoal()?'g':'r'));
+    var dev=isAct&&r.py&&!isT?r.act/r.py-1:null,tdv=(r.hrs!=null&&r.tgt!=null&&!isT)?r.hrs-r.tgt:null;
     cbars+='<div class="xdc'+(isT?' xtoday':'')+'"'+(dt.getFullYear()===YEAR?' data-dy="'+dt.getMonth()+','+dt.getDate()+'" title="Tryck för att fylla i utfall"':'')+'>'
      +'<div class="xdv">'+(v!=null?nf(v):'–')+'</div><div class="xdn">'+(isAct?'utfall':(r.fc!=null?'trend':(r.plan?'plan':'')))+'</div>'
      +'<div class="xplot" style="height:'+H+'px">'+(v!=null?'<div class="xbar '+(isAct?'xact x'+tone:'xfc')+'" style="height:'+hgt(v)+'px"></div>':'')

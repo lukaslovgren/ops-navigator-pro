@@ -373,6 +373,25 @@ header.top h1 img{height:30px!important;max-width:110px!important;margin:0!impor
 .secbox.mcol .sechd::after{content:"▸"}
 .secbox.mcol>*:not(.sechd){display:none!important}
 }
+
+@media(max-width:760px){
+#view.mday>#mdaylist{order:-1}
+.mls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 6px}
+.mls>div{background:var(--surface);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow)}
+.mls small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.mls b{font-size:17px;color:var(--hd)}.mls b.g{color:#17803f}.mls b.r{color:#c0283a}
+.mlw{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 4px 6px}
+.mlr{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;background:var(--surface);border-radius:12px;padding:10px 12px;margin-bottom:6px;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent}
+.mlr.sel{border-color:var(--accent)}
+.mlr.today{background:#eef4f7}
+.mlr .dd{text-align:center;line-height:1.1}.mlr .dd b{display:block;font-size:19px;color:var(--hd)}.mlr .dd small{font-size:11px;color:var(--muted);text-transform:uppercase}
+.mlr .mid b{font-size:18px;color:var(--hd)}.mlr.fut .mid b{color:var(--muted);font-weight:500}.mlr .mid em{font-style:normal;font-size:12px;font-weight:500}
+.mlr .mid small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.mlr .pl{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.mp{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.mp.ok{background:#e3f4ea;color:#17803f}.mp.bad{background:#fde8ea;color:#c0283a}.mp.n{background:var(--bg);color:var(--muted)}
+.mlh{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 14px}
+}
 ::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--teal-2) 30%,transparent);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 /* ===== Design 2026-12: lugnt, professionellt, tydlig rangordning ===== */
 :root{--f-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-num:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -849,6 +868,7 @@ function calcMonth(m){
     var labc=isNum(x.labc)?x.labc:null,dcost=labc!=null?labc+S.plFixed/n:(hrs!=null?hrs*S.plHour+S.plFixed/n:null);
     var lab=(actIn&&dcost!=null)?dcost/act:null;
     var py=isNum(x.py)?x.py:null, comp=(actIn&&py>0)?act/py-1:null;
+    if(new Date(YEAR,m,d)>=CMP_TODAY()){diff=null;comp=null;vs=null;lab=null;} // idag/kommande: pågående dag jämförs inte mot plan, fjolår eller målt timmar
     if(py!=null)T.pyAll+=py; if(comp!=null&&new Date(YEAR,m,d)<CMP_TODAY()){T.pyAct+=act;T.pyBase+=py;T.pyDays++;}
     var dow=new Date(YEAR,m,d).getDay();
     var day={d:d,dow:dow,plan:plan,act:act,hrs:hrs,sales:sales,tgt:tgt,sem:sem,tgtAuto:tgtAuto,py:py,comp:comp,diff:diff,vs:vs,lab:lab,labc:labc,dcost:dcost,guests:x.guests,cmt:x.cmt,rev:x.rev,buy:{},buyTot:0,buyEstTot:0};
@@ -864,7 +884,7 @@ function calcMonth(m){
     if(new Date(YEAR,m,d)<CMP_TODAY()){T.hrsC+=hrs||0;T.vsC+=vs||0;if(hrs!=null)T.tgtFC+=tgt;}
     T.sales+=sales; T.hoursEff+=hrs!=null?hrs:tgt; T.buy+=day.buyTot;
     if(act!=null)T.filled++; if(diff!=null)T.planF=(T.planF||0)+(plan||0);
-    if(actIn&&dcost!=null){T.laborCost+=dcost;T.laborSales+=act;}
+    if(actIn&&dcost!=null&&new Date(YEAR,m,d)<CMP_TODAY()){T.laborCost+=dcost;T.laborSales+=act;}
     T.staffSum=(T.staffSum||0)+(labc!=null?labc:(hrs!=null?hrs:tgt)*S.plHour);if(labc!=null)T.nLabc=(T.nLabc||0)+1;
   }
   T.lab=T.laborSales>0?T.laborCost/T.laborSales:null;
@@ -2729,8 +2749,8 @@ function htmlDash(){
   rows.forEach(function(r,idx){
     var H=170,hgt=function(x){return Math.max(0,Math.round(x/mx*H));};
     var dt=days[idx],isT=dt.toDateString()===t.toDateString(),isAct=r.act!=null,v=isAct?r.act:(r.fc||r.plan||null);
-    var cmp=(v!=null&&r.py)?v/r.py-1:null,tone=!isAct?'':(cmp==null?'n':(cmp>=compGoal()?'g':'r'));
-    var dev=isAct&&r.py?r.act/r.py-1:null,tdv=(r.hrs!=null&&r.tgt!=null)?r.hrs-r.tgt:null;
+    var cmp=(v!=null&&r.py&&!isT)?v/r.py-1:null,tone=!isAct?'':(cmp==null?'n':(cmp>=compGoal()?'g':'r'));
+    var dev=isAct&&r.py&&!isT?r.act/r.py-1:null,tdv=(r.hrs!=null&&r.tgt!=null&&!isT)?r.hrs-r.tgt:null;
     cbars+='<div class="xdc'+(isT?' xtoday':'')+'"'+(dt.getFullYear()===YEAR?' data-dy="'+dt.getMonth()+','+dt.getDate()+'" title="Tryck för att fylla i utfall"':'')+'>'
      +'<div class="xdv">'+(v!=null?nf(v):'–')+'</div><div class="xdn">'+(isAct?'utfall':(r.fc!=null?'trend':(r.plan?'plan':'')))+'</div>'
      +'<div class="xplot" style="height:'+H+'px">'+(v!=null?'<div class="xbar '+(isAct?'xact x'+tone:'xfc')+'" style="height:'+hgt(v)+'px"></div>':'')
@@ -5750,6 +5770,48 @@ chBoot();
     var wd=(r.children[1].textContent||'').trim(),dt=(r.children[0].textContent||'').trim();
     host.innerHTML='<button type="button" data-md="-1" aria-label="Föregående dag">‹</button><div class="mdl"><b>'+wd+' '+dt+'</b><small>'+MONTHS[V.m]+' '+YEAR+'</small></div><button type="button" class="mtoday" data-md="t">Idag</button><button type="button" data-md="1" aria-label="Nästa dag">›</button>';
   }
+
+  function sp(x){return (x>0.0004?'+':x<-0.0004?'−':'')+Math.abs(x*100).toFixed(0)+' %';}
+  function applyList(){
+    var nav=document.getElementById('mdaynav'),host=document.getElementById('mdaylist');
+    if(!nav){if(host)host.remove();return;}
+    if(!host){
+      host=document.createElement('div');host.id='mdaylist';nav.parentNode.insertBefore(host,nav);
+      host.addEventListener('click',function(e){
+        var r=e.target.closest('[data-ml]');if(!r)return;
+        dayState.d=+r.dataset.ml;applyDay();applyList();
+        var n=document.getElementById('mdaynav');if(n&&n.scrollIntoView)n.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }
+    var c;try{c=calcMonth(V.m);}catch(x){return;}
+    var t=new Date(),td0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),WDS=['sön','mån','tis','ons','tors','fre','lör'];
+    var days=c.days.map(function(d){var dt=new Date(YEAR,V.m,d.d);return {d:d,dt:dt,today:+dt===+td0,past:dt<td0};});
+    var wk={},order=[];
+    days.forEach(function(o){var m0=new Date(o.dt);m0.setDate(o.dt.getDate()-((o.dt.getDay()+6)%7));var k=+m0;if(!wk[k]){wk[k]={no:dashWeekNo(m0),act:0,pa:0,pp:0};order.push(k);}o.wk=k;
+      var a=o.d.act>0?o.d.act:0;wk[k].act+=a;if(o.past&&a>0&&o.d.plan>0){wk[k].pa+=a;wk[k].pp+=o.d.plan;}});
+    var sumAct=0,pa=0,pp=0;days.forEach(function(o){var a=o.d.act>0?o.d.act:0;sumAct+=a;if(o.past&&a>0&&o.d.plan>0){pa+=a;pp+=o.d.plan;}});
+    var vsP=pp>0?pa/pp-1:null,comp=c.T.comp,hrsD=c.T.hrsC>0?c.T.hrsC-c.T.tgtFC:null;
+    var pill=function(txt,ok){return '<span class="mp '+(ok==null?'n':ok?'ok':'bad')+'">'+txt+'</span>';};
+    var h='<div class="mls"><div><small>Hittills</small><b>'+nf(sumAct)+'</b></div><div><small>Mot plan</small>'+(vsP==null?'<b>–</b>':'<b class="'+(vsP>=0?'g':'r')+'">'+sp(vsP)+'</b>')+'</div><div><small>COMP SALE</small>'+(comp==null?'<b>–</b>':'<b class="'+(cA(comp)>=0?'g':'r')+'">'+sp(comp)+'</b>')+'</div></div>';
+    var cur=null;
+    days.forEach(function(o){
+      var d=o.d;
+      if(o.wk!==cur){cur=o.wk;var w=wk[cur];h+='<div class="mlw"><span>Vecka '+w.no+'</span><span>'+(w.act>0?nf(w.act)+' kr':'')+(w.pp>0?' · '+sp(w.pa/w.pp-1)+' mot plan':'')+'</span></div>';}
+      var has=d.act>0,main=has?nf(d.act):(d.plan>0?nf(d.plan):'–'),sub=[];
+      if(has&&d.plan>0)sub.push('plan '+nf(d.plan));else if(!has&&d.py>0)sub.push('fg år '+nf(d.py));
+      if(has&&d.py>0)sub.push('fg år '+nf(d.py));
+      var pills='';
+      if(o.past&&has){
+        if(d.plan>0)pills+=pill('plan '+sp(d.act/d.plan-1),d.act>=d.plan);
+        if(d.comp!=null)pills+=pill('comp '+sp(d.comp),cA(d.comp)>=0);
+        if(d.hrs!=null&&d.vs!=null)pills+=pill((d.vs>0.04?'+':d.vs<-0.04?'−':'±')+nf(Math.abs(d.vs),1)+' tim',d.vs<=0.04);
+      }else if(o.today){pills=pill('pågår',null);}
+      else if(o.past&&!has){pills=pill('saknar utfall',false);}
+      h+='<div class="mlr'+(o.today?' today':'')+(d.d===dayState.d?' sel':'')+(!has?' fut':'')+'" data-ml="'+d.d+'"><div class="dd"><b>'+d.d+'</b><small>'+WDS[d.dow]+'</small></div><div class="mid"><b>'+main+(!has&&d.plan>0?'<em> plan</em>':'')+'</b><small>'+sub.join(' · ')+'</small></div><div class="pl">'+pills+'</div></div>';
+    });
+    h+='<div class="mlh">Tryck på en dag för att fylla i den nedan</div>';
+    host.innerHTML=h;
+  }
   function applyAcc(){
     [].forEach.call(document.querySelectorAll('#view .secbox'),function(b,i){
       var h=b.querySelector('.sechd');if(!h)return;
@@ -5765,8 +5827,8 @@ chBoot();
   function run(){
     pending=false;
     var m=mq&&mq.matches;
-    if(!m){var n=document.getElementById('mdaynav');if(n)n.remove();var vw=document.getElementById('view');if(vw)vw.classList.remove('mday');[].forEach.call(document.querySelectorAll('.daytbl tr.msel'),function(r){r.classList.remove('msel');});return;}
-    buildNav();syncNav();applyDay();applyAcc();
+    if(!m){var n=document.getElementById('mdaynav');if(n)n.remove();var ml=document.getElementById('mdaylist');if(ml)ml.remove();var vw=document.getElementById('view');if(vw)vw.classList.remove('mday');[].forEach.call(document.querySelectorAll('.daytbl tr.msel'),function(r){r.classList.remove('msel');});return;}
+    buildNav();syncNav();applyDay();applyList();applyAcc();
   }
   function schedule(){if(pending)return;pending=true;setTimeout(run,30);}
   var v=document.getElementById('view'),tabs=document.getElementById('tabs');
@@ -5777,6 +5839,8 @@ chBoot();
   }
   if(mq){if(mq.addEventListener)mq.addEventListener('change',schedule);else if(mq.addListener)mq.addListener(schedule);}
   document.addEventListener('click',function(e){if(mq&&mq.matches&&e.target.closest&&e.target.closest('#unitnow'))document.body.classList.add('mopen');});
+  document.addEventListener('change',function(){setTimeout(schedule,500);});
+  setInterval(function(){if(mq&&mq.matches&&document.getElementById('mdaylist'))schedule();},30000);
   run();
 })();
 function loadPdfJs(){
