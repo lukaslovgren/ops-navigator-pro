@@ -2449,7 +2449,7 @@ function renderChrome(){
   var ub=$('#unitbox');if(ub){ub.innerHTML=yearSelHTML()+(G.units>1?'<select id="unitsel" aria-label="Enhet" style="font:600 13px var(--f-body);padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--hd)">'+[1,2,3,4,5].slice(0,G.units).map(function(n){var i=G.info['u'+n]||{};return '<option value="'+n+'"'+(n===UNIT?' selected':'')+'>'+esc((i.name?i.name:'Enhet '+n)+(i.city?' · '+i.city:''))+'</option>';}).join('')+'</select>':'');}
   var lg=$('#rlogo'),li=(G.info['u'+UNIT]||{}).logo;if(lg){if(li){lg.src=li;lg.hidden=false;}else{lg.removeAttribute('src');lg.hidden=true;}}
   var rn=$('#rname');if(rn){var gi=G.info['u'+UNIT]||{};rn.textContent=[gi.name,gi.city].filter(Boolean).join(' · ');rn.style.marginLeft='10px';}
-  var un=$('#unitnow');if(un){if(G.units>1){var uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];var gu=G.info['u'+UNIT]||{};un.textContent=({1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'})[UNIT]||[gu.name,gu.city].filter(Boolean).join(' ')||'Enhet '+UNIT;un.style.background=uc[(UNIT-1)%uc.length];un.hidden=false;if(rn)rn.style.display='none';}else{un.hidden=true;if(rn)rn.style.display='';}}
+  var un=$('#unitnow');if(un){if(G.units>1){var uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];var gu=G.info['u'+UNIT]||{};un.textContent=({1:'V-Italiano Moderno STOCKHOLM',2:'V-Italiano Moderno MALMÖ'})[UNIT]||[gu.name,gu.city].filter(Boolean).join(' ')||'Enhet '+UNIT;un.style.background=uc[(UNIT-1)%uc.length];un.hidden=false;if(rn)rn.style.display='none';}else{un.hidden=true;if(rn)rn.style.display='';}}
   $('#months').innerHTML=MONTHS.map(function(n,i){return '<button data-m="'+i+'" aria-pressed="'+(V.m===i)+'">'+n.slice(0,3)+'</button>';}).join('');
 }
 // Sorterbara kolumner i foodcost-tabeller (klick på rubrik: högst först, klick igen: lägst först)
@@ -7008,7 +7008,7 @@ function unitPick(early){
   var ex=document.getElementById('unitpick');
   if(window._pickSkip||uN<2){if(ex&&!early&&uN<2)ex.remove();return;}
   if(ex){if(ex.getAttribute('data-n')==String(uN))return;ex.remove();}
-  var nm={1:'V-Italiano STOCKHOLM',2:'V-Italiano Moderno MALMÖ'},uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];
+  var nm={1:'V-Italiano Moderno STOCKHOLM',2:'V-Italiano Moderno MALMÖ'},uc=['#0d6a73','#b5541c','#5b4aa3','#2f7d3a','#9a1d4b'];
   var o=document.createElement('div');o.id='unitpick';o.setAttribute('data-n',uN);
   o.style.cssText='position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;background:#1c1d1a;padding:20px;box-sizing:border-box;overflow:auto';
   var h='<style>#unitpick{background-image:radial-gradient(ellipse at 50% 50%,rgba(18,18,16,.82) 0%,rgba(18,18,16,.55) 45%,rgba(18,18,16,.25) 100%),url('+UBG+')!important;background-size:cover!important;background-position:center 58%!important;justify-content:center!important;align-items:center!important}@media(max-width:760px){#unitpick{background-image:linear-gradient(rgba(18,18,16,.55),rgba(18,18,16,.78)),url('+UBG+')!important}}#unitpick button[data-pu]{box-shadow:0 6px 22px rgba(0,0,0,.35)}</style><div style="width:min(420px,100%);color:#fff;font-family:var(--f-body)"><div style="font:800 clamp(26px,7vw,34px)/1.1 var(--f-body);margin:0 0 8px">Välj enhet</div><div style="color:#cf9d71;margin:0 0 24px;font-size:14px">Vilken restaurang vill du jobba i?</div>';
