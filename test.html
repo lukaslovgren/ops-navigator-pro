@@ -2697,12 +2697,12 @@ function htmlDash(){
   var t=chToday(),mon=dashMon(),days=[],i;
   for(i=0;i<7;i++)days.push(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i));
   var C=tfCalc(),isCur=chIso(dashMon())===chIso(function(){var m=new Date(t);m.setDate(t.getDate()-((t.getDay()+6)%7));return m;}());
-  var A={sales:0,planF:0,planAll:0,pyAct:0,pyBase:0,hrs:0,tgt:0,labCost:0,labSales:0,buy:0,guests:0,guestSales:0,filled:0,exp:0,remain:0},rows=[],missing=[],noHrs=[];
+  var A={sales:0,salesC:0,planF:0,planAll:0,pyAct:0,pyBase:0,hrs:0,tgt:0,labCost:0,labSales:0,buy:0,guests:0,guestSales:0,filled:0,exp:0,remain:0},rows=[],missing=[],noHrs=[];
   days.forEach(function(dt){
     var r=chDay(dt)||{},act=r.act>0?r.act:null,plan=r.plan>0?r.plan:null,py=r.py>0?r.py:null,o={dt:dt,act:act,plan:plan,py:py,fc:null,hrs:r.hrs!=null?r.hrs:null,tgt:r.tgt>0?r.tgt:null};
     if(plan){A.planAll+=plan;A.planN=(A.planN||0)+1;}
     if(py)A.pyAll=(A.pyAll||0)+py;
-    if(act!=null){A.sales+=act;A.filled++;if(plan)A.planF+=plan;if(py&&dt<t){A.pyAct+=act;A.pyBase+=py;}
+    if(act!=null){A.sales+=act;A.filled++;if(dt<t){A.salesC+=act;if(plan)A.planF+=plan;}if(py&&dt<t){A.pyAct+=act;A.pyBase+=py;}
       if(dt>=t){}else if(r.hrs!=null){A.hrs+=r.hrs;A.tgt+=r.tgt||0;A.labCost+=(r.dcost!=null?r.dcost:r.hrs*S.plHour+S.plFixed/nDays(dt.getMonth()));A.labSales+=act;}else noHrs.push(dt);
       var g=parseFloat(r.guests);if(g>0){A.guests+=g;A.guestSales+=act;}}
     else if(dt<t&&dt.getFullYear()===YEAR){missing.push(dt);var f0=chForecastDay(dt,t);o.fc=f0.rekommenderad_prognos||plan||null;if(o.fc){o.miss=true;A.remain+=o.fc;A.missN=(A.missN||0)+1;}}
@@ -2717,7 +2717,7 @@ function htmlDash(){
   var mm=days[3].getMonth(),cm=days[3].getFullYear()===YEAR?chMonth(mm):null,ymm=days[3].getFullYear()===YEAR?mid(mm):null,theo=null,R=null;
   if(ymm&&TF.sales[ymm]&&TF.sales[ymm].items&&TF.sales[ymm].items.length){R=tfMonth(ymm,C);var den=(R.repNet>0)?R.repNet:R.allNet;theo=den>0?R.cost/den:null;}
   GM=mm;var fcAct=cm&&cm.stockOut>0?cm.T.fc:null,lim=fcLim(mm);
-  var vsPlan=dashPct(A.sales,A.planF),vsPy=dashPct(A.pyAct,A.pyBase),labP=A.labSales>0?A.labCost/A.labSales:null,buyP=A.sales>0?A.buy/A.sales:null,aveG=A.guests>0?A.guestSales/A.guests:null;
+  var vsPlan=dashPct(A.salesC,A.planF),vsPy=dashPct(A.pyAct,A.pyBase),labP=A.labSales>0?A.labCost/A.labSales:null,buyP=A.sales>0?A.buy/A.sales:null,aveG=A.guests>0?A.guestSales/A.guests:null;
   var cl=function(v,inv){return v==null?'':((inv?v>0:v<0)?'neg':(inv?v<0:v>0)?'pos':'');};
   var card=function(l,v,s,c){return '<div class="card"><div class="l" title="'+esc(l)+'">'+l+'</div><div class="v '+(c||'')+'">'+v+'</div><div class="s">'+s+'</div></div>';};
   var symRow=function(a){a=a.filter(Boolean);return a.length?'<div class="cards sym" style="--n:'+a.length+'">'+a.join('')+'</div>':'';};
@@ -2725,7 +2725,7 @@ function htmlDash(){
   var MN=function(d){return MONTHS[d.getMonth()].slice(0,3).toLowerCase();};
   var isCur2=isCur,h='<div class="d-head"><div><h1>Vecka '+wn+'</h1><div class="d-sub"><span>'+esc(rName())+'</span><i>·</i><span>'+YEAR+'</span><i>·</i><span>'+mon.getDate()+' '+MN(mon)+' – '+end.getDate()+' '+MN(end)+'</span></div></div><div class="d-tools"><div class="d-wk"><button type="button" data-dw="-1" aria-label="Föregående vecka">‹</button><span>v. '+wn+'</span><button type="button" data-dw="1" aria-label="Nästa vecka">›</button></div>'+(isCur?'':'<button type="button" class="btn alt" data-dw="0">Denna vecka</button>')+'<button type="button" class="btn alt" data-mail="open">Skicka stängningsmejl</button></div></div><div class="panel" id="mailp" hidden></div>';
   if(!A.filled&&!A.remain)h+='<div class="panel"><div class="body">Ingen försäljning inlagd för veckan än. Fyll i faktiskt utfall under <b>Dag för dag</b>.</div></div>';
-  var cSales=card('Försäljning vecka '+wn,nf(A.sales)+' kr',A.filled?('Plan '+nf(A.planF)+' kr för dagarna med utfall'):'inget utfall än',cl(vsPlan));
+  var cSales=card('Försäljning vecka '+wn,nf(A.sales)+' kr',A.planF>0?('Plan '+nf(A.planF)+' kr för avslutade dagar'):(A.filled?'idag pågår – jämförs med plan när dagen är klar':'inget utfall än'),cl(vsPlan));
   var cComM=card('COMP SALE '+MONTHS[mm].toLowerCase(),cm&&cm.T.comp!=null?dashSgn(cm.T.comp):'–',cm&&cm.T.comp!=null?('utfall '+nf(cm.T.pyAct)+' mot '+nf(cm.T.pyBase)+' kr i föregående år ('+cm.T.pyDays+' dagar)'):'saknar jämförelsetal',cm&&cm.T.comp!=null?cl(cA(cm.T.comp)):'');
   var cComW=card('COMP SALE vecka '+wn,dashSgn(vsPy),A.pyBase>0?('i föregående år '+nf(A.pyBase)+' kr'):(A.pyAll>0?('väntar på utfall · föregående år hela veckan '+nf(A.pyAll)+' kr'):'saknar jämförelsetal'),cl(cA(vsPy)));
   var revAgg=function(ds){var n=0,t=0;ds.forEach(function(dt){if(dt.getFullYear()!==YEAR)return;var x=((M[mid(dt.getMonth())]||{})[dk(dt.getDate())])||{};revArr(x.rev).forEach(function(r){n++;t+=r;});});return {n:n,avg:n?t/n:null};};
@@ -2778,7 +2778,7 @@ function htmlDash(){
   var kr2=function(v){return (v>0?'+':v<0?'−':'')+nf(Math.abs(v))+' kr';},dn=function(d){return WD[(d.getDay()+6)%7].toLowerCase()+' '+d.getDate()+'/'+(d.getMonth()+1);},okL=function(t){todo.push({t:t,c:'pos'});},badL=function(t){todo.push({t:t,c:'neg'});};
   var remRows=rows.filter(function(r){return r.fc;}),remPy=remRows.reduce(function(a,r){return a+(r.py||0);},0);
   // Försäljning
-  if(A.filled&&A.planF>0){var gap=A.sales-A.planF,wst=(worst&&worst.d<0)?worst:null;
+  if(A.filled&&A.planF>0){var gap=A.salesC-A.planF,wst=(worst&&worst.d<0)?worst:null;
     if(gap>=0)okL('Försäljning: '+kr2(gap)+' ('+dashSgn(vsPlan,0)+') mot plan hittills – grönt. Håll uppe nivån'+(remRows.length?' och säkra bemanning och varor till '+dn(remRows.slice().sort(function(a,b){return b.fc-a.fc;})[0].dt)+' som väntas bli starkast.':'.'));
     else{var need=(A.planN===7&&A.remain>0)?A.planAll-A.exp:null;badL('Försäljning: '+kr2(gap)+' ('+dashSgn(vsPlan,0)+') mot plan hittills.'+(need!=null?(need>0?' Prognosen landar '+nf(need)+' kr under veckans plan – för att bli grönt behövs ca +'+nf(need/remRows.length)+' kr per kvarvarande dag. Åtgärd: driv bokningar/erbjudande de dagarna.':' Prognosen för resten av veckan räcker ändå för att nå plan.'):' Åtgärd: driv bokningar/erbjudande kommande dagar.')+(wst?' Titta på varför '+dn(wst.dt)+' föll ('+kr2(wst.d)+' mot plan).':''));}}
   // COMP SALE
@@ -2797,8 +2797,8 @@ function htmlDash(){
   if(buyP!=null){if(buyP>lim+0.03)badL('Inköp: '+pf(buyP)+' av försäljningen i veckan ('+nf(A.buy)+' kr). Åtgärd: se över beställningsnivåer och stora leveranser så att inköpen inte ligger över åtgången.');else okL('Inköp: '+pf(buyP)+' av försäljningen i veckan – inom ramen.');}
   // positiva inslag (balans)
   var dn2=rows.filter(function(r){return r.act!=null;});
-  if(best&&best.d>0&&!(A.filled&&A.planF>0&&A.sales>=A.planF))okL('Bästa dagen mot plan: '+dn(best.dt)+' ('+kr2(best.d)+', '+dashSgn(best.dev,0)+') – ta med det som fungerade den dagen.');
-  if(cm&&cm.T.filled>0&&cm.T.planF>0&&cm.T.diff>=0&&!(A.filled&&A.planF>0&&A.sales>=A.planF))okL(MONTHS[mm]+' hittills ligger '+kr2(cm.T.diff)+' över plan – bra bas att bygga vidare på.');
+  if(best&&best.d>0&&!(A.filled&&A.planF>0&&A.salesC>=A.planF))okL('Bästa dagen mot plan: '+dn(best.dt)+' ('+kr2(best.d)+', '+dashSgn(best.dev,0)+') – ta med det som fungerade den dagen.');
+  if(cm&&cm.T.filled>0&&cm.T.planF>0&&cm.T.diff>=0&&!(A.filled&&A.planF>0&&A.salesC>=A.planF))okL(MONTHS[mm]+' hittills ligger '+kr2(cm.T.diff)+' över plan – bra bas att bygga vidare på.');
   var cdd=dn2.filter(function(r){return r.py;}).map(function(r){return {dt:r.dt,c:r.act/r.py-1,d:r.act-r.py};}).sort(function(a,b){return b.c-a.c;})[0];
   if(cdd&&cdd.c>0&&vsPy!=null&&vsPy<compGoal())okL('Bäst mot föregående år: '+dn(cdd.dt)+' ('+dashSgn(cdd.c,0)+', '+kr2(cdd.d)+').');
   else if(cdd&&cdd.c>0&&vsPy!=null)okL('Bäst mot föregående år: '+dn(cdd.dt)+' ('+dashSgn(cdd.c,0)+', '+kr2(cdd.d)+') – hög nivå att jämföra kommande veckor med.');
@@ -2880,7 +2880,7 @@ function htmlDash(){
   var share=A.exp>0?A.sales/A.exp:0,cmpTxt=vsPy!=null?'<span class="xchip '+cl(cA(vsPy))+'">'+arrowOf(dashSgn(vsPy))+' '+dashSgn(vsPy)+' mot fg år</span>':'';
   var tIx=-1;for(var ti=0;ti<days.length;ti++)if(days[ti].toDateString()===t.toDateString()){tIx=ti;break;}
   var nowTxt='';if(tIx>=0){var tr0=rows[tIx],wdN=['sön','mån','tis','ons','tors','fre','lör'][days[tIx].getDay()];var oc=(typeof LIVE!=='undefined'&&LIVE.open||{})[UNIT],oNet=0;if(oc&&oc.tables>0&&oc.n>0&&Date.now()-oc.t<900000){oNet=Math.round(oc.sum*0.8);}var nTot=(tr0&&tr0.act!=null&&tr0.act>0?tr0.act:0)+oNet;nowTxt='<span class="xchip xnow"><i class="xdot"></i>Idag '+wdN+' '+days[tIx].getDate()+'/'+(days[tIx].getMonth()+1)+': '+(nTot>0?'<b>'+nf(nTot)+' kr</b> just nu'+(oNet?' <span style="opacity:.7;font-size:.9em">(inkl. öppna notor ca '+nf(oNet)+' kr)</span>':''):'inget utfall än')+'</span>';nowTxt='<span class="xnowg">'+nowTxt+'</span>';}
-  var hHero='<div class="d-hero"><div class="d-h1"><div class="xtop"><div class="xlab">Försäljning vecka '+wn+(isDone?'':' hittills')+'</div>'+nowTxt+'</div><div class="xbig">'+nf(A.sales)+' kr</div><div class="xrow">'+cmpTxt+(A.planF>0?'<span class="xchip '+cl(vsPlan)+'">'+dashSgn(vsPlan,0)+' mot plan</span>':'')+'</div><div class="xpbar"><i style="width:'+Math.round(Math.min(1,share)*100)+'%"></i></div><div class="xsub2">'+A.filled+' av 7 dagar med utfall'+(A.remain>0?' · '+Math.round(share*100)+' % av förväntat veckoresultat':'')+(A.filled&&A.planF>0?' · plan '+nf(A.planF)+' kr för dagarna med utfall':'')+'</div></div>'
+  var hHero='<div class="d-hero"><div class="d-h1"><div class="xtop"><div class="xlab">Försäljning vecka '+wn+(isDone?'':' hittills')+'</div>'+nowTxt+'</div><div class="xbig">'+nf(A.sales)+' kr</div><div class="xrow">'+cmpTxt+(A.planF>0?'<span class="xchip '+cl(vsPlan)+'">'+dashSgn(vsPlan,0)+' mot plan</span>':'')+'</div><div class="xpbar"><i style="width:'+Math.round(Math.min(1,share)*100)+'%"></i></div><div class="xsub2">'+A.filled+' av 7 dagar med utfall'+(A.remain>0?' · '+Math.round(share*100)+' % av förväntat veckoresultat':'')+(A.filled&&A.planF>0?' · plan '+nf(A.planF)+' kr för avslutade dagar':'')+'</div></div>'
    +'<div class="d-h2"><div class="xlab">Väntas landa på</div><div class="xbig">'+nf(A.remain>0?A.exp:A.sales)+' kr <small>'+(A.remain>0?'utfall + trend':'veckan är klar')+'</small></div><div class="xsub2">'+(A.remain>0?'utfall + prognos för '+nRem+' dagar kvar'+(A.missN?' ('+A.missN+' utan inlagt utfall)':''):'')+(A.planN===7?(A.remain>0?' · ':'')+'plan hela veckan '+nf(A.planAll)+' kr':'')+'</div><div class="xstats">'
    +'<div><span>Starkast dag</span><b>'+(strong?dn(strong.d)+' · '+nf(strong.v)+' kr':'–')+'</b></div>'
    +'<div><span>'+MONTHS[mm]+' prognos</span><b>'+(mL.n?nf(mExp)+' kr':'–')+'</b></div>'
