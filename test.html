@@ -438,11 +438,14 @@ thead th{font-weight:600;letter-spacing:.02em}
 .d-wk button{border:0;background:none;padding:9px 14px;font:600 15px var(--f-body);color:var(--ink);cursor:pointer}.d-wk button:hover{background:var(--head)}
 .d-wk span{font:600 14px var(--f-body);padding:0 6px;min-width:52px;text-align:center}
 .d-hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.d-h1{background:linear-gradient(135deg,#0b4552 0%,#0f6468 62%,#1b7a5c 100%);color:#fff;padding:30px 30px 26px;min-height:208px;display:flex;flex-direction:column}
-.d-h2{background:var(--surface);padding:30px 30px 0;min-height:208px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.d-h1{background:linear-gradient(135deg,#0b4552 0%,#0f6468 62%,#1b7a5c 100%);color:#fff;padding:20px 24px 18px;min-height:0;display:flex;flex-direction:column}
+.d-h2{background:var(--surface);padding:20px 24px 60px;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
 .d-hero .xlab{font-size:15px;font-weight:500;opacity:.85}
 .d-h2 .xlab{color:var(--muted);opacity:1}
-.d-hero .xbig{font-size:clamp(36px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 12px}
+.d-hero .xbig{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:6px 0 10px}
+.xchip.xnow{background:rgba(255,255,255,.95);color:#0b4552;font-weight:500}.xchip.xnow b{font-weight:700}
+.xdot{width:8px;height:8px;border-radius:50%;background:#1fb26b;display:inline-block;animation:xpulse 1.8s infinite}
+@keyframes xpulse{0%{box-shadow:0 0 0 0 rgba(31,178,107,.55)}70%{box-shadow:0 0 0 7px rgba(31,178,107,0)}100%{box-shadow:0 0 0 0 rgba(31,178,107,0)}}
 .d-hero .xbig small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px}
 .d-hero .xrow{display:flex;flex-wrap:wrap;gap:8px}
 .xchip{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff}
@@ -451,7 +454,7 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xpbar i{display:block;height:100%;background:#fff;border-radius:99px}
 .d-hero .xsub2{font-size:13.5px;color:inherit;opacity:.85;margin-top:10px;line-height:1.4}
 .d-h2 .xsub2{color:var(--muted);opacity:1;margin-top:0}
-.d-h1 .xrow{margin-bottom:18px}
+.d-h1 .xrow{margin-bottom:12px}
 .d-h2 .xstats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px;position:relative;z-index:1}
 .d-h2 .xstats span{display:block;font-size:13px;color:var(--muted)}.d-h2 .xstats b{font-size:15.5px;font-weight:600}
 .xspark{position:absolute;left:0;right:0;bottom:0;width:100%;height:56px;z-index:0}
@@ -2835,7 +2838,9 @@ function htmlDash(){
   rows.forEach(function(r,i2){if(vals[i2]>0&&(!strong||vals[i2]>strong.v))strong={v:vals[i2],d:r.dt};});
   var spark='<svg class="xspark" viewBox="0 0 280 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,56 '+vals.map(function(v2,i2){return Math.round(i2*280/6)+','+Math.round(52-v2/vmax*46);}).join(' ')+' 280,56"/><polyline points="'+vals.map(function(v2,i2){return Math.round(i2*280/6)+','+Math.round(52-v2/vmax*46);}).join(' ')+'"/></svg>';
   var share=A.exp>0?A.sales/A.exp:0,cmpTxt=vsPy!=null?'<span class="xchip '+cl(cA(vsPy))+'">'+arrowOf(dashSgn(vsPy))+' '+dashSgn(vsPy)+' mot fg år</span>':'';
-  var hHero='<div class="d-hero"><div class="d-h1"><div class="xlab">Försäljning vecka '+wn+(isDone?'':' hittills')+'</div><div class="xbig">'+nf(A.sales)+' kr</div><div class="xrow">'+cmpTxt+(A.planF>0?'<span class="xchip '+cl(vsPlan)+'">'+dashSgn(vsPlan,0)+' mot plan</span>':'')+'</div><div class="xpbar"><i style="width:'+Math.round(Math.min(1,share)*100)+'%"></i></div><div class="xsub2">'+A.filled+' av 7 dagar med utfall'+(A.remain>0?' · '+Math.round(share*100)+' % av förväntat veckoresultat':'')+(A.filled&&A.planF>0?' · plan '+nf(A.planF)+' kr för dagarna med utfall':'')+'</div></div>'
+  var tIx=-1;for(var ti=0;ti<days.length;ti++)if(days[ti].toDateString()===t.toDateString()){tIx=ti;break;}
+  var nowTxt='';if(tIx>=0){var tr0=rows[tIx],wdN=['sön','mån','tis','ons','tors','fre','lör'][days[tIx].getDay()];nowTxt='<span class="xchip xnow"><i class="xdot"></i>Idag '+wdN+' '+days[tIx].getDate()+'/'+(days[tIx].getMonth()+1)+': '+(tr0&&tr0.act!=null&&tr0.act>0?'<b>'+nf(tr0.act)+' kr</b> just nu':'inget utfall än')+'</span>';}
+  var hHero='<div class="d-hero"><div class="d-h1"><div class="xlab">Försäljning vecka '+wn+(isDone?'':' hittills')+'</div><div class="xbig">'+nf(A.sales)+' kr</div><div class="xrow">'+nowTxt+cmpTxt+(A.planF>0?'<span class="xchip '+cl(vsPlan)+'">'+dashSgn(vsPlan,0)+' mot plan</span>':'')+'</div><div class="xpbar"><i style="width:'+Math.round(Math.min(1,share)*100)+'%"></i></div><div class="xsub2">'+A.filled+' av 7 dagar med utfall'+(A.remain>0?' · '+Math.round(share*100)+' % av förväntat veckoresultat':'')+(A.filled&&A.planF>0?' · plan '+nf(A.planF)+' kr för dagarna med utfall':'')+'</div></div>'
    +'<div class="d-h2"><div class="xlab">Väntas landa på</div><div class="xbig">'+nf(A.remain>0?A.exp:A.sales)+' kr <small>'+(A.remain>0?'utfall + trend':'veckan är klar')+'</small></div><div class="xsub2">'+(A.remain>0?'utfall + prognos för '+nRem+' dagar kvar'+(A.missN?' ('+A.missN+' utan inlagt utfall)':''):'')+(A.planN===7?(A.remain>0?' · ':'')+'plan hela veckan '+nf(A.planAll)+' kr':'')+'</div><div class="xstats">'
    +'<div><span>Starkast dag</span><b>'+(strong?dn(strong.d)+' · '+nf(strong.v)+' kr':'–')+'</b></div>'
    +'<div><span>'+MONTHS[mm]+' prognos</span><b>'+(mL.n?nf(mExp)+' kr':'–')+'</b></div>'
