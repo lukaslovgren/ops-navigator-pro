@@ -3232,16 +3232,17 @@ function mailHtml(date){
   }
   var th=function(t,l){return '<th style="position:static;border:0;padding:8px 9px;background:'+MC.head+';color:'+MC.muted+';font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:'+(l?'left':'right')+';white-space:nowrap">'+t+'</th>';};
   var title=WDL[date.getDay()].charAt(0).toUpperCase()+WDL[date.getDay()].slice(1)+' '+ds(date);
-  return '<div style="font-family:'+SANS+';color:'+MC.ink+';max-width:720px;background:#ffffff;border:1px solid '+MC.line+';border-radius:12px;padding:18px">'
+  return '<div class="mr" style="font-family:'+SANS+';color:'+MC.ink+';max-width:720px;background:#ffffff;border:1px solid '+MC.line+';border-radius:12px;padding:18px">'
    +'<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:'+MC.acc+';font-weight:600">Dagsrapport · Stockholm</div>'
-   +'<div style="font-size:24px;font-weight:600;margin:2px 0 14px">'+title+' <span style="font-size:14px;color:'+MC.muted+';font-weight:400">vecka '+wk+'</span></div>'
-   +(tiles?'<table role="presentation" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14px"><tr>'+tiles+'</tr></table>':'')
+   +'<div class="mt" style="font-size:24px;font-weight:600;margin:2px 0 14px">'+title+' <span style="font-size:14px;color:'+MC.muted+';font-weight:400">vecka '+wk+'</span></div>'
+   +(tiles?'<table class="mkt" role="presentation" cellspacing="0" cellpadding="0" style="width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:14px"><tr>'+tiles+'</tr></table>':'')
    +'<div style="font-size:14px;font-weight:600;margin:6px 0 6px">Vecka '+wk+' ('+ds(mon)+'–'+ds(end)+')</div>'
-   +'<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>'+th('Dag',true)+th('Plan')+th('Utfall')+th('Föregående år')+th('Avv.')+th('Comp')+th('Tim')+th('Mål')+th('Vs mål')+'</tr></thead><tbody>'+rows+sum+'</tbody></table>'
+   +'<div class="wkw"><table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>'+th('Dag',true)+th('Plan')+th('Utfall')+th('Föregående år')+th('Avv.')+th('Comp')+th('Tim')+th('Mål')+th('Vs mål')+'</tr></thead><tbody>'+rows+sum+'</tbody></table></div>'
    +(cmts?'<table role="presentation" cellspacing="0" cellpadding="0" style="margin-top:12px"><tr><td style="border:0;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:'+MC.muted+';padding-bottom:4px">Gäster och kommentarer</td></tr>'+cmts+'</table>':'')
    +'<div style="font-size:12px;color:'+MC.muted+';margin-top:14px"><span style="color:'+MC.gink+'">▲ grönt</span> är bra och <span style="color:'+MC.bink+'">▼ rött</span> är sämre. För timmar är färre än målet bra.</div>'
    +'</div>';
 }
+var MPCSS='<style>.mr{box-sizing:border-box}@media(max-width:760px){.mr{padding:14px 12px!important}.mt{font-size:20px!important}.mkt,.mkt tbody,.mkt tr{display:block!important;width:100%!important}.mkt td{display:inline-block!important;width:50%!important;box-sizing:border-box}.wkw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px}.wkw table{min-width:600px}}</style>';
 function paintMail(){
   var el=$('#mailp'); if(!el)return;
   if(!V.mailDate){el.hidden=true;return;}
@@ -3261,7 +3262,7 @@ function paintMail(){
   [].forEach.call(el.querySelectorAll('[data-mail=send],[data-mail=copyimg],[data-mail=copysub]'),function(bn){bn.setAttribute('aria-disabled',rd?'false':'true');bn.classList.toggle('rvlock',!rd);bn.title=rd?'':'Lägg in recensioner för dagen först';});
   var mm=$('#mmsg');if(mm){if(!rd)mm.textContent='Recensioner saknas för dagen. Lägg in dem eller tryck Inga recensioner under Dag för dag.';else if(/^(Recensioner saknas|Lägg in recensioner)/.test(mm.textContent))mm.textContent='';}
   if($('#msub').value!==t.subject)$('#msub').value=t.subject;
-  var h=mailHtml(V.mailDate),pv=$('#mprev'),sr=pv.shadowRoot||pv.attachShadow({mode:'open'});if(pv._h!==h){sr.innerHTML=h;pv._h=h;}
+  var h=mailHtml(V.mailDate),pv=$('#mprev'),sr=pv.shadowRoot||pv.attachShadow({mode:'open'});if(pv._h!==h){sr.innerHTML=MPCSS+h;pv._h=h;}
 }
 function openMail(){
   var now=new Date(),start=(now.getFullYear()===YEAR)?new Date(now.getFullYear(),now.getMonth(),now.getDate()):new Date(YEAR,V.m,1),pick=null,cache={};
@@ -7629,4 +7630,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796305331';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796305499';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
