@@ -605,6 +605,7 @@ tbody tr:hover td:not(.pos):not(.neg){background-color:#f6f9fa}
 #authov button.go{width:100%;padding:13px;border:2px solid #cf9d71;border-radius:3px;background:#fff;color:#282925;font:800 15px 'Helvetica Neue',Arial,sans-serif;cursor:pointer;transition:.15s}
 #authov button.go:hover{background:#cf9d71}
 #authov button.lnk{background:none;border:0;color:#cf9d71;cursor:pointer;font:inherit;font-size:13px;padding:14px 0 0;text-decoration:underline}
+#authov label.keep{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:14px;color:#fff;cursor:pointer;user-select:none}#authov label.keep input{display:inline-block;width:20px;height:20px;margin:0;padding:0;accent-color:#cf9d71;flex:none}
 #authmsg{min-height:20px;font-size:13px;color:#ffcfd2;margin:0 0 6px}
 #authout{position:fixed;right:8px;bottom:8px;z-index:9999;font:12px 'Courier New',monospace;background:#282925;border:1px solid #cf9d71;border-radius:3px;padding:4px 9px;color:#fff;cursor:pointer;opacity:.8}
 #authout:hover{opacity:1}
@@ -614,6 +615,7 @@ tbody tr:hover td:not(.pos):not(.neg){background-color:#f6f9fa}
 <h1>OPS Navigator Pro</h1><p class="tag">Logga in för att fortsätta.</p>
 <input id="authem" type="email" name="email" placeholder="E-post" autocomplete="username" required>
 <input id="authpw" type="password" name="password" placeholder="Lösenord" autocomplete="current-password" required>
+<label class="keep"><input id="authkeep" type="checkbox" name="keep" checked>Håll mig inloggad</label>
 <div id="authmsg"></div>
 <button class="go" type="submit">Logga in</button>
 <button class="lnk" type="button" id="authreset">Glömt lösenord?</button>
@@ -642,9 +644,13 @@ tbody tr:hover td:not(.pos):not(.neg){background-color:#f6f9fa}
     return 'Inloggningen misslyckades ('+(c||'okänt fel')+').';}
   document.getElementById('authform').addEventListener('submit',function(ev){
     ev.preventDefault();msg.style.color='#ffb3ba';msg.textContent='';
-    auth.signInWithEmailAndPassword(document.getElementById('authem').value.trim(),document.getElementById('authpw').value)
+    var em0=document.getElementById('authem').value.trim(),keep=document.getElementById('authkeep').checked;
+    try{localStorage.setItem('authKeep',keep?'1':'0');if(keep)localStorage.setItem('authEmail',em0);else localStorage.removeItem('authEmail');}catch(x){}
+    auth.setPersistence(keep?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION)
+      .then(function(){return auth.signInWithEmailAndPassword(em0,document.getElementById('authpw').value);})
       .catch(function(e){msg.textContent=errTxt(e);});
   });
+  try{var _k=localStorage.getItem('authKeep');if(_k==='0')document.getElementById('authkeep').checked=false;var _e=localStorage.getItem('authEmail');if(_e)document.getElementById('authem').value=_e;}catch(x){}
   document.getElementById('authreset').addEventListener('click',function(){
     var em=document.getElementById('authem').value.trim();
     if(!em){msg.style.color='#ffb3ba';msg.textContent='Skriv din e-post först.';return;}
