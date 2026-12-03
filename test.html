@@ -444,8 +444,9 @@ thead th{font-weight:600;letter-spacing:.02em}
 .d-h2 .xlab{color:var(--muted);opacity:1}
 .d-hero .xbig{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:6px 0 10px}
 .xchip.xnow{background:rgba(255,255,255,.95);color:#0b4552;font-weight:500}.xchip.xnow b{font-weight:700}
-.xdot{width:8px;height:8px;border-radius:50%;background:#1fb26b;display:inline-block;animation:xpulse 1.8s infinite}
-@keyframes xpulse{0%{box-shadow:0 0 0 0 rgba(31,178,107,.55)}70%{box-shadow:0 0 0 7px rgba(31,178,107,0)}100%{box-shadow:0 0 0 0 rgba(31,178,107,0)}}
+.xdot{width:8px;height:8px;border-radius:50%;background:#1fb26b;display:inline-block;animation:xblink 3s ease-in-out infinite}
+@keyframes xblink{0%,100%{opacity:1}50%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.xdot{animation:none}}
 .d-hero .xbig small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px}
 .d-hero .xrow{display:flex;flex-wrap:wrap;gap:8px}
 .xchip{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff}
