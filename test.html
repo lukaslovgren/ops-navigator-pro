@@ -833,6 +833,8 @@ function stkLinked(id){
   if(pd&&((isNum(pd.stockOut)&&pd.stockOut>0)||(pd.stk&&pd.stk.out&&pd.stk.out.items&&Object.keys(pd.stk.out.items).length)))return pid;
   return null;
 }
+// COMP SALE räknas bara på avslutade dagar (dagens pågående försäljning jämförs inte mot hela fjolårsdagen)
+function CMP_TODAY(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function calcMonth(m){
   var doc=M[mid(m)]||{}, n=nDays(m), days=[], T={plan:0,act:0,diff:0,tgt:0,hrs:0,vs:0,laborCost:0,laborSales:0,sales:0,hoursEff:0,filled:0,buy:0,buyEst:0,tgtF:0,pyAll:0,pyAct:0,pyBase:0,pyDays:0};
   var tg={};SUPALL.forEach(function(s){var o=(doc.sup&&doc.sup[s])||{},g=S.targets[s]||{n:'Leverantör '+s.slice(1),p:0};tg[s]={n:(typeof o.n==='string'&&o.n)?o.n:g.n,p:isNum(o.p)?o.p:g.p};});
@@ -847,7 +849,7 @@ function calcMonth(m){
     var labc=isNum(x.labc)?x.labc:null,dcost=labc!=null?labc+S.plFixed/n:(hrs!=null?hrs*S.plHour+S.plFixed/n:null);
     var lab=(actIn&&dcost!=null)?dcost/act:null;
     var py=isNum(x.py)?x.py:null, comp=(actIn&&py>0)?act/py-1:null;
-    if(py!=null)T.pyAll+=py; if(comp!=null){T.pyAct+=act;T.pyBase+=py;T.pyDays++;}
+    if(py!=null)T.pyAll+=py; if(comp!=null&&new Date(YEAR,m,d)<CMP_TODAY()){T.pyAct+=act;T.pyBase+=py;T.pyDays++;}
     var dow=new Date(YEAR,m,d).getDay();
     var day={d:d,dow:dow,plan:plan,act:act,hrs:hrs,sales:sales,tgt:tgt,sem:sem,tgtAuto:tgtAuto,py:py,comp:comp,diff:diff,vs:vs,lab:lab,labc:labc,dcost:dcost,guests:x.guests,cmt:x.cmt,rev:x.rev,buy:{},buyTot:0,buyEstTot:0};
     SUPALL.forEach(function(s){
@@ -2673,7 +2675,7 @@ function htmlDash(){
     var r=chDay(dt)||{},act=r.act>0?r.act:null,plan=r.plan>0?r.plan:null,py=r.py>0?r.py:null,o={dt:dt,act:act,plan:plan,py:py,fc:null,hrs:r.hrs!=null?r.hrs:null,tgt:r.tgt>0?r.tgt:null};
     if(plan){A.planAll+=plan;A.planN=(A.planN||0)+1;}
     if(py)A.pyAll=(A.pyAll||0)+py;
-    if(act!=null){A.sales+=act;A.filled++;if(plan)A.planF+=plan;if(py){A.pyAct+=act;A.pyBase+=py;}
+    if(act!=null){A.sales+=act;A.filled++;if(plan)A.planF+=plan;if(py&&dt<t){A.pyAct+=act;A.pyBase+=py;}
       if(r.hrs!=null){A.hrs+=r.hrs;A.tgt+=r.tgt||0;A.labCost+=(r.dcost!=null?r.dcost:r.hrs*S.plHour+S.plFixed/nDays(dt.getMonth()));A.labSales+=act;}else noHrs.push(dt);
       var g=parseFloat(r.guests);if(g>0){A.guests+=g;A.guestSales+=act;}}
     else if(dt<t&&dt.getFullYear()===YEAR){missing.push(dt);var f0=chForecastDay(dt,t);o.fc=f0.rekommenderad_prognos||plan||null;if(o.fc){o.miss=true;A.remain+=o.fc;A.missN=(A.missN||0)+1;}}
@@ -2825,7 +2827,7 @@ function htmlDash(){
   var arrowOf=function(tx){return /^\+/.test(tx)?'↑':/^[−-]/.test(tx)?'↓':'';};
   var tile=function(l,v,s,c,o){o=o||{};var ar=o.ar?arrowOf(v):'';return '<div class="d-k'+(c==='neg'?' xmiss':c==='pos'?' xhit':'')+(v==='–'?' xempty':'')+'"><div class="l"><span>'+l+'</span>'+(c==='neg'?'<span class="xtg xbad">Under mål</span>':c==='pos'?'<span class="xtg xgood">På mål</span>':'')+(o.tag?'<span class="xtg">'+o.tag+'</span>':'')+'</div><div class="v"><span>'+v+'</span>'+(ar?'<span class="xar '+(c||'')+'">'+ar+'</span>':'')+'<i class="xst '+(c||'')+'"></i></div>'+(o.bar!=null?'<div class="xpb"><i class="'+(c||'')+'" style="width:'+Math.round(Math.max(0,Math.min(1,o.bar))*100)+'%"></i></div>':'')+'<div class="s">'+s+'</div></div>';};
   var isDone=A.filled>=7||end<t,KP=[],MP=[],hd=A.hrs-A.tgt,rw=revAgg(days),rm=revAgg(mDays),mn2=MONTHS[mm].toLowerCase();
-  if(vsPy!=null)KP.push(tile('COMP SALE vecka '+wn,dashSgn(vsPy),A.pyBase>0?'mot '+nf(A.pyBase)+' kr föregående år':'väntar på utfall',cl(cA(vsPy)),{ar:1}));else KP.push(tile('COMP SALE vecka '+wn,'–','saknar jämförelsetal',''));
+  if(vsPy!=null)KP.push(tile('COMP SALE vecka '+wn,dashSgn(vsPy),A.pyBase>0?'mot '+nf(A.pyBase)+' kr föregående år (avslutade dagar)':'väntar på första avslutade dag',cl(cA(vsPy)),{ar:1}));else KP.push(tile('COMP SALE vecka '+wn,'–','saknar jämförelsetal',''));
   if(A.hrs)KP.push(tile('Timmar mot mål vecka '+wn,(hd>0?'+':hd<0?'−':'')+nf(Math.abs(hd))+' tim','mål '+nf(A.tgt)+' tim · faktiskt '+nf(A.hrs),cl(hd,true),{ar:1,bar:A.tgt>0?A.hrs/A.tgt:null}));else KP.push(tile('Timmar mot mål vecka '+wn,'–','fylls i när timmar finns',''));
   var fcv2=fcAct!=null?fcAct:theo;
   if(fcv2!=null)KP.push(tile('Foodcost '+mn2,pf(fcv2),fcAct!=null?('faktisk enligt inventering'+(theo!=null?' · teoretisk '+pf(theo):'')):'teoretisk (utgående inventering saknas)',fcAct!=null?cl(fcAct-lim,true):'',{tag:'mål '+pf(lim,0),bar:lim>0?fcv2/lim:null}));else KP.push(tile('Foodcost '+mn2,'–','saknar försäljningsrapport',''));
