@@ -884,6 +884,15 @@ function calcMonth(m){
 }
 
 // ---------- skrivning ----------
+// Firestore: update() med kapslat objekt ERSÄTTER hela delfältet (t.ex. hela dagen dNN). Skicka därför fältsökvägar (FieldPath), så att bara det ändrade fältet skrivs.
+function fsUpdate(ref,patch){
+  var FP=window.firebase&&firebase.firestore&&firebase.firestore.FieldPath;
+  if(!FP)return ref.update(patch);
+  var args=[];
+  (function walk(o,path){Object.keys(o).forEach(function(k){var v=o[k],p=path.concat(k);if(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length)walk(v,p);else args.push(new (Function.prototype.bind.apply(FP,[null].concat(p)))(),v===undefined?null:v);});})(patch,[]);
+  if(!args.length)return Promise.resolve();
+  return ref.update.apply(ref,args);
+}
 var hasPending={},lastWrite={};
 function writeDoc(path,id,patch,getFull){
   var full=up(path);
@@ -892,7 +901,7 @@ function writeDoc(path,id,patch,getFull){
     setSync('busy');
     var ref=db.doc(full);
     var ex=(path==='settings/main')?settingsExists:E[id];
-    return (ex?ref.update(patch):ref.set(getFull())).then(function(){ if(path==='settings/main')settingsExists=true; else E[id]=true; setSync('ok');});
+    return (ex?fsUpdate(ref,patch):ref.set(getFull())).then(function(){ if(path==='settings/main')settingsExists=true; else E[id]=true; setSync('ok');});
   }).catch(function(e){console.error(e);setSync('err',e&&e.code,path+': '+(e&&e.message||''));}).then(function(){hasPending[path]--;});
   return pending[path];
 }
