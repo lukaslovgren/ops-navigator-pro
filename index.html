@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>OPS NAVIGATOR PRO</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: sticky top bar (title, sync status, view tabs, month chips) over one working surface; tables scroll sideways on narrow screens. */
 :root{
@@ -374,6 +374,185 @@ header.top h1 img{height:30px!important;max-width:110px!important;margin:0!impor
 .secbox.mcol>*:not(.sechd){display:none!important}
 }
 ::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--teal-2) 30%,transparent);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+/* ===== Design 2026-12: lugnt, professionellt, tydlig rangordning ===== */
+:root{--f-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-num:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --bg:#f3f5f7;--line:#e7ebee;--muted:#6a7881;--ink:#14212a;--hd:#14212a;
+ --ok:#1b8a4a;--bad:#c4303c;--warn:#c58a0a;--okbg:#e8f6ee;--badbg:#fdecee;--warnbg:#fff6e2;
+ --shadow:0 1px 2px rgba(16,32,44,.04),0 6px 20px rgba(16,32,44,.06);
+ --thbg:#eef2f4;--think:#4b5b65;--sub:#f2f5f7;--zebra:#fafbfc}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--thbg:#1f3b42;--think:#d7ecef;--sub:#223940;--zebra:#1d272c;--okbg:#17382395;--badbg:#4a1d24;--warnbg:#3a3517;--shadow:none}}
+body{font-family:var(--f-body);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1,'cv11' 1;background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px}
+input,select,textarea,button,td,th,.card .v{font-variant-numeric:tabular-nums}
+/* sidhuvud */
+header.top{padding-block:18px 10px;align-items:center;gap:10px 14px;flex-wrap:wrap}
+header.top h1{font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;margin:0}
+header.top h1::before{content:'OP';display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#0f4c5c;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em}
+@media (min-width:761px){#yrh,#rname,#unitnow{display:none!important}}
+#unitbox{margin-left:auto;display:flex;gap:8px;align-items:center}
+#unitbox select{font:500 13px var(--f-body)!important;color:var(--ink)!important;border:0!important;background:var(--surface)!important;border-radius:10px!important;padding:8px 10px!important;box-shadow:var(--shadow)}
+header.top>div:last-child{display:flex;gap:12px;align-items:center}
+.hdr-actions{display:flex;gap:8px;align-items:center;position:relative}
+.mmwrap{position:relative}
+#moremenu{position:absolute;right:0;top:calc(100% + 6px);z-index:70;background:var(--surface);border-radius:12px;box-shadow:0 10px 36px rgba(16,32,44,.18);padding:6px;min-width:250px;display:flex;flex-direction:column;gap:2px}
+#moremenu[hidden]{display:none!important}
+#moremenu .btn{background:none;border:0;box-shadow:none;text-align:left;font-weight:500;padding:10px 12px;border-radius:8px;color:var(--ink);width:100%}
+#moremenu .btn:hover{background:var(--head)}
+.sync{font-size:12px;color:var(--muted)}
+/* knappar */
+.btn{background:#0f4c5c;color:#fff;border:0;border-radius:10px;font:600 13.5px var(--f-body);padding:9px 14px}
+.btn.alt,.btn.ghost{background:var(--surface);color:var(--ink);border:0;box-shadow:var(--shadow)}
+#morebtn{min-width:40px;font-size:18px;line-height:1;padding:7px 10px}
+.xlnk{background:none;border:0;color:#0f4c5c;font:600 13.5px var(--f-body);cursor:pointer;padding:4px 0;margin-left:auto}
+/* flikar */
+nav.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{white-space:nowrap;font:500 14px var(--f-body);color:var(--muted);padding:11px 14px;border-bottom:2px solid transparent;letter-spacing:0}
+nav.tabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:#0f4c5c}
+.months{gap:8px;margin-bottom:20px}
+.months button{border:0;box-shadow:var(--shadow);border-radius:10px;font:500 13px var(--f-body);padding:7px 12px;color:var(--muted)}
+.months button[aria-pressed="true"]{background:#0f4c5c;color:#fff;box-shadow:none}
+/* kort och paneler: vita kort med mjuk skugga, 12 px hörn, 16 px avstånd */
+.panel,.card,.rcp,.d-k,.d-h1,.d-h2{border:0;border-radius:12px;box-shadow:var(--shadow)}
+.panel{margin-bottom:20px}
+.panel>h2{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:18px 22px 6px;border-bottom:0;background:transparent}
+.panel .body{padding:12px 22px 20px}
+details.panel summary{color:var(--ink)}
+.cards{gap:16px;margin-bottom:20px}
+.card{padding:16px 18px}
+.card .l{font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.card .v{font:700 24px var(--f-num);letter-spacing:-.02em}
+.secbox{border:0;box-shadow:none;background:none;padding:0;margin:20px 0}
+.sechd{color:var(--muted)}
+.flag{font-weight:600;letter-spacing:0}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+td.pos{background:var(--okbg)}td.neg{background:var(--badbg)}
+thead th{font-weight:600;letter-spacing:.02em}
+/* översikt */
+.d-head{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-end;justify-content:space-between;margin:6px 0 24px}
+.d-head h1{font-size:30px;font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.1}
+.d-head h1::before{display:none}
+.d-sub{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;color:var(--muted);font-size:14px;margin-top:6px}.d-sub i{font-style:normal;opacity:.5}
+.d-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.d-wk{display:inline-flex;align-items:center;background:var(--surface);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.d-wk button{border:0;background:none;padding:9px 14px;font:600 15px var(--f-body);color:var(--ink);cursor:pointer}.d-wk button:hover{background:var(--head)}
+.d-wk span{font:600 14px var(--f-body);padding:0 6px;min-width:52px;text-align:center}
+.d-hero{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.d-h1{background:linear-gradient(135deg,#0b4552 0%,#0f6468 62%,#1b7a5c 100%);color:#fff;padding:30px 30px 26px;min-height:208px;display:flex;flex-direction:column}
+.d-h2{background:var(--surface);padding:30px 30px 0;min-height:208px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.d-hero .xlab{font-size:15px;font-weight:500;opacity:.85}
+.d-h2 .xlab{color:var(--muted);opacity:1}
+.d-hero .xbig{font-size:clamp(36px,4.6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:8px 0 12px}
+.d-hero .xbig small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px}
+.d-hero .xrow{display:flex;flex-wrap:wrap;gap:8px}
+.xchip{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:600;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff}
+.xchip.pos{background:rgba(120,235,170,.26)}.xchip.neg{background:rgba(255,130,140,.32)}
+.xpbar{height:8px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:auto}
+.xpbar i{display:block;height:100%;background:#fff;border-radius:99px}
+.d-hero .xsub2{font-size:13.5px;color:inherit;opacity:.85;margin-top:10px;line-height:1.4}
+.d-h2 .xsub2{color:var(--muted);opacity:1;margin-top:0}
+.d-h1 .xrow{margin-bottom:18px}
+.d-h2 .xstats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:20px;position:relative;z-index:1}
+.d-h2 .xstats span{display:block;font-size:13px;color:var(--muted)}.d-h2 .xstats b{font-size:15.5px;font-weight:600}
+.xspark{position:absolute;left:0;right:0;bottom:0;width:100%;height:56px;z-index:0}
+.xspark polygon{fill:rgba(27,138,74,.10)}.xspark polyline{fill:none;stroke:rgba(27,138,74,.55);stroke-width:2;vector-effect:non-scaling-stroke}
+.d-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:16px;margin-bottom:16px}
+.d-k{background:var(--surface);padding:16px 18px 15px;min-width:0}
+.d-k .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 8px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.d-k .xtg{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--head);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.d-k .v{display:flex;align-items:center;gap:8px;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:8px 0 8px;white-space:nowrap}
+.d-k .v .xar{font-size:16px;font-weight:700}.xar.pos{color:var(--ok)}.xar.neg{color:var(--bad)}
+.xst{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c3ccd2;flex:none;margin-left:auto}.xst.pos{background:var(--ok)}.xst.neg{background:var(--bad)}.xst.warn{background:var(--warn)}
+.d-k .xpb{height:6px;border-radius:99px;background:var(--head);overflow:hidden;margin-bottom:9px}.d-k .xpb i{display:block;height:100%;border-radius:99px;background:#9aa8b0}.d-k .xpb i.pos{background:var(--ok)}.d-k .xpb i.neg{background:var(--bad)}
+.d-k .s{font-size:12.5px;color:var(--muted);line-height:1.4}
+.d-k.xempty .v>span:first-child{color:#b3bdc3;font-weight:600}.d-k.xempty .xst{display:none}.d-month h2 small{font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px;font-size:12.5px}
+.d-k.xhit{background:#f0f8f2;box-shadow:inset 0 0 0 1.5px #b3dcbf,var(--shadow)}.d-k.xhit .v>span:first-child{color:var(--ok)}.d-k.xhit .s{color:#3d7a4f}.d-k .xtg.xgood{background:var(--ok);color:#fff}
+.d-k.xmiss{background:#fdf2f1;box-shadow:inset 0 0 0 1.5px #f0b4af,var(--shadow)}.d-k.xmiss .v>span:first-child{color:var(--bad)}.d-k.xmiss .s{color:#a5453e}.d-k .xtg.xbad{background:var(--bad);color:#fff}.d-k.xmiss .xtg:not(.xbad){background:#fbe0dd;color:#a5453e}
+.d-miss{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px 18px;color:var(--muted);font-size:14px;margin-bottom:16px}
+.d-miss b{color:var(--ink);font-weight:600}
+/* diagram */
+.d-chart .body{padding-top:6px}
+.dcs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+.xdc{flex:1 0 96px;min-width:96px;text-align:center;border-radius:12px;padding:12px 6px 10px;cursor:pointer;border:1px solid transparent}
+.xdc:hover{background:var(--zebra)}
+.xdc.xtoday{background:#eef4f7;border-color:#c8d6de}
+.xdv{font-size:15px;font-weight:700;height:21px}.xdn{font-size:12px;color:var(--muted);height:16px;margin-bottom:6px}
+.xplot{position:relative;margin:0 10px;border-bottom:1px solid var(--line)}
+.xbar{position:absolute;left:8%;right:8%;bottom:0;border-radius:8px 8px 0 0}
+.xbar.xact{background:linear-gradient(180deg,#2f9d62,#1b7f4a)}.xbar.xact.xr{background:linear-gradient(180deg,#dd5a63,#c4303c)}.xbar.xact.xn{background:linear-gradient(180deg,#5d8da0,#3f7185)}
+.xbar.xfc{background:repeating-linear-gradient(135deg,#dfe5e9 0 6px,#f1f4f6 6px 12px);border:1px solid #cdd6dc;border-bottom:0}
+.xpl{position:absolute;left:-6px;right:-6px;border-top:2px dashed #3b4a53}
+.xpy{position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#14212a;border:2px solid #fff}
+.xdd{margin-top:10px;display:flex;flex-direction:column;gap:1px}.xdd b{font-size:14px}.xdd span{font-size:12.5px;color:var(--muted)}
+.xdm{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:8px;min-height:56px}
+.xpill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--head);color:var(--ink)}
+.xpill.pos{background:var(--okbg);color:var(--ok)}.xpill.neg{background:var(--badbg);color:var(--bad)}.xpill.xmute{background:none;color:var(--muted);font-weight:500;padding:2px 0}
+.xdh{font-size:12px;color:var(--muted);margin-top:4px;min-height:16px}
+.xlegend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13.5px;color:var(--ink);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.xlegend span{display:inline-flex;align-items:center;gap:6px}
+.xlegend2{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+.xsw{display:inline-block;width:14px;height:10px;border-radius:3px}.xsw.xact.xg{background:#1b8a4a}.xsw.xact.xr{background:#c4303c;margin-left:-2px}.xsw.xfc{background:repeating-linear-gradient(135deg,#cdd6dc 0 3px,#f1f4f6 3px 6px);border:1px solid #cdd6dc}.xsw.xpl{height:0;border-top:2px dashed #3b4a53;border-radius:0;width:18px}.xsw.xpy{width:10px;height:10px;border-radius:50%;background:#14212a}
+/* att följa upp */
+.xac{display:flex;align-items:center;gap:16px;border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--line)}
+.xac.neg{background:var(--badbg);border-left-color:var(--bad)}.xac.warn{background:var(--warnbg);border-left-color:var(--warn)}
+.xac .xic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:16px}.xac.neg .xic{color:var(--bad)}.xac.warn .xic{color:var(--warn)}
+.xac .xtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.xac .xtx b{font-size:15.5px;font-weight:600}.xac .xtx span{font-size:14px;color:var(--muted);line-height:1.45}
+.xac .btn{flex:none;white-space:nowrap}
+.d-ok{margin-top:6px}.d-ok summary{cursor:pointer;color:var(--ok);font-weight:600;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:8px;padding:6px 0}
+.d-ok summary::-webkit-details-marker{display:none}.d-ok summary .xst{margin:0}
+.d-ok ul{margin:6px 0 4px;padding-left:34px;color:var(--muted);font-size:14px}.d-ok li{margin:6px 0}
+.d-allok{display:flex;align-items:center;gap:8px;color:var(--ok);font-weight:600}.d-allok .xst{margin:0}
+.d-month .d-kpis{margin-bottom:0;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1100px){.d-month .d-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* mobil */
+@media (max-width:760px){
+  header.top{padding-block:12px 6px}
+  #unitbox{margin-left:0;order:3;width:100%}
+  .d-head{margin-bottom:16px}.d-head h1{font-size:25px}
+  .d-hero{grid-template-columns:1fr}
+  .d-h1,.d-h2{min-height:0;padding:22px 20px 20px}.d-h2{padding-bottom:70px}
+  .d-hero .xbig{font-size:38px}
+  .d-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .d-k{padding:14px 14px 13px}.d-k .v{font-size:22px}
+  .panel>h2{padding:16px 16px 4px}.panel .body{padding:10px 16px 16px}
+  .xdc{flex-basis:92px;min-width:92px}
+  .xac{flex-wrap:wrap;gap:10px 12px}.xac .xtx{flex-basis:calc(100% - 50px)}.xac .btn{margin-left:46px}
+  .xlegend{gap:8px 16px;font-size:13px}
+  #moremenu{right:-4px}
+  #mdact .hdr-actions{flex-direction:column;align-items:stretch;gap:8px;width:100%}
+  #mdact .mmwrap{width:100%}
+  #mdact #morebtn{display:none}
+  #mdact #moremenu[hidden],#mdact #moremenu{display:flex!important;position:static;box-shadow:none;padding:0;min-width:0;background:none;gap:8px}
+  #mdact #moremenu .btn{background:var(--surface);box-shadow:var(--shadow);text-align:center}
+  #mdact #chbtn{width:100%}
+}
+/* optimering foodcost */
+.xo-wrap{position:relative}.xo-sc circle{cursor:pointer;transition:stroke-width .1s}.xo-sc circle.on,.xo-sc circle:focus{stroke:var(--hd);stroke-width:2.5;outline:none}
+.xo-tip{position:absolute;z-index:5;pointer-events:none;background:var(--hd);color:#fff;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.22);min-width:170px;max-width:260px}.xo-tip[hidden]{display:none}.xo-tip b{display:block;font-size:13.5px;margin-bottom:1px}.xo-tip .q{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin-bottom:4px}.xo-tip div{opacity:.95}
+.xo-sc{width:100%;height:auto;display:block;margin:4px 0 18px}.xo-ax{font-size:11px;fill:var(--muted);font-family:var(--f-num)}.xo-at{font-size:11.5px;fill:var(--muted);font-weight:600}.xo-ql{font-size:11px;font-weight:700;letter-spacing:.08em}
+.xo-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.xo-qc{background:var(--surface);border-radius:12px;padding:16px;box-shadow:var(--shadow)}.xo-qc p{font-size:12.5px;color:var(--muted);line-height:1.45;margin:6px 0 12px}
+.xo-qh{display:flex;align-items:center;gap:8px}.xo-qh i{width:10px;height:10px;border-radius:50%;flex:none}.xo-qh b{font-size:15px}.xo-qh span{margin-left:auto;font-size:12px;color:var(--muted)}
+.xo-qc.ok .xo-qh i{background:var(--ok)}.xo-qc.warn .xo-qh i{background:var(--warn)}.xo-qc.acc .xo-qh i{background:var(--accent)}.xo-qc.bad .xo-qh i{background:var(--bad)}
+.xo-qc.ok{box-shadow:inset 0 3px 0 var(--ok),var(--shadow)}.xo-qc.warn{box-shadow:inset 0 3px 0 var(--warn),var(--shadow)}.xo-qc.acc{box-shadow:inset 0 3px 0 var(--accent),var(--shadow)}.xo-qc.bad{box-shadow:inset 0 3px 0 var(--bad),var(--shadow)}
+.xo-qc ul{list-style:none;margin:0;padding:0}.xo-qc li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}.xo-qc li span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xo-qc li em{font-style:normal;color:var(--muted);font-size:12px;white-space:nowrap;font-family:var(--f-num)}
+.xo-more{font-size:12px;color:var(--muted);padding-top:8px}
+.xo-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.xo-h{font-size:13.5px;font-weight:700;color:var(--hd)}.xo-h2{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.xo-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 72px;gap:12px;align-items:center;padding:5px 0;font-size:13px}.xo-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xo-b{position:relative;height:10px;border-radius:99px;background:var(--head);display:block}.xo-b i{display:block;height:100%;border-radius:99px}.xo-b i.ok{background:var(--ok)}.xo-b i.bad{background:var(--bad)}.xo-b u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--hd);border-radius:2px;text-decoration:none}
+.xo-v{text-align:right;font-family:var(--f-num);font-weight:600;white-space:nowrap}
+.xo-det summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--hd);list-style:none}.xo-det summary::-webkit-details-marker{display:none}.xo-det summary::before{content:'▸';margin-right:8px;color:var(--muted)}.xo-det[open] summary::before{content:'▾'}
+@media(max-width:760px){.xo-r{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;gap:8px}}
+/* mjukare tabeller så alla flikar matchar översikten */
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--plan:#fffcee;--actual:#f3f7fc;--sat:#fffaf0;--sun:#fff4e0}}
+:root[data-theme="light"]{--plan:#fffcee;--actual:#f3f7fc;--sat:#fffaf0;--sun:#fff4e0}
+td.pos{background:color-mix(in srgb,var(--good-ink) 8%,transparent)}td.neg{background:color-mix(in srgb,var(--bad-ink) 8%,transparent)}
+th{background:#f4f7f8;color:var(--muted);font-weight:600}
+.panel .scroll{border-radius:0 0 12px 12px}
+tbody tr:hover td:not(.pos):not(.neg){background-color:#f6f9fa}
+.panel>h2,.panel>.hd{letter-spacing:.06em}
+
+
 </style>
 
 <div class="wrap">
@@ -2501,8 +2680,7 @@ function htmlDash(){
   var symRow=function(a){a=a.filter(Boolean);return a.length?'<div class="cards sym" style="--n:'+a.length+'">'+a.join('')+'</div>':'';};
   var wn=dashWeekNo(mon),end=days[6];
   var MN=function(d){return MONTHS[d.getMonth()].slice(0,3).toLowerCase();};
-  var h='<div class="panel"><div class="body" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding-top:8px;padding-bottom:8px"><button class="btn alt" data-dw="-1" style="width:150px;text-align:center">‹ Föregående vecka</button><b style="font-size:18px">Vecka '+wn+'</b><span class="tfnote" style="margin:0">'+mon.getDate()+' '+MN(mon)+' – '+end.getDate()+' '+MN(end)+' '+end.getFullYear()+'</span><button class="btn alt" data-dw="1" style="width:150px;text-align:center">Nästa vecka ›</button>'+(isCur?'':'<button class="btn alt" data-dw="0">Denna vecka</button>')+'</div></div>';
-  h+='<div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 0 10px"><div><div class="toolbar" style="margin-bottom:0"><button class="btn" data-mail="open">Skicka stängningsmejl</button></div><div class="tfnote" style="margin:6px 0 0 2px">'+A.filled+' av 7 dagar med utfall</div></div><h1 style="text-align:center">'+esc(rName())+' · Vecka '+wn+'</h1><div></div></div><div class="panel" id="mailp" hidden></div>';
+  var isCur2=isCur,h='<div class="d-head"><div><h1>Vecka '+wn+'</h1><div class="d-sub"><span>'+esc(rName())+'</span><i>·</i><span>'+YEAR+'</span><i>·</i><span>'+mon.getDate()+' '+MN(mon)+' – '+end.getDate()+' '+MN(end)+'</span></div></div><div class="d-tools"><div class="d-wk"><button type="button" data-dw="-1" aria-label="Föregående vecka">‹</button><span>v. '+wn+'</span><button type="button" data-dw="1" aria-label="Nästa vecka">›</button></div>'+(isCur?'':'<button type="button" class="btn alt" data-dw="0">Denna vecka</button>')+'<button type="button" class="btn alt" data-mail="open">Skicka stängningsmejl</button></div></div><div class="panel" id="mailp" hidden></div>';
   if(!A.filled&&!A.remain)h+='<div class="panel"><div class="body">Ingen försäljning inlagd för veckan än. Fyll i faktiskt utfall under <b>Dag för dag</b>.</div></div>';
   var cSales=card('Försäljning vecka '+wn,nf(A.sales)+' kr',A.filled?('Plan '+nf(A.planF)+' kr för dagarna med utfall'):'inget utfall än',cl(vsPlan));
   var cComM=card('COMP SALE '+MONTHS[mm].toLowerCase(),cm&&cm.T.comp!=null?dashSgn(cm.T.comp):'–',cm&&cm.T.comp!=null?('utfall '+nf(cm.T.pyAct)+' mot '+nf(cm.T.pyBase)+' kr i föregående år ('+cm.T.pyDays+' dagar)'):'saknar jämförelsetal',cm&&cm.T.comp!=null?cl(cA(cm.T.comp)):'');
@@ -2528,36 +2706,29 @@ function htmlDash(){
   var WM=ymm?tfWaste(ymm,C):{w:0,p:0},MS=MT?MT.sales:0;K.w=card('Waste & P-mat '+MONTHS[mm].toLowerCase(),nf(WM.w+WM.p)+' kr',(MS>0?pf((WM.w+WM.p)/MS)+' av månadens försäljning · ':'')+'waste '+nf(WM.w)+' · P-mat '+nf(WM.p),'');
   if(aveG!=null)K.g=card('Snitt per gäst',nf(aveG)+' kr',nf(A.guests)+' gäster','');
   var secBox=function(cls,t,sub,inner){return '<div class="secbox '+cls+'"><div class="sechd"><b>'+t+'</b><span>'+sub+'</span></div>'+inner+'</div>';};
-  h+=secBox('wk','VECKANS RESULTAT','Vecka '+wn+' · '+mon.getDate()+' '+MN(mon)+' – '+end.getDate()+' '+MN(end),symRow([cSales,cLand,cLandP])+symRow([cComW,cRevW,K.tw,K.b,K.g]));
-  h+=secBox('mo','RESULTAT '+MONTHS[mm].toUpperCase(),mon.getFullYear()+' · hela månaden',symRow([cMLand,cMLandP,cComM])+symRow([cRevM,K.f])+symRow([K.t,K.w]));
-  // dagsdiagram
+  // dagsdiagram (stapeldiagram: utfall fylld, trend randig, plan streckad linje, förra året prick)
   var mx=0;rows.forEach(function(r){mx=Math.max(mx,r.act||0,r.plan||0,r.py||0,r.fc||0);});mx=mx||1;
-  var WD=['Mån','Tis','Ons','Tor','Fre','Lör','Sön'],bar='';
+  var WD=['Mån','Tis','Ons','Tor','Fre','Lör','Sön'],cbars='',hBW='';
   rows.forEach(function(r,idx){
-    var v=r.act!=null?r.act:(r.plan||null),hgt=function(x){return Math.max(0,Math.round(x/mx*150));};
-    var dev=r.act!=null&&r.py?r.act/r.py-1:null;
-    var isT=days[idx].toDateString()===t.toDateString(),cell='display:flex;align-items:center;justify-content:center;gap:6px;height:30px;font:12px var(--f-num)',pill='padding:2px 8px;border-radius:999px;font-weight:700;background:color-mix(in srgb,currentColor 12%,transparent)';
-    var cmp=(v!=null&&r.py)?v/r.py-1:null,bcol=cmp==null?(r.act!=null?['var(--accent)','var(--accent)']:['var(--accent-soft)','var(--accent)']):cmp>=compGoal()?(r.act!=null?['#1d6b3a','#1d6b3a']:['var(--good-bg)','#1d6b3a']):(r.act!=null?['#9a1d2b','#9a1d2b']:['var(--bad-bg)','#9a1d2b']);
-    var tdv=(r.hrs!=null&&r.tgt!=null)?r.hrs-r.tgt:null;
-    bar+='<div'+(days[idx].getFullYear()===YEAR?' data-dy="'+days[idx].getMonth()+','+days[idx].getDate()+'" title="Tryck för att fylla i utfall"':'')+' style="cursor:pointer;flex:1;min-width:0;text-align:center;border:1px solid '+(isT?'var(--accent)':'var(--line)')+';border-radius:12px;padding:10px 6px 8px;background:'+(isT?'var(--accent-soft)':'transparent')+'">'
-     +'<div style="font-weight:700;font-size:14px">'+WD[idx]+'</div><div class="tfnote" style="margin:0 0 8px">'+days[idx].getDate()+'/'+(days[idx].getMonth()+1)+(isT?' · idag':'')+'</div>'
-     +'<div style="font:700 15px var(--f-num);height:20px;color:var(--ink)">'+(v!=null?nf(v):'')+'</div><div class="tfnote" style="margin:0;height:14px">'+(v!=null?'kr'+(r.act==null?' · plan':''):'')+'</div><div class="tfnote" title="Trend för dagen" style="margin:0 0 6px;height:14px;color:var(--accent)">'+(r.fc!=null?'trend '+nf(r.fc):'')+'</div>'
-     +'<div style="position:relative;height:150px;margin:6px 8px 10px;border-bottom:1px solid var(--line)">'
-     +(v!=null?'<div style="position:absolute;left:12%;right:12%;bottom:0;height:'+hgt(v)+'px;background:'+bcol[0]+';'+(r.act==null?'border:1px dashed '+bcol[1]+';':'')+'border-radius:6px 6px 0 0"></div>':'')
-     +(r.plan?'<div title="Plan" style="position:absolute;left:-4px;right:-4px;bottom:'+hgt(r.plan)+'px;border-top:2px solid var(--ink)"></div>':'')
-     +(r.py?'<div title="I föregående år" style="position:absolute;left:-4px;right:-4px;bottom:'+hgt(r.py)+'px;border-top:2px dashed var(--muted)"></div>':'')
-     +'</div>'
-     +'<div class="tfnote" style="margin:0;text-align:left;padding-left:4px">COMP SALE</div>'
-     +'<div style="'+cell+'">'+(dev!=null?'<span class="'+cl(cA(dev))+'" style="'+pill+'">'+dashSgn(dev,0)+'</span>':'<span class="tfnote" style="margin:0">'+(r.act==null&&days[idx]<t&&days[idx].getFullYear()===YEAR?'saknas':'–')+'</span>')+'</div>'
-     +'<div class="tfnote" style="margin:0;text-align:left;padding-left:4px;border-top:1px solid var(--line);padding-top:6px">Timmar</div>'
-     +'<div style="'+cell+'">'+(tdv!=null?'<span class="'+cl(tdv,true)+'" style="'+pill+'">'+(tdv>0?'+':tdv<0?'−':'±')+nm(Math.abs(Math.round(tdv*10)/10),1)+'</span>':'<span class="tfnote" style="margin:0">–</span>')+'</div>'
-     +'<div class="tfnote" style="margin:0;height:16px">'+(r.hrs!=null&&r.tgt!=null?nm(r.hrs,1)+' av '+nm(r.tgt,1):(r.tgt!=null?'mål '+nm(r.tgt,1):''))+'</div></div>';
+    var H=170,hgt=function(x){return Math.max(0,Math.round(x/mx*H));};
+    var dt=days[idx],isT=dt.toDateString()===t.toDateString(),isAct=r.act!=null,v=isAct?r.act:(r.fc||r.plan||null);
+    var cmp=(v!=null&&r.py)?v/r.py-1:null,tone=!isAct?'':(cmp==null?'n':(cmp>=compGoal()?'g':'r'));
+    var dev=isAct&&r.py?r.act/r.py-1:null,tdv=(r.hrs!=null&&r.tgt!=null)?r.hrs-r.tgt:null;
+    cbars+='<div class="xdc'+(isT?' xtoday':'')+'"'+(dt.getFullYear()===YEAR?' data-dy="'+dt.getMonth()+','+dt.getDate()+'" title="Tryck för att fylla i utfall"':'')+'>'
+     +'<div class="xdv">'+(v!=null?nf(v):'–')+'</div><div class="xdn">'+(isAct?'utfall':(r.fc!=null?'trend':(r.plan?'plan':'')))+'</div>'
+     +'<div class="xplot" style="height:'+H+'px">'+(v!=null?'<div class="xbar '+(isAct?'xact x'+tone:'xfc')+'" style="height:'+hgt(v)+'px"></div>':'')
+     +(r.plan?'<div class="xpl" title="Plan" style="bottom:'+hgt(r.plan)+'px"></div>':'')
+     +(r.py?'<div class="xpy" title="Samma dag föregående år" style="bottom:'+(hgt(r.py)-5)+'px"></div>':'')+'</div>'
+     +'<div class="xdd"><b>'+WD[idx]+(isT?' · idag':'')+'</b><span>'+dt.getDate()+'/'+(dt.getMonth()+1)+'</span></div>'
+     +'<div class="xdm">'+(dev!=null?'<span class="xpill '+cl(cA(dev))+'">'+dashSgn(dev,0)+'</span>':'<span class="xpill xmute">'+(isAct?'–':(dt<t&&dt.getFullYear()===YEAR?'saknas':'prognos'))+'</span>')
+     +(tdv!=null?'<span class="xpill '+cl(tdv,true)+'">'+(tdv>0?'+':tdv<0?'−':'±')+nm(Math.abs(Math.round(tdv*10)/10),1)+' tim</span>':'')+'</div>'
+     +'<div class="xdh">'+(r.hrs!=null&&r.tgt!=null?nm(r.hrs,1)+' av '+nm(r.tgt,1)+' tim':(r.tgt!=null?'mål '+nm(r.tgt,1)+' tim':''))+'</div></div>';
   });
-  h+='<div class="panel"><h2>Försäljning per dag</h2><div class="body"><div style="display:flex;gap:8px;align-items:stretch;overflow-x:auto">'+bar+'</div><div class="tfnote" style="margin-top:8px"><span style="display:inline-block;width:12px;height:10px;background:#1d6b3a;border-radius:2px;vertical-align:middle"></span> <span style="display:inline-block;width:12px;height:10px;background:#9a1d2b;border-radius:2px;vertical-align:middle"></span> utfall (grön/röd = över/under COMP SALE) &nbsp; <span style="display:inline-block;width:12px;height:10px;background:var(--accent-soft);border:1px dashed var(--accent);border-radius:2px;vertical-align:middle"></span> ~ prognos &nbsp; <span style="display:inline-block;width:14px;border-top:2px solid var(--ink);vertical-align:middle"></span> plan &nbsp; <span style="display:inline-block;width:14px;border-top:2px dashed var(--muted);vertical-align:middle"></span> samma dag i föregående år. COMP SALE = utfall jämfört med samma dag i föregående år. Timmar = arbetade timmar mot mål, rött = över mål.</div></div></div>';
+  var hChart='<div class="panel d-chart"><h2>Försäljning per dag</h2><div class="body"><div class="dcs">'+cbars+'</div><div class="xlegend"><span><i class="xsw xact xg"></i><i class="xsw xact xr"></i> Utfall (grön/röd = över/under COMP SALE)</span><span><i class="xsw xfc"></i> Trend</span><span><i class="xsw xpl"></i> Plan</span><span><i class="xsw xpy"></i> Samma dag föregående år</span></div><div class="xlegend2">COMP SALE = utfall jämfört med samma dag i föregående år. Timmar = arbetade timmar mot mål, grönt = under målet, rött = över.</div></div></div>';
   // bästa / sämsta + att göra
   var done=rows.filter(function(r){return r.act!=null&&r.plan;}).map(function(r){return {dt:r.dt,dev:r.act/r.plan-1,d:r.act-r.plan};});
   var best=done.slice().sort(function(a,b){return b.d-a.d;})[0],worst=done.slice().sort(function(a,b){return a.d-b.d;})[0],todo=[];
-  if(best&&worst&&best!==worst)h+='<div class="cards"><div class="card"><div class="l">Bästa dagen mot plan</div><div class="v pos">'+WD[(best.dt.getDay()+6)%7]+' '+dashSgn(best.dev,0)+'</div><div class="s">'+(best.d>0?'+':'')+nf(best.d)+' kr mot plan</div></div><div class="card"><div class="l">Svagaste dagen mot plan</div><div class="v '+cl(worst.dev)+'">'+WD[(worst.dt.getDay()+6)%7]+' '+dashSgn(worst.dev,0)+'</div><div class="s">'+(worst.d>0?'+':'')+nf(worst.d)+' kr mot plan</div></div></div>';
+  if(best&&worst&&best!==worst)hBW+='<div class="cards"><div class="card"><div class="l">Bästa dagen mot plan</div><div class="v pos">'+WD[(best.dt.getDay()+6)%7]+' '+dashSgn(best.dev,0)+'</div><div class="s">'+(best.d>0?'+':'')+nf(best.d)+' kr mot plan</div></div><div class="card"><div class="l">Svagaste dagen mot plan</div><div class="v '+cl(worst.dev)+'">'+WD[(worst.dt.getDay()+6)%7]+' '+dashSgn(worst.dev,0)+'</div><div class="s">'+(worst.d>0?'+':'')+nf(worst.d)+' kr mot plan</div></div></div>';
   var done2x=function(){var l=rows.filter(function(r){return r.act!=null&&r.hrs!=null&&r.tgt!=null&&r.hrs-r.tgt>=1;}).sort(function(a,b){return (b.hrs-b.tgt)-(a.hrs-a.tgt);});return l[0]||null;};
   var mn=MONTHS[mm].toLowerCase();
   var done2x2=function(){return rows.some(function(r){return r.act!=null;});};
@@ -2617,11 +2788,63 @@ function htmlDash(){
   if(noHrs.length)todo.push('Saknar arbetade timmar för '+noHrs.map(function(d){return WD[(d.getDay()+6)%7].toLowerCase()+' '+d.getDate()+'/'+(d.getMonth()+1);}).join(', ')+'.');
   if(fcAct!=null&&theo!=null&&fcAct-theo>0.02)todo.push('Faktisk foodcost ligger '+((fcAct-theo)*100).toFixed(1).replace('.',',')+' procentenheter över teoretisk. Se Analys för orsaker.');
   todo=todo.map(function(x,i){return {x:x,i:i,pos:(typeof x==='object'&&x.c==='pos')?1:0};}).sort(function(a,b){return a.pos-b.pos||a.i-b.i;}).map(function(o){return o.x;});
-  h+='<div class="panel"><h2>Att följa upp</h2><div class="body">'+(todo.length?(function(){var li=function(o){return '<li class="'+(o.c||'')+'" style="margin:4px 0">'+esc(o.t)+'</li>';},CT=['Försäljning & COMP SALE','Timmar','Foodcost & inköp','Recensioner'],cats=[[],[],[],[]],ct=function(t){if(/^Recensioner/.test(t))return 3;if(/^(Försäljning|COMP SALE|Bästa dagen|Bäst mot föregående år|Saknar utfall)|hittills ligger/.test(t))return 0;if(/timmar|timmål/i.test(t))return 1;return 2;};
-    todo.forEach(function(x){var o=typeof x==='string'?{t:x}:x;cats[ct(o.t)].push(o);});
-    return cats.map(function(L,i){if(!L.length)return '';var bad=L.filter(function(o){return o.c!=='pos';}),good=L.filter(function(o){return o.c==='pos';});return '<div style="margin:12px 0 2px;font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)">'+CT[i]+'</div><ul style="margin:0;padding-left:18px">'+bad.map(li).join('')+good.map(li).join('')+'</ul>';}).join('');})():'<span class="pos">Inget att anmärka på just nu.</span>')+'</div></div>';
-  return h;
+  // ---- ny design: åtgärdskort, huvudsiffror och nyckeltal ----
+  var esc2=esc,actCards='',nOk=0,okList='';
+  var splitT=function(s){var m=s.search(/\. (?=[A-ZÅÄÖ])/);return m>0?[s.slice(0,m),s.slice(m+2)]:[s,''];};
+  var goOf=function(s){
+    if(/^(Foodcost|Teoretisk foodcost|Faktisk foodcost)/.test(s))return ['food:'+mm,'Öppna inköp'];
+    if(/^P-mat/.test(s))return ['waste','Lägg in P-mat'];
+    if(/^Waste/.test(s))return ['waste','Öppna waste'];
+    if(/^Recensioner/.test(s))return ['day','Lägg in recensioner'];
+    if(/^Inköp/.test(s))return ['food','Öppna inköp'];
+    if(/timmar|timmål|^Timmar/i.test(s))return ['day','Öppna dag för dag'];
+    return ['day','Öppna dag för dag'];
+  };
+  var cardOf=function(o){var s=splitT(o.t),g=goOf(o.t);return '<div class="xac '+o.sev+'"><span class="xic">'+(o.sev==='neg'?'!':'?')+'</span><div class="xtx"><b>'+esc(s[0])+'</b>'+(s[1]?'<span>'+esc(s[1])+'</span>':'')+'</div><button type="button" class="btn alt" data-xgo="'+g[0]+'">'+g[1]+'</button></div>';};
+  var items=todo.map(function(x){return typeof x==='string'?{t:x,sev:'warn'}:{t:x.t,sev:x.c==='pos'?'pos':'neg'};});
+  var sevO={neg:0,warn:1,pos:2};
+  items=items.map(function(o,i){o.i=i;return o;}).sort(function(a,b){return sevO[a.sev]-sevO[b.sev]||a.i-b.i;});
+  items.forEach(function(o){if(o.sev==='pos'){nOk++;okList+='<li>'+esc(o.t)+'</li>';}else actCards+=cardOf(o);});
+  var hTodo='<div class="panel d-todo"><h2>Att följa upp</h2><div class="body">'+(actCards||'<div class="d-allok"><i class="xst pos"></i> Inget kräver åtgärd just nu.</div>')+(nOk?'<details class="d-ok"><summary><i class="xst pos"></i> Allt ser bra ut ('+nOk+')</summary><ul>'+okList+'</ul></details>':'')+'</div></div>';
+  // nyckeltal
+  var miss=[],addMiss=function(x){if(miss.indexOf(x)<0)miss.push(x);};
+  var arrowOf=function(tx){return /^\+/.test(tx)?'↑':/^[−-]/.test(tx)?'↓':'';};
+  var tile=function(l,v,s,c,o){o=o||{};var ar=o.ar?arrowOf(v):'';return '<div class="d-k'+(c==='neg'?' xmiss':c==='pos'?' xhit':'')+(v==='–'?' xempty':'')+'"><div class="l"><span>'+l+'</span>'+(c==='neg'?'<span class="xtg xbad">Under mål</span>':c==='pos'?'<span class="xtg xgood">På mål</span>':'')+(o.tag?'<span class="xtg">'+o.tag+'</span>':'')+'</div><div class="v"><span>'+v+'</span>'+(ar?'<span class="xar '+(c||'')+'">'+ar+'</span>':'')+'<i class="xst '+(c||'')+'"></i></div>'+(o.bar!=null?'<div class="xpb"><i class="'+(c||'')+'" style="width:'+Math.round(Math.max(0,Math.min(1,o.bar))*100)+'%"></i></div>':'')+'<div class="s">'+s+'</div></div>';};
+  var isDone=A.filled>=7||end<t,KP=[],MP=[],hd=A.hrs-A.tgt,rw=revAgg(days),rm=revAgg(mDays),mn2=MONTHS[mm].toLowerCase();
+  if(vsPy!=null)KP.push(tile('COMP SALE vecka '+wn,dashSgn(vsPy),A.pyBase>0?'mot '+nf(A.pyBase)+' kr föregående år':'väntar på utfall',cl(cA(vsPy)),{ar:1}));else KP.push(tile('COMP SALE vecka '+wn,'–','saknar jämförelsetal',''));
+  if(A.hrs)KP.push(tile('Timmar mot mål vecka '+wn,(hd>0?'+':hd<0?'−':'')+nf(Math.abs(hd))+' tim','mål '+nf(A.tgt)+' tim · faktiskt '+nf(A.hrs),cl(hd,true),{ar:1,bar:A.tgt>0?A.hrs/A.tgt:null}));else KP.push(tile('Timmar mot mål vecka '+wn,'–','fylls i när timmar finns',''));
+  var fcv2=fcAct!=null?fcAct:theo;
+  if(fcv2!=null)KP.push(tile('Foodcost '+mn2,pf(fcv2),fcAct!=null?('faktisk enligt inventering'+(theo!=null?' · teoretisk '+pf(theo):'')):'teoretisk (utgående inventering saknas)',fcAct!=null?cl(fcAct-lim,true):'',{tag:'mål '+pf(lim,0),bar:lim>0?fcv2/lim:null}));else KP.push(tile('Foodcost '+mn2,'–','saknar försäljningsrapport',''));
+  if(!isDone){if(wBase>0)KP.push(tile('Kvar att köpa in vecka '+wn,(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr','av budget '+nf(wBud)+' kr · inköpt '+nf(wReal)+' kr'+(wLeft<0?' · över budget':''),wLeft<0?'neg':'pos',{bar:wBud>0?wReal/wBud:0}));else KP.push(tile('Kvar att köpa in vecka '+wn,'–','saknar försäljning för inköpsbudget',''));}
+  KP.push(tile('Waste & P-mat '+mn2,nf(WM.w+WM.p)+' kr',(MS>0?pf((WM.w+WM.p)/MS)+' av försäljningen · ':'')+'waste '+nf(WM.w)+' · P-mat '+nf(WM.p),''));
+  
+  if(rw.n)KP.push(tile('Recensioner vecka '+wn,rw.avg.toFixed(2).replace('.',','),rw.n+' st · mål '+nf(revGoal(),(revGoal()%1)?2:0),rw.avg<revGoal()?'neg':'pos'));else KP.push(tile('Recensioner vecka '+wn,'–','inga recensioner inlagda',''));
+  if(noP.length)addMiss('P-mat '+noP.length+(noP.length===1?' dag':' dagar'));
+  if((A.remain>0&&remPlan<=0)||(mL.n&&mL.pr<=0))addMiss('plan för kommande dagar');
+  // månad
+  if(!mL.n)MP.push(tile('Väntas landa på '+mn2+' (utfall + trend)','–','inget utfall eller trend att räkna på',''));else if(mL.n)MP.push(tile('Väntas landa på '+mn2,nf(mExp)+' kr','utfall '+nf(mL.act)+' + trend '+nf(mL.tr)+' kr för '+mL.n+' dagar kvar'+(mL.pAll?' · plan hela månaden '+nf(mL.pAll)+' kr':''),''));
+  if(!(mL.n&&mL.pr>0))MP.push(tile('Utfall + plan '+mn2,'–','plan saknas för dagarna kvar',''));else if(mL.n&&mL.pr>0)MP.push(tile('Utfall + plan '+mn2,nf(mPl)+' kr','utfall '+nf(mL.act)+' + plan kvar '+nf(mL.pr)+' kr'+(mL.pAll?' · plan hela månaden '+nf(mL.pAll)+' kr':''),mL.pAll?cl(dashPct(mPl,mL.pAll)):''));
+  if(cm&&cm.T.comp!=null)MP.push(tile('COMP SALE '+mn2,dashSgn(cm.T.comp),'utfall '+nf(cm.T.pyAct)+' mot '+nf(cm.T.pyBase)+' kr föregående år ('+cm.T.pyDays+' dagar)',cl(cA(cm.T.comp)),{ar:1}));else MP.push(tile('COMP SALE '+mn2,'–','saknar jämförelsetal',''));
+  if(!(mh>0))MP.push(tile('Timmar mot mål '+mn2,'–','fylls i när timmar finns',''));else MP.push(tile('Timmar mot mål '+mn2,(mh-mt>0?'+':mh-mt<0?'−':'')+nf(Math.abs(mh-mt))+' tim','mål '+nf(mt)+' tim · faktiskt '+nf(mh)+' (hittills)',cl(mh-mt,true),{ar:1,bar:mt>0?mh/mt:null}));
+  if(!rm.n)MP.push(tile('Recensioner '+mn2,'–','inga recensioner inlagda',''));else if(rm.n)MP.push(tile('Recensioner '+mn2,rm.avg.toFixed(2).replace('.',','),rm.n+' st · mål '+nf(revGoal(),(revGoal()%1)?2:0),rm.avg<revGoal()?'neg':'pos'));
+  MP.push(fcv2!=null?tile('Foodcost '+mn2,pf(fcv2),fcAct!=null?('faktisk enligt inventering'+(theo!=null?' · teoretisk '+pf(theo):'')):'teoretisk (utgående inventering saknas)',fcAct!=null?cl(fcAct-lim,true):'',{tag:'mål '+pf(lim,0),bar:lim>0?fcv2/lim:null}):tile('Foodcost '+mn2,'–','saknar försäljningsrapport',''));
+  MP.push(tile('Waste & P-mat '+mn2,nf(WM.w+WM.p)+' kr','waste '+nf(WM.w)+' · P-mat '+nf(WM.p),''));
+  var hMiss=miss.length?'<div class="d-miss"><b>Saknas:</b><span>'+miss.join(' · ')+'</span><button type="button" class="xlnk" data-xgo="day">Fyll i →</button></div>':'';
+  // huvudsiffror
+  var vals=rows.map(function(r){return r.act!=null?r.act:(r.fc||r.plan||0);}),vmax=Math.max.apply(null,vals.concat([1])),strong=null;
+  rows.forEach(function(r,i2){if(vals[i2]>0&&(!strong||vals[i2]>strong.v))strong={v:vals[i2],d:r.dt};});
+  var spark='<svg class="xspark" viewBox="0 0 280 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,56 '+vals.map(function(v2,i2){return Math.round(i2*280/6)+','+Math.round(52-v2/vmax*46);}).join(' ')+' 280,56"/><polyline points="'+vals.map(function(v2,i2){return Math.round(i2*280/6)+','+Math.round(52-v2/vmax*46);}).join(' ')+'"/></svg>';
+  var share=A.exp>0?A.sales/A.exp:0,cmpTxt=vsPy!=null?'<span class="xchip '+cl(cA(vsPy))+'">'+arrowOf(dashSgn(vsPy))+' '+dashSgn(vsPy)+' mot fg år</span>':'';
+  var hHero='<div class="d-hero"><div class="d-h1"><div class="xlab">Försäljning vecka '+wn+(isDone?'':' hittills')+'</div><div class="xbig">'+nf(A.sales)+' kr</div><div class="xrow">'+cmpTxt+(A.planF>0?'<span class="xchip '+cl(vsPlan)+'">'+dashSgn(vsPlan,0)+' mot plan</span>':'')+'</div><div class="xpbar"><i style="width:'+Math.round(Math.min(1,share)*100)+'%"></i></div><div class="xsub2">'+A.filled+' av 7 dagar med utfall'+(A.remain>0?' · '+Math.round(share*100)+' % av förväntat veckoresultat':'')+(A.filled&&A.planF>0?' · plan '+nf(A.planF)+' kr för dagarna med utfall':'')+'</div></div>'
+   +'<div class="d-h2"><div class="xlab">Väntas landa på</div><div class="xbig">'+nf(A.remain>0?A.exp:A.sales)+' kr <small>'+(A.remain>0?'utfall + trend':'veckan är klar')+'</small></div><div class="xsub2">'+(A.remain>0?'utfall + prognos för '+nRem+' dagar kvar'+(A.missN?' ('+A.missN+' utan inlagt utfall)':''):'')+(A.planN===7?(A.remain>0?' · ':'')+'plan hela veckan '+nf(A.planAll)+' kr':'')+'</div><div class="xstats">'
+   +'<div><span>Starkast dag</span><b>'+(strong?dn(strong.d)+' · '+nf(strong.v)+' kr':'–')+'</b></div>'
+   +'<div><span>'+MONTHS[mm]+' prognos</span><b>'+(mL.n?nf(mExp)+' kr':'–')+'</b></div>'
+   +(remPlan>0?'<div><span>Utfall + plan</span><b>'+nf(planLand)+' kr</b></div>':'')
+   +'</div>'+spark+'</div></div>';
+  var hMonth='<div class="panel d-month"><h2>Resultat '+mn2+' <small>'+YEAR+' · hela månaden</small></h2><div class="body"><div class="d-kpis">'+MP.join('')+'</div></div></div>';
+  return h+hHero+'<div class="d-kpis">'+KP.join('')+'</div>'+hMiss+hChart+hMonth+hTodo;
 }
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
 
 function htmlOver(){
@@ -3924,7 +4147,8 @@ function tfSalesView(C){
     return '<tr data-rk="sales" data-rhay="'+esc(sh)+'"'+(sq&&sh.indexOf(tfNorm(sq))<0?' style="display:none"':'')+'><td>'+esc(it.n)+'</td><td class="n">'+nf(it.qty,it.qty%1?2:0)+'</td><td class="n">'+nf(tfSalesOf(it))+'</td><td><select data-tfk="map:'+i+'"'+(canWrite?'':' disabled')+'><option value="">— koppla till recept rätt —</option><option value="-"'+(r.id==='-'?' selected':'')+'>Ej råvaruförsäljning (utesluts)</option>'+dishes.map(function(d){return '<option value="'+d.id+'"'+(r.id===d.id?' selected':'')+'>'+esc(d.n)+'</option>';}).join('')+'<optgroup label="Inköpta råvaror (såld direkt)">'+tfSortN(TF.lib.ing).map(function(x){return '<option value="i:'+x.id+'"'+(r.id==='i:'+x.id?' selected':'')+'>'+esc(x.n)+'</option>';}).join('')+'</optgroup></select></td><td>'+flag+(r.st==='inc'?' <span class="tfnote">'+esc(tfErrTxt(r.err))+'</span>':'')+'</td><td class="n">'+(r.cost!=null?nk(r.cost):'')+'</td><td class="n">'+(r.cost!=null?nk(r.cost*it.qty):'')+'</td></tr>';
   }).join('');
   var tot='<p class="tfnote">'+R.n+' produkter inlästa för '+MONTHS[V.m].toLowerCase()+'. '+(R.nUn?'<b>'+R.nUn+' saknar recept</b> ('+nf(R.unNet)+' kr) och räknas inte som noll i kostnaden. ':'')+(R.nInc?'<b>'+R.nInc+' har ofullständigt recept</b>. ':'')+'</p>'+(R.nUn?'<button class="btn" data-tfa="mkdishall" style="margin:0 8px 8px 0"'+(canWrite?'':' disabled')+'>Skapa recept för alla som saknas ('+R.nUn+')</button>':'');
-  return '<div class="panel"><h2>Läs in</h2><div class="body"><p class="tfnote" style="margin-top:0">Läs in försäljningsrapporten (Excel) för <b>'+MONTHS[V.m].toLowerCase()+' '+YEAR+'</b>, månaden som är vald ovan. Läser du in igen ersätts månadens försäljning.</p><label class="btn" style="cursor:pointer">Läs in<input type="file" data-tff="sales" accept=".xlsx,.csv,.txt,.tsv" hidden></label></div></div>'
+  var lv=TF.sales[ym]&&TF.sales[ym].live,lvT=lv?new Date(lv).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'}):'';
+  return '<div class="panel"><h2>Läs in</h2><div class="body">'+(lv?'<p style="margin-top:0"><b>Läses in automatiskt varje dag från Baemingo.</b> Senast uppdaterad '+lvT+' ('+(((TF.live||{})[ym]&&Object.keys(TF.live[ym]).length)||0)+' dagar i '+MONTHS[V.m].toLowerCase()+'). Du behöver inte ladda upp någon rapport.</p>':'')+'<p class="tfnote" style="margin-top:0">'+(lv?'Vill du ändå ersätta med en rapport (t.ex. vid månadsslut) kan du läsa in den här. Då slutar automatiken uppdatera månaden. ':'')+'Läs in försäljningsrapporten (Excel) för <b>'+MONTHS[V.m].toLowerCase()+' '+YEAR+'</b>, månaden som är vald ovan. Läser du in igen ersätts månadens försäljning.</p><label class="btn" style="cursor:pointer">Läs in<input type="file" data-tff="sales" accept=".xlsx,.csv,.txt,.tsv" hidden></label></div></div>'
    +'<div class="panel"><h2>Försäljning '+MONTHS[V.m].toLowerCase()+'</h2>'+(R.n?'<div class="body" style="padding-bottom:0"><input id="rcq_sales" class="sbox" type="search" placeholder="Sök produkt" value="'+esc((TV.rq||{}).sales||'')+'" style="width:380px;max-width:100%"> <button type="button" class="btn '+(TV.sOnlyUn?'':'alt')+'" data-tfa="sonly" style="margin-left:6px">'+(TV.sOnlyUn?'✓ ':'')+'Visa endast ej kopplade produkter</button> <span class="tfnote" id="rcqn_sales"></span></div><div class="scroll"><table class="tf"><thead><tr><th class="l">'+sCh('n','Produkt')+'</th><th>'+sCh('qty','Antal')+'</th><th>'+sCh('net','Netto (kr)')+'</th><th class="l">Koppling</th><th class="l"><button type="button" data-tfa="ssort" title="Sortera: ej kopplade först, kopplade först, ursprunglig ordning" style="all:unset;cursor:pointer;font-weight:inherit;text-transform:inherit;letter-spacing:inherit">Status '+(TV.sSort==='unm'?'▲ ej kopplade först':TV.sSort==='ok'?'▼ kopplade först':'↕')+'</button></th><th>'+sCh('cost','Kostnad/port.')+'</th><th>'+sCh('tc','Teoretisk kostnad')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="body">'+tot+'<button class="btn alt" data-tfa="clearsales"'+(canWrite?'':' disabled')+'>Rensa månadens försäljning</button></div>':'<div class="body tfnote">Ingen försäljning inläst för månaden.</div>')+'</div>'+tfRecModal(C);
 }
 
@@ -4376,17 +4600,56 @@ function htmlOpt(C){
     var ex=Object.keys(extra).map(function(k){return extra[k];}).filter(function(e){return e.qty>0&&e.net>0;}).sort(function(a,b){return b.net-a.net;});
     if(gl.length<2&&!ex.length)return;
     var key=gs==='tot'?'tot':'m',all=gl.slice().sort(function(a,b){return b[key]-a[key];});
-    var rowf=function(r,i){return '<tr><td class="n" style="color:var(--muted)">'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+nm(r.qty,0)+'</td><td class="n">'+nk(r.p)+'</td><td class="n">'+nk(r.c)+'</td><td class="n '+(r.m<0?'neg':'')+'" style="font-weight:700">'+nk(r.m)+' kr</td><td class="n '+(r.pc<0?'neg':'')+'">'+pf(r.pc,0)+'</td><td class="n">'+pf(r.fc,0)+'</td><td class="n '+(r.tot<0?'neg':'')+'">'+nf(r.tot)+' kr</td></tr>';};
-    var tbl=function(rows){return '<div class="scroll" style="max-height:640px"><table class="tf"><thead><tr><th>#</th><th class="l">Maträtt</th><th>Sålda</th><th>Pris/portion</th><th>Råvara/portion</th><th>Bruttomarginal/portion</th><th>Marginal %</th><th>Foodcost %</th><th>Totalt i månaden</th></tr></thead><tbody>'+rows.map(rowf).join('')+ex.map(function(e){return '<tr style="color:var(--muted)"><td class="n">–</td><td>'+esc(e.n)+'</td><td class="n">'+nm(e.qty,0)+'</td><td class="n">'+nk(e.net/e.qty)+'</td><td class="n" colspan="5" style="text-align:left">Kan inte rankas: '+esc(e.why)+'</td></tr>';}).join('')+'</tbody></table></div>';};
-    h+='<div class="panel"><h2>Bruttomarginal per rätt: från bäst till sämst</h2><div class="body"><div class="toolbar" style="margin:0 0 6px"><span class="tfnote" style="margin:0">Bruttomarginal = försäljningspris (netto) minus råvarukostnad, i kronor. Rangordna efter:</span><span class="seg"><button data-tfa="gmsort" data-k="port" aria-pressed="'+(gs==='port')+'">Kronor per portion</button><button data-tfa="gmsort" data-k="tot" aria-pressed="'+(gs==='tot'?'true':'false')+'">Totalt i månaden</button></span></div></div>'+tbl(all)+'<div class="body"><p class="tfnote" style="margin:0">Skrolla i listan. Nummer 1 har högst bruttomarginal, sista rankade raden lägst. '+all.length+' rätter har fullständigt recept och rankas'+(ex.length?'; '+ex.length+' sålda produkter saknar recept eller råvarupris och ligger sist utan ranking (koppla dem under Försäljning).':'.')+'</p></div></div>';
-
-    // lista 2: foodcost % från lägst (bäst) till högst (sämst)
+    var tQty=0,tNet=0,tCost=0;gl.forEach(function(r){tQty+=r.qty;tNet+=r.p*r.qty;tCost+=r.c*r.qty;});
+    var avgFc=tNet>0?tCost/tNet:0,avgM=tQty>0?(tNet-tCost)/tQty:0,popT=gl.length?0.7*tQty/gl.length:0,totM=tNet-tCost;
+    var gm=gl.filter(function(r){return !/extra/i.test(r.n);}),gQ=0,gN=0,gC=0;gm.forEach(function(r){gQ+=r.qty;gN+=r.p*r.qty;gC+=r.c*r.qty;});
+    var avgM2=gQ>0?(gN-gC)/gQ:0,popT2=gm.length?0.7*gQ/gm.length:0;
+    var quad=function(r){var hiP=r.qty>=popT2,hiM=r.m>=avgM2;return hiP&&hiM?'s':hiP?'w':hiM?'p':'d';};
+    var Q={s:[],w:[],p:[],d:[]};gm.forEach(function(r){Q[quad(r)].push(r);});
+    Object.keys(Q).forEach(function(k){Q[k].sort(function(a,b){return b.tot-a.tot;});});
+    var over=gl.filter(function(r){return r.fc>T;}).map(function(r){r.ex=r.qty*(r.c-T*r.p);return r;}).sort(function(a,b){return b.ex-a.ex;}),sumEx=0;over.forEach(function(r){sumEx+=r.ex;});
+    var bestM=gl.slice().sort(function(a,b){return b.m-a.m;})[0];
+    var otile=function(l,v,s2,c){return '<div class="d-k'+(c==='neg'?' xmiss':c==='pos'?' xhit':'')+'"><div class="l"><span>'+l+'</span>'+(c==='neg'?'<span class="xtg xbad">Över mål</span>':c==='pos'?'<span class="xtg xgood">På mål</span>':'')+'</div><div class="v"><span>'+v+'</span></div><div class="s">'+s2+'</div></div>';};
+    h+='<div class="d-kpis">'
+      +otile('Foodcost i snitt',pf(avgFc),'viktat på sålda portioner · mål '+nm(tg,1)+' %',avgFc>T?'neg':'pos')
+      +otile('Rätter över målet',over.length+' av '+gl.length,over.length?'ca '+nf(sumEx)+' kr i månaden över målnivån':'alla rätter ligger under målnivån',over.length?'neg':'pos')
+      +otile('Bruttomarginal i månaden',nf(totM)+' kr','snitt '+nm(avgM,0)+' kr per portion','')
+      +otile('Högst marginal per portion',bestM?nm(bestM.m,0)+' kr':'–',bestM?esc(bestM.n):'','')+'</div>';
+    var W=760,H=340,pl=54,pr=14,pt=14,pb=40,iw=W-pl-pr,ih=H-pt-pb;
+    var mxQ=Math.max.apply(null,gm.map(function(r){return r.qty;}).concat([1]))*1.06,mxM=Math.max.apply(null,gm.map(function(r){return r.m;}).concat([1]))*1.08,mnM=Math.min.apply(null,gm.map(function(r){return r.m;}).concat([0]));
+    var sx=function(v){return pl+v/mxQ*iw;},sy=function(v){return pt+(mxM-v)/(mxM-mnM)*ih;},mxS=Math.max.apply(null,gm.map(function(r){return r.p*r.qty;}).concat([1]));
+    var qc={s:'var(--ok)',w:'var(--warn)',p:'var(--accent)',d:'var(--bad)'},qx=sx(popT2),qy=sy(avgM2);
+    var sv='<svg class="xo-sc" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Menymatris: sålda portioner mot bruttomarginal">'
+     +'<rect x="'+qx+'" y="'+pt+'" width="'+(pl+iw-qx)+'" height="'+(qy-pt)+'" fill="var(--ok)" opacity=".08"/>'
+     +'<rect x="'+qx+'" y="'+qy+'" width="'+(pl+iw-qx)+'" height="'+(pt+ih-qy)+'" fill="var(--warn)" opacity=".10"/>'
+     +'<rect x="'+pl+'" y="'+pt+'" width="'+(qx-pl)+'" height="'+(qy-pt)+'" fill="var(--accent)" opacity=".07"/>'
+     +'<rect x="'+pl+'" y="'+qy+'" width="'+(qx-pl)+'" height="'+(pt+ih-qy)+'" fill="var(--bad)" opacity=".08"/>';
+    for(var gi=0;gi<=4;gi++){var xv=mxQ*gi/4,yv=mnM+(mxM-mnM)*gi/4;
+      sv+='<text x="'+sx(xv)+'" y="'+(pt+ih+16)+'" text-anchor="middle" class="xo-ax">'+nm(xv,0)+'</text><text x="'+(pl-8)+'" y="'+(sy(yv)+4)+'" text-anchor="end" class="xo-ax">'+nm(yv,0)+'</text>';}
+    sv+='<line x1="'+qx+'" y1="'+pt+'" x2="'+qx+'" y2="'+(pt+ih)+'" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".6"/><line x1="'+pl+'" y1="'+qy+'" x2="'+(pl+iw)+'" y2="'+qy+'" stroke="var(--muted)" stroke-dasharray="4 4" opacity=".6"/>'
+     +'<text x="'+(pl+iw-8)+'" y="'+(pt+16)+'" text-anchor="end" class="xo-ql" fill="var(--ok)">STJÄRNOR</text><text x="'+(pl+iw-8)+'" y="'+(pt+ih-8)+'" text-anchor="end" class="xo-ql" fill="#a86b00">ARBETSHÄSTAR</text><text x="'+(pl+8)+'" y="'+(pt+16)+'" class="xo-ql" fill="var(--accent)">PUSSEL</text><text x="'+(pl+8)+'" y="'+(pt+ih-8)+'" class="xo-ql" fill="var(--bad)">HUNDAR</text>'
+     +'<text x="'+(pl+iw/2)+'" y="'+(H-4)+'" text-anchor="middle" class="xo-at">Sålda portioner i månaden →</text><text transform="translate(12 '+(pt+ih/2)+') rotate(-90)" text-anchor="middle" class="xo-at">Bruttomarginal kr/portion →</text>';
+    gm.forEach(function(r){var q=quad(r);sv+='<circle cx="'+sx(r.qty).toFixed(1)+'" cy="'+sy(r.m).toFixed(1)+'" r="'+(4+Math.sqrt(r.p*r.qty/mxS)*9).toFixed(1)+'" fill="'+qc[q]+'" fill-opacity=".72" stroke="#fff" stroke-width="1.2" tabindex="0" data-tn="'+esc(r.n)+'" data-tq="'+({s:'Stjärna',w:'Arbetshäst',p:'Pussel',d:'Hund'})[q]+'" data-t1="'+nm(r.qty,0)+' sålda · '+nm(r.p*r.qty,0)+' kr i försäljning" data-t2="Marginal '+nm(r.m,0)+' kr per portion" data-t3="Foodcost '+pf(r.fc,0)+(r.fc>T?' (över mål)':'')+'"></circle>';});
+    sv+='</svg>';
+    var qd={s:['Stjärnor','Säljer bra och tjänar bra. Behåll och lyft fram.','ok'],w:['Arbetshästar','Säljer mycket men låg marginal. Höj priset lite eller sänk råvarukostnaden.','warn'],p:['Pussel','Bra marginal men säljer lite. Lyft fram i menyn och be personalen tipsa.','acc'],d:['Hundar','Låg marginal och lite försäljning. Gör om eller överväg att ta bort.','bad']};
+    var qcard=function(k){var L=Q[k],q=qd[k];return '<div class="xo-qc '+q[2]+'"><div class="xo-qh"><i></i><b>'+q[0]+'</b><span>'+L.length+' rätter</span></div><p>'+q[1]+'</p>'+(L.length?'<ul>'+L.slice(0,6).map(function(r){return '<li><span>'+esc(r.n)+'</span><em>'+nm(r.qty,0)+' st · '+nm(r.m,0)+' kr</em></li>';}).join('')+'</ul>'+(L.length>6?'<div class="xo-more">+ '+(L.length-6)+' till</div>':''):'<div class="xo-more">Inga rätter här</div>')+'</div>';};
+    h+='<div class="panel"><h2>Meny-matris: vad ska du lyfta, justera eller ta bort?</h2><div class="body"><p class="tfnote" style="margin:0 0 10px">Varje prick är en maträtt ('+gm.length+' av '+gl.length+' rätter; produkter med "extra" i namnet visas inte). Ju längre till höger, desto fler sålda. Ju högre upp, desto mer tjänar du per portion. Större prick = större försäljning i kronor. De streckade linjerna visar snittet (marginal '+nm(avgM2,0)+' kr per portion; populär = minst 70 % av en jämn fördelning, ca '+nm(popT2,0)+' portioner). Håll muspekaren över en prick för att se rätten.</p>'+'<div class="xo-wrap">'+sv+'<div class="xo-tip" hidden></div></div><div class="xo-q">'+qcard('s')+qcard('w')+qcard('p')+qcard('d')+'</div></div></div>';
+    var oc=over.slice(0,8).map(function(r){var np=Math.ceil(r.c/T/5)*5,nc=T*r.p;return '<div class="xac neg"><span class="xic">!</span><div class="xtx"><b>'+esc(r.n)+': foodcost '+pf(r.fc,0)+' mot mål '+nm(tg,0)+' %</b><span>Höj priset från ca '+nm(r.p,0)+' till ca '+nm(np,0)+' kr (netto, exkl. moms), eller sänk råvarukostnaden från '+nm(r.c,0)+' till '+nm(nc,0)+' kr per portion. '+nm(r.qty,0)+' sålda: ca '+nf(r.ex)+' kr i månaden över målnivån.</span></div></div>';}).join('');
+    h+='<div class="panel"><h2>Rätter att åtgärda</h2><div class="body"><div class="toolbar" style="margin:0 0 12px;gap:10px;align-items:center"><span class="tfnote" style="margin:0">Målnivå foodcost:</span><input id="antgt" type="text" inputmode="decimal" value="'+String(tg).replace('.',',')+'" aria-label="Målnivå foodcost i procent" style="width:64px;text-align:right"><span class="tfnote" style="margin:0">% · rätter över målet, störst effekt först</span></div>'
+      +(oc||'<div class="d-allok"><i class="xst pos"></i> Alla rätter ligger under målnivån på '+nm(tg,1)+' %.</div>')+(over.length>8?'<p class="tfnote" style="margin:10px 0 0">+ '+(over.length-8)+' rätter till över målet, se tabellen längst ner.</p>':'')+'</div></div>';
+    var bar=function(label,val,txt,frac,tone,mark){return '<div class="xo-r"><span class="xo-n" title="'+esc(label)+'">'+esc(label)+'</span><span class="xo-b"><i class="'+tone+'" style="width:'+Math.max(2,Math.min(100,frac*100)).toFixed(1)+'%"></i>'+(mark!=null?'<u style="left:'+Math.min(100,mark*100).toFixed(1)+'%"></u>':'')+'</span><span class="xo-v">'+txt+'</span></div>';};
+    var topN=all.slice(0,8),botN=all.slice(-5).reverse(),mx1=Math.max.apply(null,all.map(function(r){return Math.max(r[key],0);}).concat([1]));
+    var rowM=function(r){return bar(r.n,r[key],(gs==='tot'?nf(r.tot)+' kr':nm(r.m,0)+' kr'),Math.max(r[key],0)/mx1,r[key]<0?'bad':'ok');};
+    var byFc=gl.slice().sort(function(a,b){return b.fc-a.fc;}),mx2=Math.max(T*1.6,byFc.length?byFc[0].fc:0.1);
+    var rowF=function(r){return bar(r.n,r.fc,pf(r.fc,0),r.fc/mx2,r.fc>T?'bad':'ok',T/mx2);};
+    h+='<div class="panel"><h2>Rangordning</h2><div class="body"><div class="xo-2"><div><div class="toolbar" style="margin:0 0 10px"><b class="xo-h">Högst bruttomarginal</b><span class="seg"><button data-tfa="gmsort" data-k="port" aria-pressed="'+(gs==='port')+'">Kr per portion</button><button data-tfa="gmsort" data-k="tot" aria-pressed="'+(gs==='tot'?'true':'false')+'">Totalt i månaden</button></span></div>'+topN.map(rowM).join('')+'<div class="xo-h xo-h2">Lägst bruttomarginal</div>'+botN.map(rowM).join('')+'</div>'
+      +'<div><div class="toolbar" style="margin:0 0 10px"><b class="xo-h">Högst foodcost %</b><span class="tfnote" style="margin:0">svart streck = mål '+nm(tg,0)+' %</span></div>'+byFc.slice(0,8).map(rowF).join('')+'<div class="xo-h xo-h2">Lägst foodcost %</div>'+byFc.slice(-5).reverse().map(rowF).join('')+'</div></div></div></div>';
     var FS=TV.fcSort||{k:'fc',d:'asc'},fkey={qty:function(r){return r.qty;},p:function(r){return r.p;},c:function(r){return r.c;},fc:function(r){return r.c/r.p;},m:function(r){return r.m;},tot:function(r){return r.tot;}}[FS.k]||function(r){return r.c/r.p;};
     var fl=gl.slice().sort(function(a,b){return (fkey(a)-fkey(b))*(FS.d==='desc'?-1:1);});
     var fth=function(k,t){return '<th><button type="button" data-tfa="fcsort" data-k="'+k+'" title="Sortera" style="all:unset;cursor:pointer;font-weight:inherit;text-transform:inherit;letter-spacing:inherit">'+t+' '+(FS.k===k?(FS.d==='asc'?'▲':'▼'):'↕')+'</button></th>';};
-    var rowf2=function(r,i){var f=r.c/r.p;return '<tr><td class="n" style="color:var(--muted)">'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+nm(r.qty,0)+'</td><td class="n">'+nk(r.p)+'</td><td class="n">'+nk(r.c)+'</td><td class="n '+(f>T?'neg':'')+'" style="font-weight:700">'+pf(f)+'</td><td class="n">'+nk(r.m)+' kr</td><td class="n">'+nf(r.tot)+' kr</td></tr>';};
-    var tbl2='<div class="scroll" style="max-height:640px"><table class="tf"><thead><tr><th>#</th><th class="l">Maträtt</th>'+fth('qty','Sålda')+fth('p','Pris/portion')+fth('c','Råvara/portion')+fth('fc','Foodcost %')+fth('m','Bruttomarginal/portion')+fth('tot','Totalt i månaden')+'</tr></thead><tbody>'+fl.map(rowf2).join('')+ex.map(function(e){return '<tr style="color:var(--muted)"><td class="n">–</td><td>'+esc(e.n)+'</td><td class="n">'+nm(e.qty,0)+'</td><td class="n">'+nk(e.net/e.qty)+'</td><td class="n" colspan="4" style="text-align:left">Kan inte rankas: '+esc(e.why)+'</td></tr>';}).join('')+'</tbody></table></div>';
-    h+='<div class="panel"><h2>Foodcost % per rätt: från lägst till högst</h2><div class="body"><p class="tfnote" style="margin:0">Foodcost % = råvarukostnad ÷ försäljningspris (netto). Lägst procent är bäst. Rött = över målnivån på '+nm(tg,1)+' % (ändras under Analys resultat).</p></div>'+tbl2+'<div class="body"><p class="tfnote" style="margin:0">Skrolla i listan. '+fl.length+' rätter rankas.</p></div></div>';
+    var rowf2=function(r,i){var f=r.c/r.p;return '<tr><td class="n" style="color:var(--muted)">'+(i+1)+'</td><td>'+esc(r.n)+'</td><td class="n">'+nm(r.qty,0)+'</td><td class="n">'+nm(r.p,0)+'</td><td class="n">'+nm(r.c,0)+'</td><td class="n '+(f>T?'neg':'')+'" style="font-weight:700">'+pf(f)+'</td><td class="n">'+nm(r.m,0)+' kr</td><td class="n">'+nf(r.tot)+' kr</td></tr>';};
+    var tbl2='<div class="scroll" style="max-height:640px"><table class="tf"><thead><tr><th>#</th><th class="l">Maträtt</th>'+fth('qty','Sålda')+fth('p','Pris/portion')+fth('c','Råvara/portion')+fth('fc','Foodcost %')+fth('m','Bruttomarginal/portion')+fth('tot','Totalt i månaden')+'</tr></thead><tbody>'+fl.map(rowf2).join('')+ex.map(function(e){return '<tr style="color:var(--muted)"><td class="n">–</td><td>'+esc(e.n)+'</td><td class="n">'+nm(e.qty,0)+'</td><td class="n">'+nm(e.net/e.qty,0)+'</td><td class="n" colspan="4" style="text-align:left">Kan inte rankas: '+esc(e.why)+'</td></tr>';}).join('')+'</tbody></table></div>';
+    h+='<div class="panel"><details id="optall"'+(TV.optOpen?' open':'')+' class="xo-det"><summary>Visa alla '+fl.length+' rätter i tabell (sorterbar)</summary>'+tbl2+'<div class="body"><p class="tfnote" style="margin:0">Foodcost % = råvarukostnad ÷ försäljningspris (netto). Rött = över målnivån på '+nm(tg,1)+' %.'+(ex.length?' '+ex.length+' sålda produkter saknar recept eller råvarupris och kan inte rankas (koppla dem under Försäljning).':'')+'</p></div></details></div>';
   })();
   h+=htmlSimplify(C,R);
   return h;
@@ -4711,6 +4974,17 @@ document.addEventListener('change',function(e){
   var v=parseFloat(String(el.value).replace(',','.'));if(!(v>0&&v<=90))return;
   TV.target=v;try{localStorage.setItem('tfTarget',String(v));}catch(x){}renderView();
 });
+(function(){
+  var tp=function(e){var c=e.target&&e.target.closest?e.target.closest('.xo-sc circle'):null,w=document.querySelector('.xo-wrap'),t=w&&w.querySelector('.xo-tip');if(!w||!t)return;
+    if(!c){t.hidden=true;var h=w.querySelector('circle.on');if(h)h.classList.remove('on');return;}
+    var h0=w.querySelector('circle.on');if(h0&&h0!==c)h0.classList.remove('on');c.classList.add('on');
+    t.innerHTML='<b>'+c.getAttribute('data-tn')+'</b><span class="q">'+c.getAttribute('data-tq')+'</span><div>'+c.getAttribute('data-t1')+'</div><div>'+c.getAttribute('data-t2')+'</div><div>'+c.getAttribute('data-t3')+'</div>';
+    t.hidden=false;var r=w.getBoundingClientRect(),cr=c.getBoundingClientRect(),x=cr.left+cr.width/2-r.left,y=cr.top-r.top;
+    var tw=t.offsetWidth,th=t.offsetHeight,lx=Math.max(4,Math.min(r.width-tw-4,x-tw/2)),ly=y-th-10;if(ly<4)ly=cr.bottom-r.top+10;
+    t.style.left=lx+'px';t.style.top=ly+'px';};
+  document.addEventListener('mouseover',tp);document.addEventListener('focusin',tp);document.addEventListener('click',tp);
+})();
+document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='optall')TV.optOpen=e.target.open;},true);
 try{var _t=parseFloat(localStorage.getItem('tfTarget'));if(_t>0)TV.target=_t;}catch(x){}
 document.addEventListener('input',function(e){
   var el=e.target;if(V.view!=='tfc'||TV.sub!=='waste'||!el.matches||!el.matches('[data-wd]'))return;
@@ -5326,7 +5600,7 @@ function chBoot(){
   var top=document.querySelector('header.top');if(!top||document.getElementById('chbtn'))return;
   var b=document.createElement('button');b.id='chbtn';b.className='btn';b.type='button';b.textContent='Vad vill du fråga?';b.hidden=true;b.setAttribute('aria-expanded','false');
   var sy=document.getElementById('sync');var wrap=document.createElement('div');wrap.style.cssText='display:flex;gap:12px;align-items:center';sy.parentNode.insertBefore(wrap,sy);var nb=document.createElement('button');nb.id='nrbtn';nb.className='btn';nb.type='button';nb.textContent='Lägg till ny rätt på menyn';nb.addEventListener('click',nrOpen);
-  var col=document.createElement('div');col.style.cssText='display:flex;flex-direction:column;gap:6px;align-items:stretch';var ib=document.createElement('button');ib.id='introbtn';ib.className='btn';ib.type='button';ib.textContent='Introduktion OPS Navigator Pro';ib.addEventListener('click',introOpen);col.appendChild(b);col.appendChild(nb);col.appendChild(ib);wrap.appendChild(sy);wrap.appendChild(col);
+  var col=document.createElement('div');col.className='hdr-actions';var ib=document.createElement('button');ib.id='introbtn';ib.className='btn alt';ib.type='button';ib.textContent='Introduktion OPS Navigator Pro';ib.addEventListener('click',function(){introOpen();mmClose();});nb.className='btn alt';nb.addEventListener('click',function(){mmClose();});var mb=document.createElement('button');mb.id='morebtn';mb.type='button';mb.className='btn alt';mb.textContent='⋯';mb.setAttribute('aria-label','Mer');mb.setAttribute('aria-haspopup','true');mb.setAttribute('aria-expanded','false');var mm2=document.createElement('div');mm2.id='moremenu';mm2.hidden=true;mm2.appendChild(nb);mm2.appendChild(ib);function mmClose(){mm2.hidden=true;mb.setAttribute('aria-expanded','false');}mb.addEventListener('click',function(e){e.stopPropagation();mm2.hidden=!mm2.hidden;mb.setAttribute('aria-expanded',String(!mm2.hidden));});document.addEventListener('click',function(e){if(!mm2.hidden&&!mm2.contains(e.target))mmClose();});var mw=document.createElement('div');mw.className='mmwrap';mw.appendChild(mb);mw.appendChild(mm2);col.appendChild(b);col.appendChild(mw);wrap.appendChild(sy);wrap.appendChild(col);
   var p=document.createElement('section');p.id='chpanel';p.hidden=true;p.setAttribute('aria-label','Fråga om data');
   p.innerHTML='<div class="chh"><b>Fråga om din data</b><span style="flex:1"></span><button type="button" class="btn alt" id="chclear">Rensa</button><button type="button" class="btn alt" id="chclose" aria-label="Stäng">×</button></div><div class="chm" id="chmsgs"></div><div class="chs" id="chstat" aria-live="polite"></div><div class="chi"><textarea id="chin" rows="2" placeholder="Fråga om försäljning, recept, åtgång, beställning…"></textarea><button type="button" class="btn" id="chsend">Skicka</button></div>';
   document.body.appendChild(p);
@@ -6649,7 +6923,7 @@ function unitPick(){
 }
 
 // ---------- live: Baemingo (försäljning) + Personalkollen (timmar) via ops-data-workern ----------
-var LIVE={url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null,ready:{},wait:0};
+var LIVE={url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null,ready:{},tready:{},wait:0,ibusy:false};
 function liveOK(){try{return !!(window.firebase&&firebase.auth&&firebase.auth().currentUser);}catch(x){return false;}}
 function liveCall(b){
   return firebase.auth().currentUser.getIdToken().then(function(tok){
@@ -6741,6 +7015,7 @@ function liveSync(force){
     var t=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
     liveStatus(errs.length?('Live: kunde inte hämta '+errs.join(' och ')):('Live · uppdaterad '+t),!!errs.length);
     if(LIVE.again)setTimeout(function(){liveSync();},500);
+    try{liveItems();}catch(e){}
   });
 }
 function liveInit(){
@@ -6748,9 +7023,56 @@ function liveInit(){
   LIVE.timer=setInterval(function(){if(document.visibilityState==='visible')liveSync();},300000);
   setTimeout(function(){liveSync();},2500);
 }
+
+// ---- daglig produktförsäljning från Baemingo till Teoretisk foodcost (ersätter månadsrapporten) ----
+function liveBuild(ym){
+  var days=(TF.live&&TF.live[ym])||{},by={},ks=Object.keys(days).sort(),P=[];
+  ks.forEach(function(k){var o;try{o=JSON.parse(days[k]);}catch(e){return;}P.push(o);
+    (o.i||[]).forEach(function(x){var kk=tfNorm(x[1]),y=by[kk]||(by[kk]={n:x[1],qty:0,net:0,g:0,cat:x[0]||''});y.qty+=x[2];y.g+=x[3];y.net+=x[4];if(!y.cat)y.cat=x[0]||'';});});
+  P.forEach(function(o){(o.r||[]).forEach(function(x){var y=by[tfNorm(x[1])];if(y){y.qty-=x[2];y.g-=x[3];y.net-=x[4];}});});
+  var items=Object.keys(by).map(function(k){var y=by[k];y.qty=Math.round(y.qty*100)/100;y.g=Math.round(y.g*100)/100;y.net=Math.round(y.net*100)/100;return y;}).filter(function(y){return y.qty!==0||y.net!==0;});
+  var tot=Math.round(items.reduce(function(s,y){return s+y.net;},0)*100)/100;
+  return {items:items,total:tot,days:ks.length};
+}
+function liveItemsFor(mo,until,hot,prev){
+  var u=UNIT,ym=mid(mo),s=TF.sales[ym];
+  if(s&&s.items&&s.items.length&&!s.live)return Promise.resolve(); // månaden har en uppladdad rapport: rör den inte
+  if(prev&&!(s&&s.live))return Promise.resolve();
+  TF.live=TF.live||{};var days=TF.live[ym]||(TF.live[ym]={}),todo=[],patch={},n=0;
+  for(var d=1;d<=until;d++){var k=(d<10?'0':'')+d;if(!days[k]||d>=hot)todo.push(k);}
+  if(!todo.length)return Promise.resolve();
+  var chain=Promise.resolve();
+  todo.forEach(function(k){chain=chain.then(function(){
+    if(u!==UNIT)return;
+    return liveCall({kind:'baemingo',unit:u,date:ym+'-'+k,items:true}).then(function(j){
+      if(u!==UNIT||!j||!j.its)return;
+      var js=JSON.stringify({i:j.its,r:j.rits||[]});
+      if(days[k]!==js){days[k]=js;patch[k]=js;n++;}
+    }).catch(function(){});
+  });});
+  return chain.then(function(){
+    if(u!==UNIT||!n)return;
+    var B=liveBuild(ym);
+    return db.doc(up('tfc/L'+ym)).set({days:patch},{merge:true}).then(function(){
+      TF.sales[ym]={items:B.items,total:B.total,live:Date.now()};tfSave('s'+ym);
+    });
+  });
+}
+function liveItems(){
+  if(!liveOK()||!db||!canWrite||LIVE.ibusy||!LIVE.tready[UNIT])return;
+  var d0=new Date();if(d0.getFullYear()!==YEAR)return;
+  var mo=d0.getMonth(),t=d0.getDate();LIVE.ibusy=true;
+  var p=liveItemsFor(mo,t,t-1,false);
+  if(t<=2&&mo>0){var last=new Date(YEAR,mo,0).getDate();p=p.then(function(){return liveItemsFor(mo-1,last,last-1,true);});}
+  p.then(function(){
+    LIVE.ibusy=false;
+    var fo=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view');
+    if(V.view==='tfc'&&!fo)renderView();else if(V.view==='dash'||V.view==='pl')refresh();
+  }).catch(function(e){LIVE.ibusy=false;console.error(e);});
+}
 function unitReset(){
   M={};E={};S=clone(DEFAULTS);settingsExists=false;pending={};hasPending={};lastWrite={};
-  TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};
+  TF.lib={ing:[],prep:[],dish:[],map:{},excl:[],alias:{},basis:'gross'};TF.sales={};TF.closed={};TF.waste={};TF.quotes={list:[],choice:{}};TF.live={};LIVE.tready={};
 }
 function unitSwitch(n){
   if(n===UNIT)return;UNIT=n;try{localStorage.setItem('unitSel',String(n));}catch(x){}
@@ -7060,14 +7382,15 @@ function startUnit(){
       if(!d.exists||hasPending['tfc/'+d.id]||Date.now()-(lastWrite['tfc/'+d.id]||0)<4000)return;
       var data=clone(d.data());
       if(d.id==='lib'){TF.lib={ing:data.ing||[],prep:data.prep||[],dish:data.dish||[],map:data.map||{},excl:data.excl||[],alias:data.alias||{},basis:data.basis||'gross'};}
-      else if(/^s\d{4}-\d{2}$/.test(d.id)){TF.sales[d.id.slice(1)]={items:data.items||[],total:data.total};}
+      else if(/^s\d{4}-\d{2}$/.test(d.id)){TF.sales[d.id.slice(1)]={items:data.items||[],total:data.total};if(data.live)TF.sales[d.id.slice(1)].live=data.live;}
+      else if(/^L\d{4}-\d{2}$/.test(d.id)){TF.live=TF.live||{};TF.live[d.id.slice(1)]=data.days||{};}
       else if(/^c\d{4}-\d{2}$/.test(d.id)){TF.closed[d.id.slice(1)]=data;}
       else if(/^w\d{4}-\d{2}$/.test(d.id)){TF.waste[d.id.slice(1)]={items:data.items||[]};}
       else if(d.id==='quotes'){TF.quotes={list:data.list||[],choice:data.choice||{}};}
     });
     var fo=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#view');
     if(V.view==='tfc'&&!fo)renderView();
-    firstT=false;
+    firstT=false;LIVE.tready=LIVE.tready||{};LIVE.tready[UNIT]=1;setTimeout(function(){try{liveItems();}catch(e){}},1500);
   },function(er){console.error(er);}));
   UNS.push(db.doc(up('settings/main')).onSnapshot(function(snap){
     settingsExists=snap.exists;
