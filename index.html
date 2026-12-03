@@ -836,7 +836,7 @@ function stkLinked(id){
 // COMP SALE räknas bara på avslutade dagar (dagens pågående försäljning jämförs inte mot hela fjolårsdagen)
 function CMP_TODAY(){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function calcMonth(m){
-  var doc=M[mid(m)]||{}, n=nDays(m), days=[], T={plan:0,act:0,diff:0,tgt:0,hrs:0,vs:0,laborCost:0,laborSales:0,sales:0,hoursEff:0,filled:0,buy:0,buyEst:0,tgtF:0,pyAll:0,pyAct:0,pyBase:0,pyDays:0};
+  var doc=M[mid(m)]||{}, n=nDays(m), days=[], T={plan:0,act:0,diff:0,tgt:0,hrs:0,vs:0,laborCost:0,laborSales:0,sales:0,hoursEff:0,filled:0,buy:0,buyEst:0,tgtF:0,pyAll:0,pyAct:0,pyBase:0,pyDays:0,hrsC:0,tgtFC:0,vsC:0};
   var tg={};SUPALL.forEach(function(s){var o=(doc.sup&&doc.sup[s])||{},g=S.targets[s]||{n:'Leverantör '+s.slice(1),p:0};tg[s]={n:(typeof o.n==='string'&&o.n)?o.n:g.n,p:isNum(o.p)?o.p:g.p};});
   var lastReal={};SUPALL.forEach(function(s){lastReal[s]=0;for(var dd=1;dd<=n;dd++){var bx=doc[dk(dd)];if(bx&&bx.buy&&isNum(bx.buy[s])&&bx.buy[s]!==0)lastReal[s]=dd;}});
   for(var d=1;d<=n;d++){
@@ -861,6 +861,7 @@ function calcMonth(m){
     });
     days.push(day);
     T.plan+=plan||0; T.act+=act||0; T.diff+=diff||0; T.tgt+=tgt; T.hrs+=hrs||0; T.vs+=vs||0; if(hrs!=null)T.tgtF+=tgt;
+    if(new Date(YEAR,m,d)<CMP_TODAY()){T.hrsC+=hrs||0;T.vsC+=vs||0;if(hrs!=null)T.tgtFC+=tgt;}
     T.sales+=sales; T.hoursEff+=hrs!=null?hrs:tgt; T.buy+=day.buyTot;
     if(act!=null)T.filled++; if(diff!=null)T.planF=(T.planF||0)+(plan||0);
     if(actIn&&dcost!=null){T.laborCost+=dcost;T.laborSales+=act;}
@@ -2676,7 +2677,7 @@ function htmlDash(){
     if(plan){A.planAll+=plan;A.planN=(A.planN||0)+1;}
     if(py)A.pyAll=(A.pyAll||0)+py;
     if(act!=null){A.sales+=act;A.filled++;if(plan)A.planF+=plan;if(py&&dt<t){A.pyAct+=act;A.pyBase+=py;}
-      if(r.hrs!=null){A.hrs+=r.hrs;A.tgt+=r.tgt||0;A.labCost+=(r.dcost!=null?r.dcost:r.hrs*S.plHour+S.plFixed/nDays(dt.getMonth()));A.labSales+=act;}else noHrs.push(dt);
+      if(dt>=t){}else if(r.hrs!=null){A.hrs+=r.hrs;A.tgt+=r.tgt||0;A.labCost+=(r.dcost!=null?r.dcost:r.hrs*S.plHour+S.plFixed/nDays(dt.getMonth()));A.labSales+=act;}else noHrs.push(dt);
       var g=parseFloat(r.guests);if(g>0){A.guests+=g;A.guestSales+=act;}}
     else if(dt<t&&dt.getFullYear()===YEAR){missing.push(dt);var f0=chForecastDay(dt,t);o.fc=f0.rekommenderad_prognos||plan||null;if(o.fc){o.miss=true;A.remain+=o.fc;A.missN=(A.missN||0)+1;}}
     if(r.buyTot)A.buy+=r.buyTot;
@@ -2713,7 +2714,7 @@ function htmlDash(){
   var mExp=mL.act+mL.tr,mPl=mL.act+mL.pr,cMLand=mL.n?card('Väntas landa på '+MONTHS[mm].toLowerCase()+' (utfall + trend)',nf(mExp)+' kr','utfall '+nf(mL.act)+' + trend '+nf(mL.tr)+' kr för '+mL.n+' dagar kvar'+(mL.pAll?' · plan hela månaden '+nf(mL.pAll)+' kr':''),''):'';
   var cMLandP=mL.n?card('Utfall + plan '+MONTHS[mm].toLowerCase(),mL.pr>0?nf(mPl)+' kr':'–',mL.pr>0?'utfall '+nf(mL.act)+' + plan kvar '+nf(mL.pr)+' kr'+(mL.pAll?' · plan hela månaden '+nf(mL.pAll)+' kr':''):'plan saknas för dagarna kvar',mL.pr>0&&mL.pAll?cl(dashPct(mPl,mL.pAll)):''):'';
   var K={};
-    var MT=cm?cm.T:null,mh=MT?MT.hrs:0,mt=MT?MT.tgtF:0;K.t=card('Timmar mot mål '+MONTHS[mm].toLowerCase(),mh?((mh-mt>0?'+':mh-mt<0?'−':'')+nf(Math.abs(mh-mt))+' tim'):'–',mh?('mål '+nf(mt)+' tim · faktiskt '+nf(mh)+' (månaden hittills)'):'fylls i när timmar finns',mh?cl(mh-mt,true):'');
+    var MT=cm?cm.T:null,mh=MT?MT.hrsC:0,mt=MT?MT.tgtFC:0;K.t=card('Timmar mot mål '+MONTHS[mm].toLowerCase(),mh?((mh-mt>0?'+':mh-mt<0?'−':'')+nf(Math.abs(mh-mt))+' tim'):'–',mh?('mål '+nf(mt)+' tim · faktiskt '+nf(mh)+' (månaden hittills)'):'fylls i när timmar finns',mh?cl(mh-mt,true):'');
   K.tw=card('Timmar mot mål vecka '+wn,A.hrs?((A.hrs-A.tgt>0?'+':A.hrs-A.tgt<0?'−':'')+nf(Math.abs(A.hrs-A.tgt))+' tim'):'–',A.hrs?('mål '+nf(A.tgt)+' tim · faktiskt '+nf(A.hrs)):'fylls i när timmar finns',A.hrs?cl(A.hrs-A.tgt,true):'');
   var wBase=rows.reduce(function(q,r){return q+(r.act!=null?r.act:(r.plan||0));},0),wBud=wBase*lim,wReal=A.buyReal||0,wLeft=wBud-wReal; // utfall där det finns + plan för övriga dagar
   K.b=wBase>0?card('Kvar att köpa in vecka '+wn,(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr','budget '+nf(wBud)+' kr ('+pf(lim,0)+' av utfall + plan '+nf(wBase)+' kr) · inköpt '+nf(wReal)+' kr'+(wLeft<0?' · över budget':''),wLeft<0?'neg':'pos'):card('Kvar att köpa in vecka '+wn,'–','ingen försäljning att räkna budget på','');
@@ -2945,7 +2946,7 @@ function refresh(){
     put('t.note','Snitt mål timmar/dag: '+nf(T.avgTgt,1));
     (function(){var n=0,sm=0;c.days.forEach(function(d){revArr(d.rev).forEach(function(r){n++;sm+=r;});});put('t.rev',n?n+' st · '+(sm/n).toFixed(1).replace('.',','):'');})();
     put('c1',nf(T.sales)+' kr',T.filled?(T.diff>0?'pos':T.diff<0?'neg':''):'');put('c1s','Plan '+nf(T.plan)+' kr · utfall '+nf(T.act)+' kr'+(T.filled?' ('+sg(T.diff)+')':''));
-    put('c2',T.hrs>0?sg(T.vs,1)+' tim':'–',T.hrs>0?(T.vs>0?'over':'under'):'');put('c2s',T.hrs>0?'Faktiska '+nf(T.hrs,1)+' · mål '+nf(T.tgtF)+' (dagar med timmar)':'Fylls i när faktiska timmar finns');
+    put('c2',T.hrsC>0?sg(T.vsC,1)+' tim':'–',T.hrsC>0?(T.vsC>0?'over':'under'):'');put('c2s',T.hrsC>0?'Faktiska '+nf(T.hrsC,1)+' · mål '+nf(T.tgtFC)+' (avslutade dagar med timmar)':'Fylls i när faktiska timmar finns');
 
     put('c5',T.comp==null?'–':(T.comp>0?'+':'')+pf(T.comp),T.comp==null?'':(cA(T.comp)>0?'pos':cA(T.comp)<0?'neg':''));put('c5s',T.comp==null?'Fyll i föregående år för att se comp':'Utfall '+nf(T.pyAct)+' mot '+nf(T.pyBase)+' kr ('+T.pyDays+' dagar)');
   }
@@ -2968,9 +2969,9 @@ function refresh(){
     ['sales','cogs','gross','staff','other','fran','repair','ebitda'].forEach(function(k){put('plp.'+k,P.sales>0?pf(P[k]/P.sales):'');});
     (function(){
       var sg1=function(x,d){return (x>0.0004?'+':x<-0.0004?'−':'')+Math.abs(x*100).toFixed(d).replace('.',',');},FLm=fcLim(V.m),CGm=compGoal(V.m),RGm=revGoal(V.m);
-      var dh=T.hrs>0?T.hrs-T.tgtF:null;
+      var dh=T.hrsC>0?T.hrsC-T.tgtFC:null;
       put('g1',dh==null?'–':(dh>0?'+':dh<0?'−':'')+nf(Math.abs(dh),1)+' tim',dh==null?'':(dh>0?'neg':dh<0?'pos':''));
-      put('g1s',dh==null?'Fylls i när faktiska timmar finns':'Faktiska '+nf(T.hrs,1)+' · mål '+nf(T.tgtF,1)+' tim (färre än målet är bra)');
+      put('g1s',dh==null?'Fylls i när faktiska timmar finns':'Faktiska '+nf(T.hrsC,1)+' · mål '+nf(T.tgtFC,1)+' tim (avslutade dagar, färre än målet är bra)');
       var rdoc=M[mid(V.m)]||{},rn=0,rt=0;for(var rd=1;rd<=nDays(V.m);rd++){revArr((rdoc[dk(rd)]||{}).rev).forEach(function(r){rn++;rt+=r;});}
       var ra=rn?rt/rn:null;
       put('g2',ra==null?'–':ra.toFixed(2).replace('.',','),ra==null?'':(ra<RGm?'neg':'pos'));
