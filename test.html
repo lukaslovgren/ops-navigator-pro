@@ -7190,7 +7190,7 @@ function liveSync(force){
       list.forEach(function(x){
         if(x.is_deleted||x.date!==today)return;
         var sid2=(/staffs\/(\d+)/.exec(String(x.staff||''))||[])[1],nm=String((stf&&stf[sid2])||x.staff_name||'').trim().toLowerCase(),nm2=String(x.staff_name||'').trim().toLowerCase();if((nm&&excl.indexOf(nm)>=0)||(nm2&&excl.indexOf(nm2)>=0))return;
-        sec+=(+x.work_duration||0);n++;
+        var wd=x.has_full_absence?0:Math.max(0,(+x.work_duration||0)-(+x.absence_duration||0));if(wd<=0)return;sec+=wd;n++;
       });
       var h=Math.round(sec/36)/100,pv=(LIVE.sched||{})[u];
       LIVE.sched=LIVE.sched||{};LIVE.sched[u]={d:today,h:h,n:n,t:Date.now()};
@@ -7651,4 +7651,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796384408';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796384569';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
