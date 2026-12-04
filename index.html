@@ -3323,13 +3323,13 @@ function paintMail(){
      +'<label for="mto" class="note" style="display:block;margin:0 0 4px">Till (skriv en e-postadress och tryck Enter för att lägga till, sedan kan du lägga till fler. Sparas till nästa gång)</label><div id="mtochips" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px"></div><input id="mto" type="email" class="subj" style="font-family:var(--f-body)" placeholder="namn@foretag.se" autocomplete="off"'+(canWrite?'':' disabled')+'>'
      +'<label for="msub" class="note" style="display:block;margin:0 0 4px">Ämne</label><input id="msub" class="subj" readonly>'
      +'<div id="mprev" style="margin:10px 0;overflow:auto;max-width:100%"></div><div id="mimgw" hidden style="margin:0 0 10px"><div class="note" style="margin:0 0 4px">Högerklicka på bilden och välj Kopiera bild:</div><img id="mimg" alt="Rapport" style="max-width:100%;border:1px solid var(--line);border-radius:8px"></div>'
-     +'<div class="mailrow"><button class="btn" data-mail="send">Öppna mejl och skicka</button><button class="btn ghost" data-mail="copyimg">Kopiera som bild</button><button class="btn ghost" data-mail="copysub">Kopiera ämne</button><span class="note" id="mmsg" style="margin:0"></span></div>'
-     +'<p class="note">Dagens siffror står överst, följt av veckans alla dagar och veckosumman. <b>Öppna mejl och skicka</b> kopierar rapporten som en bild, exakt som den ser ut här, och öppnar ett nytt mejl med mottagare och ämne ifyllda. Klistra in bilden i mejlet (Ctrl+V eller ⌘V) och tryck Skicka. Bilden ser likadan ut i alla mejlprogram. Sidan skickar inget själv, och mejlprogrammet öppnas inte i alla vyer. Mejlet uppdateras när du ändrar siffror.</p></div>';
+     +'<div class="mailrow"><button class="btn" data-mail="direct">Skicka mejl</button><button class="btn ghost" data-mail="send">Öppna i mejlprogram</button><button class="btn ghost" data-mail="copyimg">Kopiera som bild</button><button class="btn ghost" data-mail="copysub">Kopiera ämne</button><span class="note" id="mmsg" style="margin:0"></span></div>'
+     +'<p class="note">Dagens siffror står överst, följt av veckans alla dagar och veckosumman. <b>Skicka mejl</b> skickar rapporten direkt härifrån till mottagarna ovan. <b>Öppna i mejlprogram</b> kopierar rapporten som en bild, exakt som den ser ut här, och öppnar ett nytt mejl med mottagare och ämne ifyllda. Klistra in bilden i mejlet (Ctrl+V eller ⌘V) och tryck Skicka. Bilden ser likadan ut i alla mejlprogram. Sidan skickar inget själv, och mejlprogrammet öppnas inte i alla vyer. Mejlet uppdateras när du ändrar siffror.</p></div>';
   }
   $('#mwk').textContent=t.label;
   mailChips();
   var rd=revDone(V.mailDate);
-  [].forEach.call(el.querySelectorAll('[data-mail=send],[data-mail=copyimg],[data-mail=copysub]'),function(bn){bn.setAttribute('aria-disabled',rd?'false':'true');bn.classList.toggle('rvlock',!rd);bn.title=rd?'':'Lägg in recensioner för dagen först';});
+  [].forEach.call(el.querySelectorAll('[data-mail=direct],[data-mail=send],[data-mail=copyimg],[data-mail=copysub]'),function(bn){bn.setAttribute('aria-disabled',rd?'false':'true');bn.classList.toggle('rvlock',!rd);bn.title=rd?'':'Lägg in recensioner för dagen först';});
   var mm=$('#mmsg');if(mm){if(!rd)mm.textContent='Recensioner saknas för dagen. Lägg in dem eller tryck Inga recensioner under Dag för dag.';else if(/^(Recensioner saknas|Lägg in recensioner)/.test(mm.textContent))mm.textContent='';}
   if($('#msub').value!==t.subject)$('#msub').value=t.subject;
   var h=mailHtml(V.mailDate),pv=$('#mprev'),sr=pv.shadowRoot||pv.attachShadow({mode:'open'});if(pv._h!==h){sr.innerHTML=MPCSS+h;pv._h=h;}
@@ -3382,6 +3382,22 @@ function htmlFallbackCopy(html){
   var r=document.createRange();r.selectNodeContents(n);var sl=window.getSelection();sl.removeAllRanges();sl.addRange(r);
   var ok=false;try{ok=document.execCommand('copy');}catch(x){}
   sl.removeAllRanges();document.body.removeChild(n);return ok;
+}
+function sendDirect(){
+  var t=mailText(V.mailDate),msg=$('#mmsg'),to=mailList(),btn=document.querySelector('[data-mail=direct]');
+  if(!revDone(V.mailDate)){msg.textContent='Lägg in recensioner för dagen (eller tryck Inga recensioner) under Dag för dag först.';revWarn();return;}
+  if(!to.length){msg.textContent='Lägg till minst en mottagare först.';var mi=$('#mto');if(mi)mi.focus();return;}
+  if(!window.confirm('Skicka stängningsmejlet till '+to.join(', ')+'?'))return;
+  var html='<!doctype html><html><head><meta charset="utf-8"></head><bo'+'dy style="margin:0;padding:0;background:#ffffff">'+mailHtml(V.mailDate)+'</bo'+'dy></html>';
+  msg.textContent='Skickar…';if(btn)btn.disabled=true;
+  liveCall({kind:'sendmail',unit:UNIT,to:to,subject:t.subject,html:html,text:t.body}).then(function(r){
+    if(btn)btn.disabled=false;
+    if(r&&r.ok)msg.textContent='Skickat till '+to.join(', ')+'.';
+    else msg.textContent='Mejlet kunde inte skickas ('+((r&&(r.error||r.status))||'okänt fel')+'). Använd Öppna i mejlprogram i stället.';
+  },function(e){
+    if(btn)btn.disabled=false;
+    msg.textContent='Mejlet kunde inte skickas ('+(e&&e.message||'fel')+'). Använd Öppna i mejlprogram i stället.';
+  });
 }
 function copyMail(kind){
   var t=mailText(V.mailDate),msg=$('#mmsg');
@@ -6930,6 +6946,7 @@ document.addEventListener('click',function(e){
     if(a==='open'){if(V.mailDate){V.mailDate=null;paintMail();}else openMail();}
     else if(a==='close'){V.mailDate=null;paintMail();}
     else if(a==='prev'||a==='next'){var w=V.mailDate,n=new Date(w.getFullYear(),w.getMonth(),w.getDate()+(a==='next'?1:-1));if(n.getFullYear()===YEAR){V.mailDate=n;paintMail();}}
+    else if(a==='direct')sendDirect();
     else if(a==='copy'||a==='copytext'||a==='copysub'||a==='send'||a==='copyimg')copyMail(a);
     return;
   }
@@ -7716,4 +7733,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796386404';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796388874';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
