@@ -3390,13 +3390,14 @@ function sendDirect(){
   if(!window.confirm('Skicka stängningsmejlet till '+to.join(', ')+'?'))return;
   var html='<!doctype html><html><head><meta charset="utf-8"></head><bo'+'dy style="margin:0;padding:0;background:#ffffff">'+mailHtml(V.mailDate)+'</bo'+'dy></html>';
   msg.textContent='Skickar…';if(btn)btn.disabled=true;
-  liveCall({kind:'sendmail',unit:UNIT,to:to,subject:t.subject,html:html,text:t.body}).then(function(r){
+  var okL=[],badL=[],cfg=false;
+  var one=function(a){return liveCall({kind:'sendmail',unit:UNIT,to:[a],subject:t.subject,html:html,text:t.body}).then(function(r){if(r&&r.ok)okL.push(a);else{if(r&&r.error==='no_mail_config')cfg=true;badL.push(a);}},function(){badL.push(a);});};
+  to.reduce(function(p,a){return p.then(function(){return one(a);});},Promise.resolve()).then(function(){
     if(btn)btn.disabled=false;
-    if(r&&r.ok)msg.textContent='Skickat till '+to.join(', ')+'.';
-    else msg.textContent='Mejlet kunde inte skickas ('+((r&&(r.error||r.status))||'okänt fel')+'). Använd Öppna i mejlprogram i stället.';
-  },function(e){
-    if(btn)btn.disabled=false;
-    msg.textContent='Mejlet kunde inte skickas ('+(e&&e.message||'fel')+'). Använd Öppna i mejlprogram i stället.';
+    if(cfg){msg.textContent='Mejltjänsten är inte inställd än (saknar nyckel). Använd Öppna i mejlprogram i stället.';return;}
+    if(okL.length&&!badL.length)msg.textContent='Skickat till '+okL.join(', ')+'.';
+    else if(okL.length)msg.textContent='Skickat till '+okL.join(', ')+'. Kunde inte skicka till '+badL.join(', ')+' (avsändardomänen är inte verifierad hos mejltjänsten).';
+    else msg.textContent='Mejlet kunde inte skickas till '+badL.join(', ')+'. Använd Öppna i mejlprogram i stället.';
   });
 }
 function copyMail(kind){
@@ -7733,4 +7734,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796388874';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796389368';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
