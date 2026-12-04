@@ -525,6 +525,17 @@ html body .d-k.xk:not(.xhit):not(.xmiss){background:#f4f6f5!important;box-shadow
 .d-k.xk .v .xst{width:12px;height:12px;border-radius:50%;background:#2fb26f;flex:none}.d-k.xk .v .xst.neg{background:#d0453a}
 .d-k.xk:not(.xhit):not(.xmiss) .v .xst{background:#c3cbc8}
 @media(max-width:760px){.d-k.xk .l{font-size:14px}.d-k.xk .v{font-size:26px}}
+
+.d-month.xmonth{margin-top:26px;border:2px solid #103b31!important;border-radius:18px!important;background:#fff!important;box-shadow:none!important;padding:0!important;overflow:hidden}
+.d-month.xmonth .xmh{display:flex;align-items:center;gap:12px;background:#103b31;color:#fff;padding:14px 18px}
+.d-month.xmonth .xmcal{display:inline-flex;flex:none}
+.d-month.xmonth .xmt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.d-month.xmonth .xmt b{font-size:19px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.d-month.xmonth .xmt span{font-size:13px;opacity:.8}
+.d-month.xmonth .xmpill{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.d-month.xmonth .body{padding:14px!important;background:#f3f7f5}
+.d-month.xmonth .d-kpis{margin:0!important}
+@media(max-width:760px){.d-month.xmonth .xmpill{display:none}.d-month.xmonth .xmt b{font-size:17px}}
 @media(max-width:760px){.d-h1 .xmain{grid-template-columns:1fr;gap:16px}.d-h1 .xleft{border-right:0;padding-right:0}}
 
 .xdot{width:8px;height:8px;border-radius:50%;background:#1fb26b;display:inline-block;animation:xblink 3s ease-in-out infinite}
@@ -3041,7 +3052,7 @@ function htmlDash(){
    +'<div><span>'+MONTHS[mm]+' prognos</span><b>'+(mL.n?nf(mExp)+' kr':'–')+'</b></div>'
    +(remPlan>0?'<div><span>Utfall + plan</span><b>'+nf(planLand)+' kr</b></div>':'')
    +'</div>'+spark+'</div></div>';
-  var hMonth='<div class="panel d-month"><h2>Resultat '+mn2+' <small>'+YEAR+' · hela månaden</small></h2><div class="body"><div class="d-kpis">'+MP.join('')+'</div></div></div>';
+  var hMonth='<div class="panel d-month xmonth"><div class="xmh"><span class="xmcal"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 3v3.5M16 3v3.5"/><path d="M7.5 13.5h2M11 13.5h2M14.5 13.5h2M7.5 17h2M11 17h2"/></svg></span><div class="xmt"><b>'+mn2+' '+YEAR+'</b><span>Hela månaden</span></div><span class="xmpill">Månadsresultat</span></div><div class="body"><div class="d-kpis">'+MP.join('').split(' '+mn2+'</span>').join('</span>')+'</div></div></div>';
   return h+hHero+'<div class="d-kpis">'+KP.join('')+'</div>'+hMiss+hChart+hMonth+hTodo;
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
@@ -7705,4 +7716,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796385654';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796385960';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
