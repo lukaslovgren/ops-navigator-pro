@@ -7332,10 +7332,9 @@ function liveSync(force){
       LIVE.rv[rk]=Date.now();if(u!==UNIT)return;
       var by={};(j.items||[]).slice().sort(function(a,b){return a.t<b.t?-1:1;}).forEach(function(x){var d=new Date(x.t).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});var r=Math.round(+x.r);if(r>=1&&r<=5)(by[d]=by[d]||[]).push(r);});
       days.forEach(function(d){
-        if(d===today)return;
         var a=(by[d]||[]).join(''),m=parseInt(d.slice(5,7),10)-1,dd=parseInt(d.slice(8,10),10),cur=String(getPath(M[mid(m)]||{},'d'+(dd<10?'0':'')+dd+'.rev')||''),c0=cur==='x'?'':cur;
         if(a){if(a.split('').sort().join('')!==c0.split('').sort().join('')&&liveSetStr(d,'rev',a))changed++;}
-        else if(!cur&&liveSetStr(d,'rev','x'))changed++;
+        else if(d!==today&&!cur&&liveSetStr(d,'rev','x'))changed++;
       });
     }).catch(function(){if(errs.indexOf('LocalClarity')<0)errs.push('LocalClarity');});
   });
@@ -7757,4 +7756,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796418100';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796418546';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
