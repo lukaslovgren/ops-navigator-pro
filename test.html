@@ -544,7 +544,13 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xweek .xwc.xwdash{display:none}
 .xweek .xwp{min-width:0;padding:4px 10px;font-size:13.5px}
 .xweek .xwtk{gap:4px}.xweek .xlk{width:20px;height:20px}
-.xweek .xwr.xwtoday{box-shadow:inset 0 0 0 2px #2fe38f}}
+.xweek .xwr.xwtoday{box-shadow:inset 0 0 0 2px #2fe38f}.xweek .xwchev{display:inline-block}.xweek .xwday{gap:8px}.xweek .xwx{padding:2px 6px 10px}.xweek .xwxc{padding:2px 12px 12px}}
+.xweek .xwrow.xwcl>.xwr{cursor:pointer}.xweek .xwrow.xwcl>.xwr:hover{background:rgba(255,255,255,.05)}
+.xweek .xwx{display:none;padding:4px 12px 12px}.xweek .xwrow.open>.xwx{display:block}
+.xweek .xwxc{border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:6px 18px 14px;background:rgba(0,0,0,.14)}
+.xweek .xwchev{display:none;margin-left:auto;font-style:normal;font-size:20px;line-height:1;opacity:.7;transition:transform .15s}
+.xweek .xwrow.open .xwchev{transform:rotate(90deg)}
+.xweek .xwrow+.xwrow>.xwr{border-top:1px solid rgba(255,255,255,.14)}
 .d-hero.x1{grid-template-columns:1fr}
 .xmob{display:none}
 @media(max-width:760px){
@@ -3139,10 +3145,26 @@ function htmlDash(){
       var pct=(act&&plan)?act/plan-1:null,comp=(act&&py)?act/py-1:null,th=(hrs!=null&&tgt!=null)?hrs-tgt:null;
       var oc=comp!=null?comp>=compGoal(mo)-0.00001:null,op=pct!=null?act>=plan:null,orr=ravg!=null?ravg>=revGoal(mo)-0.00001:false,oh=isT?((mF&&mF.hs>0)?(!mF.over&&mF.left<=0):null):(th!=null?th<=0.0001:null);
       var has=act!=null&&!fut,oks=[oc,op,orr,oh],n=oks.filter(function(x){return x===true;}).length;
-      W.push({dt:dt,i:i,isT:isT,hrs:hrs,act:act,plan:plan,py:py,pct:pct,comp:comp,ravg:ravg,th:th,oks:oks,n:n,has:has,mo:mo});
+      W.push({dt:dt,i:i,isT:isT,hrs:hrs,tgt:tgt,nrev:rd.length,act:act,plan:plan,py:py,pct:pct,comp:comp,ravg:ravg,th:th,oks:oks,n:n,has:has,mo:mo});
       if(act!=null){tot.act+=act;cnt++;}
       if(!isT&&!fut){if(act!=null&&plan){tot.s+=act;tot.p+=plan;}if(act!=null&&py){tot.pa+=act;tot.py+=py;}if(hrs!=null&&tgt!=null){tot.h+=hrs;tot.t+=tgt;}}
       rd.split('').forEach(function(c){tot.rn++;tot.rt+=+c;});});
+    var f1=function(v){return nf(v,(v%1)?1:0);},ggf=function(v){var x=Math.abs(v*100);return (v<-0.00001?'−':'')+(Math.abs(x-Math.round(x))<0.0001?String(Math.round(x)):x.toFixed(1).replace('.',','))+' %';};
+    var dayCard=function(w){var mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,isT=w.isT;
+      var tkL=function(ok){return ok===true?tk(true,16):(ok===false&&!isT)?tk(false,16):tk(null);};
+      var bar=function(f,t){f=Math.max(0,Math.min(1,f||0));return '<div class="xlb"><i style="width:'+Math.round(f*100)+'%"></i>'+(t!=null?'<u style="left:'+Math.round(Math.max(0,Math.min(1,t))*100)+'%"></u>':'')+'</div>';};
+      var col=function(ic,t,s2,v,sub,goal,ok,bf,tt,cls,extra){return '<div class="xlc"><div class="xlch"><span class="xlic">'+S1(IC[ic],20)+'</span><div><b>'+t+'</b><span>'+s2+'</span></div></div><div class="xlv '+(cls||'')+'">'+v+'</div><div class="xls">'+(sub||'&nbsp;')+'</div><div class="xlg"><span>'+goal+'</span>'+(ok==null?'':tkL(ok))+'</div>'+bar(bf,tt)+(extra||'')+'</div>';};
+      var oc=w.oks[0],op=w.oks[1],orr=w.oks[2],oh=w.oks[3],hv=w.hrs,tg=w.tgt;
+      var hNeed=(isT&&mF&&!mF.over&&mF.need>0)?mF.need:null,hGoal=isT?(mF?(mF.over?'Mål: över tabellens högsta nivå':'Mål: försäljning ≥ '+nf(mF.need)+' kr'):'Mål: –'):'Mål: ≤ '+(tg!=null?f1(tg)+' h':'–');
+      var ftx=(isT&&mF)?'<div class="xlf">Försäljning för att nå mål ('+f1(mF.hs)+' tim): <b>'+(mF.over?'över högsta nivån i tabellen':nf(mF.need)+' kr')+'</b>'+((!mF.over&&mF.left>0)?' · kvar '+nf(mF.left)+' kr':(!mF.over?' · <em>nått</em>':''))+'</div>':'';
+      var cl2=function(o){return o==null?'':o?'pos':'neg';};
+      var cols=col('coin','Comp Sale','vs. samma dag i fjol',w.comp==null?'–':sg(w.comp),pyv?'Fjolårets dag: '+nf(pyv)+' kr':'saknar jämförelsetal','Mål: ≥ '+ggf(cg2),oc,pyv&&act>0?(act/pyv)/1.2:0,(1+cg2)/1.2,cl2(oc))
+       +col('bars','Försäljning mot plan','Utfall / plan',act>0?nf(act)+' kr':'–',pl?'/ '+nf(pl)+' kr':'plan saknas','Mål: nå planen',op,pl?act/pl:0,1,'')
+       +col('star','Recensioner','Snittbetyg '+(isT?'idag':'dagen'),w.ravg==null?'–':w.ravg.toFixed(1).replace('.',',').replace(/,0$/,''),w.ravg==null?'inga recensioner':w.nrev+' st','Mål: ≥ '+nf(rg2,(rg2%1)?1:0),orr,w.ravg!=null?w.ravg/5:0,rg2/5,cl2(orr))
+       +col('people','Timmar',isT?'Schemalagda timmar idag':'Arbetade timmar',hv==null?'–':f1(hv)+' h','',hGoal,oh,isT?(hNeed?act/hNeed:0):((hv!=null&&tg)?hv/tg/1.2:0),isT?(hNeed?1:null):(tg?1/1.2:null),cl2(oh),ftx);
+      var it=function(l,g,ok){return '<div class="xli">'+tkL(ok)+'<div><b>'+l+'</b><span>'+g+'</span></div></div>';};
+      var strip='<div class="xlt"><div class="xlh2"><span class="xlic big">'+S1(IC.tgt,26)+'</span><b>Dagens mål</b></div>'+it('Comp Sale','≥ '+ggf(cg2),oc)+it('Försäljning mot plan','nå planen',op)+it('Recensioner','≥ '+nf(rg2,(rg2%1)?1:0),orr)+it('Timmar',isT?(hNeed?'försäljning ≥ '+nf(hNeed)+' kr':'enligt tabellen'):'≤ '+(tg!=null?f1(tg)+' h':'–'),oh)+'</div>';
+      return '<div class="xwx"><div class="xwxc"><div class="xlgrid">'+cols+'</div>'+strip+'</div></div>';};
     var pill=function(txt,ok,isT){return '<span class="xwp '+(ok===true?'pos':ok===false?(isT?'neu':'neg'):'neu')+'">'+txt+'</span>';};
     var hd=function(ic,t,s){return '<div class="xwh"><span class="xlic">'+S1(IC[ic],20)+'</span><div><b>'+t+'</b><span>'+s+'</span></div></div>';};
     var tbl='<div class="xwt"><div class="xwr xwhead"><div class="xwh"><b>Dag</b></div>'+hd('bars','Försäljning mot plan','Utfall / Plan')+hd('coin','Comp Sale','vs. samma dag i fjol')+hd('star','Recensioner','Snittbetyg')+hd('people','Timmar','Differens mot mål')+hd('tgt','Dagens mål','Antal uppfyllda')+'</div>';
@@ -3153,7 +3175,8 @@ function htmlDash(){
       var c4=has?'<div class="xwc" data-l="Timmar">'+(w.isT?(w.hrs!=null?pill(nf(w.hrs,(w.hrs%1)?1:0)+' h',w.oks[3],true):'<span class="xwdash">–</span>'):w.th!=null?pill(hs(w.th),w.oks[3],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
       var tks=w.oks.map(function(o,ix){return tk(has?(o===true?true:(o===false&&(!w.isT||(ix===2&&w.ravg==null)))?false:null):null,24,['coin','bars','star','people'][ix]);}).join('');
       var c5='<div class="xwc xwgoal" data-l=""><span class="xwtk">'+tks+'</span><b>'+(has?w.n+' / 4':'0 / 4')+'</b></div>';
-      tbl+='<div class="xwr'+(w.isT?' xwtoday':'')+'"><div class="xwc xwday"><b>'+d+'</b></div>'+c1+c2+c3+c4+c5+'</div>';});
+      var key=chIso(w.dt),op2=has&&(V.wkOpen||{})[key];
+      tbl+='<div class="xwrow'+(has?' xwcl':'')+(op2?' open':'')+'"'+(has?' data-wx="'+key+'"':'')+'><div class="xwr'+(w.isT?' xwtoday':'')+'"><div class="xwc xwday"><b>'+d+'</b>'+(has?'<i class="xwchev" aria-hidden="true">›</i>':'')+'</div>'+c1+c2+c3+c4+c5+'</div>'+(has?dayCard(w):'')+'</div>';});
     tbl+='</div>';
     var vPl=tot.p>0?tot.s/tot.p-1:null,vFgT=tot.py>0?tot.pa/tot.py-1:null;
     var ravgW=tot.rn?tot.rt/tot.rn:null,hDiff=tot.t>0?tot.h-tot.t:null;
@@ -3192,6 +3215,7 @@ function htmlDash(){
   return h+hHero+hMiss+hChart+hMonth+hTodo;
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
+document.addEventListener('click',function(e){var rr=e.target.closest&&e.target.closest('.xweek .xwrow[data-wx]');if(rr&&e.target.closest('.xwr')&&V.view==='dash'){var k=rr.getAttribute('data-wx');V.wkOpen=V.wkOpen||{};V.wkOpen[k]=!V.wkOpen[k];rr.classList.toggle('open',!!V.wkOpen[k]);return;}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
 
 function htmlOver(){
@@ -7892,4 +7916,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796480945';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796481152';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
