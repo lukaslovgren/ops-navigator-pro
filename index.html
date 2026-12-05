@@ -533,7 +533,18 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xweek .xwn{font-size:15px;margin-top:10px}.xweek .xwn b{font-size:clamp(26px,2.4vw,34px);font-weight:700;letter-spacing:-.02em;margin-right:4px}
 .xweek .xwl2{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}.xweek .xwl2>div{display:flex;flex-direction:column;gap:8px;padding-right:10px}.xweek .xwl2>div+div{border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
 .xweek .xwli{display:flex;align-items:center;gap:8px;font-size:14px}.xweek .xwli .xlk{width:22px;height:22px}
-@media(max-width:760px){.xweek .xwsum{grid-template-columns:1fr}.xweek .xwgg{grid-template-columns:1fr 1fr;row-gap:14px}.xweek .xwg:nth-child(3){border-left:0}.xweek .xwb{padding:12px 14px}.xweek .xwt{min-width:700px}}
+@media(max-width:760px){.xweek .xwsum{grid-template-columns:1fr}.xweek .xwgg{grid-template-columns:1fr 1fr;row-gap:14px}.xweek .xwg:nth-child(3){border-left:0}.xweek .xwb{padding:12px 14px}.xweek .xwt{min-width:0}.xweek .xwscroll{overflow:visible}
+.xweek .xwr.xwhead{display:none}
+.xweek .xwr{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"d d g" "s s s" "c r t";row-gap:4px;padding:10px 6px;min-height:0}
+.xweek .xwr>*{border-left:0;padding:2px 6px}
+.xweek .xwr>.xwday{grid-area:d}.xweek .xwr>.xwsales{grid-area:s}.xweek .xwr>.xwc:nth-child(3){grid-area:c}.xweek .xwr>.xwc:nth-child(4){grid-area:r}.xweek .xwr>.xwc:nth-child(5){grid-area:t}.xweek .xwr>.xwgoal{grid-area:g;justify-content:flex-end}
+.xweek .xwc[data-l]:not(.xwday):not(.xwgoal)::before{content:attr(data-l);width:100%;font-size:11.5px;opacity:.75;margin-bottom:3px}
+.xweek .xwc[data-l]:not(.xwday):not(.xwgoal){flex-wrap:wrap;justify-content:flex-start;align-content:flex-start}
+.xweek .xwsales{justify-content:space-between!important}
+.xweek .xwc.xwdash{display:none}
+.xweek .xwp{min-width:0;padding:4px 10px;font-size:13.5px}
+.xweek .xwtk{gap:4px}.xweek .xlk{width:20px;height:20px}
+.xweek .xwr.xwtoday{box-shadow:inset 0 0 0 2px #2fe38f}}
 .d-hero.x1{grid-template-columns:1fr}
 .xmob{display:none}
 @media(max-width:760px){
@@ -3128,7 +3139,7 @@ function htmlDash(){
       var pct=(act&&plan)?act/plan-1:null,comp=(act&&py)?act/py-1:null,th=(hrs!=null&&tgt!=null)?hrs-tgt:null;
       var oc=comp!=null?comp>=compGoal(mo)-0.00001:null,op=pct!=null?act>=plan:null,orr=ravg!=null?ravg>=revGoal(mo)-0.00001:null,oh=isT?((mF&&mF.hs>0)?(!mF.over&&mF.left<=0):null):(th!=null?th<=0.0001:null);
       var has=act!=null&&!fut,oks=[oc,op,orr,oh],n=oks.filter(function(x){return x===true;}).length;
-      W.push({dt:dt,i:i,isT:isT,act:act,plan:plan,py:py,pct:pct,comp:comp,ravg:ravg,th:th,oks:oks,n:n,has:has,mo:mo});
+      W.push({dt:dt,i:i,isT:isT,hrs:hrs,act:act,plan:plan,py:py,pct:pct,comp:comp,ravg:ravg,th:th,oks:oks,n:n,has:has,mo:mo});
       if(act!=null){tot.act+=act;cnt++;}
       if(!isT&&!fut){if(act!=null&&plan){tot.s+=act;tot.p+=plan;}if(act!=null&&py){tot.pa+=act;tot.py+=py;}if(hrs!=null&&tgt!=null){tot.h+=hrs;tot.t+=tgt;}}
       rd.split('').forEach(function(c){tot.rn++;tot.rt+=+c;});});
@@ -3136,12 +3147,12 @@ function htmlDash(){
     var hd=function(ic,t,s){return '<div class="xwh"><span class="xlic">'+S1(IC[ic],20)+'</span><div><b>'+t+'</b><span>'+s+'</span></div></div>';};
     var tbl='<div class="xwt"><div class="xwr xwhead"><div class="xwh"><b>Dag</b></div>'+hd('bars','Försäljning mot plan','Utfall / Plan')+hd('coin','Comp Sale','vs. samma dag i fjol')+hd('star','Recensioner','Snittbetyg')+hd('people','Timmar','Differens mot mål')+hd('tgt','Dagens mål','Antal uppfyllda')+'</div>';
     W.forEach(function(w){var d=DNm[w.dt.getDay()]+' '+w.dt.getDate()+'/'+(w.dt.getMonth()+1),has=w.has;
-      var c1=has?'<div class="xwc xwsales"><span><b>'+nf(w.act)+' kr</b> / '+(w.plan?nf(w.plan)+' kr':'–')+'</span>'+(w.pct!=null?pill(sg(w.pct,0),w.oks[1],w.isT):'')+'</div>':'<div class="xwc xwdash">– / –</div>';
-      var c2=has?'<div class="xwc">'+(w.comp!=null?pill(sg(w.comp),w.oks[0],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
-      var c3=has?'<div class="xwc">'+(w.ravg!=null?pill(String(w.ravg.toFixed(1)).replace('.',','),w.oks[2],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
-      var c4=has?'<div class="xwc">'+(w.th!=null?pill(hs(w.th),w.oks[3],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
+      var c1=has?'<div class="xwc xwsales" data-l="Utfall / Plan"><span><b>'+nf(w.act)+' kr</b> / '+(w.plan?nf(w.plan)+' kr':'–')+'</span>'+(w.pct!=null?pill(sg(w.pct,0),w.oks[1],w.isT):'')+'</div>':'<div class="xwc xwdash">– / –</div>';
+      var c2=has?'<div class="xwc" data-l="Comp Sale">'+(w.comp!=null?pill(sg(w.comp),w.oks[0],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
+      var c3=has?'<div class="xwc" data-l="Recensioner">'+(w.ravg!=null?pill(String(w.ravg.toFixed(1)).replace('.',','),w.oks[2],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
+      var c4=has?'<div class="xwc" data-l="Timmar">'+(w.isT?(w.hrs!=null?pill(nf(w.hrs,(w.hrs%1)?1:0)+' h',w.oks[3],true):'<span class="xwdash">–</span>'):w.th!=null?pill(hs(w.th),w.oks[3],w.isT):'<span class="xwdash">–</span>')+'</div>':'<div class="xwc xwdash">–</div>';
       var tks=w.oks.map(function(o){return tk(has?(o===true?true:(o===false&&!w.isT)?false:null):null,18);}).join('');
-      var c5='<div class="xwc xwgoal"><span class="xwtk">'+tks+'</span><b>'+(has?w.n+' / 4':'0 / 4')+'</b></div>';
+      var c5='<div class="xwc xwgoal" data-l=""><span class="xwtk">'+tks+'</span><b>'+(has?w.n+' / 4':'0 / 4')+'</b></div>';
       tbl+='<div class="xwr'+(w.isT?' xwtoday':'')+'"><div class="xwc xwday"><b>'+d+'</b></div>'+c1+c2+c3+c4+c5+'</div>';});
     tbl+='</div>';
     var vPl=tot.p>0?tot.s/tot.p-1:null,vFgT=tot.py>0?tot.pa/tot.py-1:null;
@@ -7878,4 +7889,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796478133';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796478273';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
