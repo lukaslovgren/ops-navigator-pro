@@ -529,11 +529,11 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xweek .xwgg{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px}
 .xweek .xwg{display:flex;flex-direction:column;align-items:center;text-align:center;padding:2px 8px;border-left:1px solid rgba(255,255,255,.2);gap:2px}.xweek .xwg:first-child{border-left:0}
 .xweek .xwg>b{font-size:14px;font-weight:700;margin-top:4px}.xweek .xwv{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}.xweek .xwg>span{font-size:12.5px;opacity:.85}
-.xweek .xwg .xlk{margin-bottom:2px}
+.xweek .xwg .xlk{margin-bottom:2px}.xweek .xwg .xlk.xsp{visibility:hidden}.xweek .xwg:nth-child(n+5){border-top:1px solid rgba(255,255,255,.2);margin-top:12px;padding-top:12px}.xweek .xwg:nth-child(5){border-left:0}
 .xweek .xwn{font-size:15px;margin-top:10px}.xweek .xwn b{font-size:clamp(26px,2.4vw,34px);font-weight:700;letter-spacing:-.02em;margin-right:4px}
 .xweek .xwl2{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}.xweek .xwl2>div{display:flex;flex-direction:column;gap:8px;padding-right:10px}.xweek .xwl2>div+div{border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
 .xweek .xwli{display:flex;align-items:center;gap:8px;font-size:14px}.xweek .xwli .xlk{width:22px;height:22px}
-@media(max-width:760px){.xweek .xwsum{grid-template-columns:1fr}.xweek .xwgg{grid-template-columns:1fr 1fr;row-gap:14px}.xweek .xwg:nth-child(3){border-left:0}.xweek .xwb{padding:12px 14px}.xweek .xwt{min-width:0}.xweek .xwscroll{overflow:visible}
+@media(max-width:760px){.xweek .xwsum{grid-template-columns:1fr}.xweek .xwgg{grid-template-columns:1fr 1fr;row-gap:14px}.xweek .xwg:nth-child(odd){border-left:0}.xweek .xwg:nth-child(n+3){border-top:1px solid rgba(255,255,255,.2);margin-top:2px;padding-top:12px}.xweek .xwg:nth-child(n+5){margin-top:2px}.xweek .xwb{padding:12px 14px}.xweek .xwt{min-width:0}.xweek .xwscroll{overflow:visible}
 .xweek .xwr.xwhead{display:none}
 .xweek .xwr{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"d d g" "s s s" "c r t";row-gap:4px;padding:10px 6px;min-height:0}
 .xweek .xwr>*{border-left:0;padding:2px 6px}
@@ -3160,12 +3160,15 @@ function htmlDash(){
     var ccg=vFgT!=null?vFgT>=cg-0.00001:null,cpl=vPl!=null?vPl>=-0.00001:null,crv=ravgW!=null?ravgW>=rg-0.00001:false,chh=hDiff!=null?hDiff<=0.0001:null;
     var chip=function(v,lab){return v==null?'':'<span class="xwchip '+(v>=0?'pos':'neg')+'">'+(v>=0?'↑ ':'↓ ')+sg(v)+' '+lab+'</span>';};
     var b1='<div class="xwb xwb1"><div class="xwbh"><span class="xlic">'+S1(IC.coin,20)+'</span><b>Veckans utfall</b></div><div class="xwbig">'+nf(tot.act)+' kr</div><div class="xwchips">'+chip(vFgT,'mot fg år')+chip(vPl,'mot plan')+'</div></div>';
-    var gc=function(ic,lab,val,goal,ok){return '<div class="xwg">'+tk(ok,16)+'<b>'+lab+'</b><div class="xwv">'+val+'</div><span>'+goal+'</span></div>';};
+    var gc=function(ic,lab,val,goal,ok){return '<div class="xwg">'+(ok===undefined?'<i class="xlk xsp"></i>':tk(ok,16))+'<b>'+lab+'</b><div class="xwv">'+val+'</div><span>'+goal+'</span></div>';};
     var b2='<div class="xwb xwb2"><div class="xwbh"><span class="xlic">'+S1(IC.tgt,20)+'</span><b>Veckans mål</b><span class="xwsm">(ackumulerat)</span></div><div class="xwgg">'
       +gc('coin','Comp Sale',vFgT!=null?sg(vFgT):'–','(mål ≥ '+(Math.abs(cg*100-Math.round(cg*100))<0.0001?String(Math.round(cg*100)):(cg*100).toFixed(1).replace('.',','))+' %)',ccg)
       +gc('bars','Försäljning',vPl!=null?sg(vPl,0):'–','(mot plan)',cpl)
       +gc('star','Recensioner',ravgW!=null?ravgW.toFixed(1).replace('.',','):'–','(mål ≥ '+nf(rg,(rg%1)?1:0)+')',crv)
-      +gc('people','Timmar',hDiff!=null?hs(hDiff):'–',tot.t>0?'(mål ≤ '+nf(tot.t)+' h)':'',chh)+'</div></div>';
+      +gc('people','Timmar',hDiff!=null?hs(hDiff):'–',tot.t>0?'(mål ≤ '+nf(tot.t)+' h)':'',chh)
+      +gc('coin','Foodcost',fcv2!=null?pf(fcv2):'–','(mål ≤ '+pf(lim,0)+')',(fcv2!=null&&fcAct!=null)?fcAct<=lim:null)
+      +gc('bars','Kvar att köpa in',wBase>0?(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr':'–',wBase>0?'(av budget '+nf(wBud)+' kr)':'',wBase>0?wLeft>=0:null)
+      +gc('bars','Waste &amp; P-mat',nf(WM.w+WM.p)+' kr',MS>0?'('+pf((WM.w+WM.p)/MS)+' av försäljn.)':'',undefined)+'</div></div>';
     var sel=tIx>=0?W[tIx]:null;if(!sel){for(var q=W.length-1;q>=0;q--)if(W[q].has){sel=W[q];break;}}
     var b3='<div class="xwb xwb3"><div class="xwbh"><span class="xlic">'+S1(IC.cal,20)+'</span><b>Dagens mål'+(sel?' – '+DNm[sel.dt.getDay()]+' '+sel.dt.getDate()+'/'+(sel.dt.getMonth()+1):'')+'</b></div>';
     if(sel){var so=sel.oks.map(function(o){return sel.has?(o===true?true:(o===false&&!sel.isT)?false:null):null;});var li=function(l,o){return '<div class="xwli">'+tk(o,16)+'<span>'+l+'</span></div>';};
@@ -7889,4 +7892,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796478527';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796478711';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
