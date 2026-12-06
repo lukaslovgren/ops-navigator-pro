@@ -3423,7 +3423,7 @@ function htmlDash(){
       +cell('coin','Foodcost',fcv2!=null?pf(fcv2):'–','Mål ≤ '+pf(lim,0),fcOk)
       +cell('bars','Kvar att köpa in',wBase>0?(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr':'–',wBase>0?'Av budget '+nf(wBud)+' kr':'',kvOk)
       +cell('bars','Waste &amp; P-mat',nf(WM.w+WM.p)+' kr',MS>0?pf((WM.w+WM.p)/MS)+' av försäljningen':'',undefined)
-      +'<div class="lmcell lmsumc">'+LMtk(tkn===tkc.length&&tkc.length>0?true:null,34)+'<div><b>'+tkn+' av '+tkc.length+' veckomått</b><small>ligger inom mål</small></div></div></div></div></div>';
+      +'<div class="lmcell lmsumc">'+(tkn===tkc.length&&tkc.length>0?LMtk(true,34):'')+'<div><b>'+tkn+' av '+tkc.length+' veckomått</b><small>ligger inom mål</small></div></div></div></div></div>';
     wkB=lmTbl+lmRes;
     if(tIx>=0&&W[tIx]){var wT=W[tIx];lvB='<div class="lm lmlive"><div class="lmtop"><div><div class="lmlv"><span class="lmbadge"><i></i>Live</span><span>Vecka '+wn+' · '+rsS+'</span></div><h2 class="lmh1">Dagen mot mål</h2><p class="lmp">Se direkt vad som är uppfyllt och var dagens fokus behövs.</p></div><div class="lmsel"><small>VALD DAG</small><b>'+LMwd[wT.dt.getDay()]+' '+wT.dt.getDate()+' '+mn(wT.dt)+'</b></div></div><div class="lmsh2"><h3>'+S1(IC.tgt,18)+' '+LMwd[wT.dt.getDay()]+'s mål</h3><span>Målstatus uppdateras med dagens utfall</span></div>'+LMcards(wT)+'</div>';}
 })();
@@ -8144,4 +8144,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796591302';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796591479';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
