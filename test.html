@@ -858,6 +858,82 @@ html:not([data-theme="dark"]) body:has(.d-hero) .d-todo .dth h2{font-size:24px;f
 .d-todo .d-ok summary{color:#1f7c4b;font-weight:600;cursor:pointer;margin-top:10px}
 @media(max-width:900px){.d-two{grid-template-columns:1fr}}
 @media(max-width:760px){body .dcs .xdc,html body .d-chart .dcs .xdc{flex:1 1 0!important;min-width:0!important}.dcs{gap:1px;overflow-x:visible;padding:4px 0 8px}.dcs .xdc{flex:1 1 0;min-width:0;padding:10px 1px 8px;border-radius:9px}.dcs .xdv{font-size:11px;height:16px}.dcs .xdn{font-size:9px;height:12px;margin-bottom:4px}.dcs .xplot{margin:0 2px}.dcs .xdd b{font-size:11px}.dcs .xdd span{font-size:9.5px}.dcs .xdm{min-height:48px;gap:3px}.dcs .xpill{font-size:9.5px;padding:1px 4px;white-space:nowrap}.dcs .xdh{font-size:8.5px;line-height:1.25}.dcs .xpl{left:-2px;right:-2px}.dcs .xpy{width:8px;height:8px;margin-left:-4px}}
+/* ===== Live & mål – Lovable-layout ===== */
+.lm{--lc:#fff;--lb:#e8e6df;--lt:#161a19;--lm:#6b726f;--lg:#1b7f4a;--lgb:#e6f3ec;--lr:#c4303c;--lrb:#fbe9e7;--lh:#f6f5f0;--lrt:#dfe7e1;--lsm:#eaf5ee;--lsb:#cfe8d8;color:var(--lt);margin:0 0 30px}
+html[data-theme="dark"] .lm{--lc:#1b2a26;--lb:#2c3d38;--lt:#e8efec;--lm:#94a49e;--lg:#4fd08a;--lgb:#1f3a2e;--lr:#ff8a7e;--lrb:#3a2220;--lh:#16231f;--lrt:#2c3d38;--lsm:#183128;--lsb:#24493a}
+.lm *{box-sizing:border-box}
+.lm .pos{color:var(--lg)}.lm .neg{color:var(--lr)}
+.lmtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.lmlv{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--lm)}
+.lmbadge{display:inline-flex;gap:6px;align-items:center;background:var(--lgb);color:var(--lg);font-weight:700;padding:4px 11px;border-radius:99px;font-size:12.5px}.lmbadge i{width:7px;height:7px;border-radius:50%;background:var(--lg)}
+.lmh1{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.04em;margin:14px 0 8px;line-height:1.05}
+.lmp{margin:0;color:var(--lm);font-size:15px}
+.lmsel{border:1px solid var(--lb);background:var(--lc);border-radius:14px;padding:12px 18px;text-align:right;flex:none}.lmsel small{display:block;font-size:10.5px;letter-spacing:.1em;color:var(--lm);font-weight:700}.lmsel b{font-size:16px}
+.lmsh2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.lmsh2 h3{margin:0;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center}
+.lmsh2>span{font-size:12.5px;color:var(--lm);display:inline-flex;gap:6px;align-items:center;text-align:right}
+.lmsh3 h3{font-size:22px;font-weight:800;letter-spacing:-.02em}.lmsh3 small{display:block;font-size:12.5px;color:var(--lm);font-weight:600;margin-bottom:2px}
+.lmpill{background:var(--lh);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:700;color:var(--lm)!important}
+.lmcards{display:grid;grid-template-columns:1.05fr repeat(4,1fr);gap:12px}
+.lmc{background:var(--lc);border:1px solid var(--lb);border-radius:16px;padding:18px 16px 14px;display:flex;flex-direction:column;min-width:0;min-height:268px}
+.lmsum{background:var(--lsm);border-color:var(--lsb);align-items:flex-start}
+.lmch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lmic{width:34px;height:34px;border-radius:10px;background:var(--lh);color:var(--lm);display:inline-flex;align-items:center;justify-content:center;flex:none}.lmic.ok{background:var(--lgb);color:var(--lg)}.lmic.bad{background:var(--lrb);color:var(--lr)}
+.lmbd{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}.lmbd.ok{background:var(--lgb);color:var(--lg)}.lmbd.bad{background:var(--lrb);color:var(--lr)}.lmbd.no{background:var(--lh);color:var(--lm)}
+.lmct{font-weight:700;font-size:14.5px;margin-top:14px}.lmcs{font-size:12.5px;color:var(--lm);margin-top:2px}
+.lmcv{font-size:clamp(24px,2.3vw,32px);font-weight:700;letter-spacing:-.03em;margin-top:14px;display:flex;align-items:baseline;gap:8px;white-space:nowrap;line-height:1.1}.lmcv em{font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:0}
+.lmsp{flex:1;min-height:10px}
+.lmcb{font-size:12.5px;color:var(--lm);line-height:1.35;width:100%}.lmcb b{color:var(--lt)}
+.lmpl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--lm)}.lmpl b{color:var(--lt)}
+.lmbar{height:6px;border-radius:99px;background:var(--lrt);margin-top:8px;overflow:hidden}.lmbar i{display:block;height:100%;border-radius:99px}.lmbar i.ok{background:var(--lg)}.lmbar i.bad{background:var(--lr)}
+.lmcf{margin-top:12px;padding-top:12px;border-top:1px solid var(--lb);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px;min-height:34px;width:100%}
+.lmk{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}.lmk.ok{background:var(--lg);color:#fff}.lmk.bad{background:var(--lr);color:#fff}.lmk.no{border:2px solid var(--lb)}
+.lmring{position:relative;display:inline-block;flex:none}.lmring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.lmring b{font-size:30px;font-weight:800}.lmring span{font-size:11px;color:var(--lm)}
+.lmring0{margin-bottom:12px}
+.lmpillm{display:inline-block;background:var(--lc);border-radius:99px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--lg)}
+.lmhd{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:10px}.lmsub{font-size:13px;font-weight:700;color:var(--lg);margin-top:4px}
+.lmsegs{display:flex;gap:6px;width:100%}.lmsegs i{flex:1;height:5px;border-radius:9px;background:var(--lrt)}.lmsegs i.ok{background:var(--lg)}.lmsegs i.bad{background:#efb4ae}
+.lmnext{font-size:12.5px;color:var(--lm);margin-top:12px}.lmnext b{color:var(--lt)}
+.lmtbl{background:var(--lc);border:1px solid var(--lb);border-radius:16px;overflow:hidden}
+.lmtr{display:grid;grid-template-columns:1.1fr 1.7fr 1fr 1fr 1fr 1.3fr;align-items:center;padding:0 20px;border-top:1px solid var(--lb);min-height:56px;gap:8px}
+.lmtr.hd{border-top:0;min-height:46px;font-size:12px;color:var(--lm);font-weight:600}
+.lmrow:first-of-type .lmtr{border-top:1px solid var(--lb)}
+.lmrow[data-wx]{cursor:pointer}.lmrow[data-wx]:hover .lmtr{background:var(--lh)}
+.lmtr.t{background:var(--lsm)!important;box-shadow:inset 3px 0 0 var(--lg)}
+.lmday{display:flex;align-items:center;gap:10px}.lmdb{width:34px;height:34px;border-radius:50%;background:var(--lh);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}.lmdb.t{background:#0f3a2f;color:#fff}
+.lmday b{font-size:13.5px}.lmday small{display:block;color:var(--lg);font-size:11px;font-weight:700}
+.lmsales b{font-size:14px}.lmsales small{display:block;font-size:12px;color:var(--lm)}.lmsales em{font-style:normal;font-weight:600}
+.lmv{font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:5px}.lmv.no,.lmdash{color:var(--lm)}.lmv.pos{color:var(--lg)}.lmv.neg{color:var(--lr)}
+.lmgoal{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.lmgoal .lmsegs{width:64px}
+.lmnp{display:inline-block;background:var(--lh);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.lmnp.full{background:var(--lgb);color:var(--lg)}
+.lmwk{background:var(--lsm);border:1px solid var(--lsb);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:16px 24px;align-items:center;margin-bottom:14px}
+.lmwkl{display:flex;gap:18px;align-items:center}
+.lmchips{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:320px;justify-self:end}
+.lmchip{background:var(--lc);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;gap:8px}
+.lmwk .lmsegs,.lmwk .lmnext{grid-column:1/-1}.lmwk .lmnext{margin-top:0}
+.lmres{display:grid;grid-template-columns:minmax(240px,.8fr) 3.2fr;background:var(--lc);border:1px solid var(--lb);border-radius:16px;overflow:hidden}
+.lmresl{padding:22px;display:flex;flex-direction:column;background:var(--lh)}
+.lmlab{font-size:13px;color:var(--lm);font-weight:600}
+.lmbig{font-size:clamp(30px,3vw,42px);font-weight:700;letter-spacing:-.03em;margin:8px 0 auto;white-space:nowrap}.lmbig small{font-size:16px;color:var(--lm);font-weight:500}
+.lmdl{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;font-weight:600;padding-top:14px;margin-top:20px;border-top:1px solid var(--lb)}
+.lmcells{display:grid;grid-template-columns:repeat(4,1fr)}
+.lmcell{padding:16px 18px;border-left:1px solid var(--lb);border-bottom:1px solid var(--lb);min-width:0}.lmcell:nth-child(n+5){border-bottom:0}
+.lmcellh{display:flex;justify-content:space-between;align-items:center}.lmcellh .lmic{width:26px;height:26px;border-radius:8px;background:none!important}
+.lmcl{font-size:12px;font-weight:600;margin-top:8px;color:var(--lm)}.lmcvv{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}.lmcs2{font-size:11.5px;color:var(--lm);margin-top:2px}
+.lmsumc{background:var(--lgb);display:flex;align-items:center;gap:12px;font-size:13px}.lmsumc b{display:block}.lmsumc small{color:var(--lm)}
+.lmpop{background:var(--lc);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.lmpoph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}.lmpoph small{color:var(--lm);font-size:12.5px;font-weight:600}.lmpoph h3{margin:2px 0 0;font-size:24px;font-weight:800}
+.lmpop .xwclose{margin-left:auto;border:1px solid var(--lb);background:var(--lh);color:var(--lt);width:34px;height:34px}
+.lmpop{margin:0}
+.lmrow .xwx{display:none}
+@media(max-width:1100px){.lmcards{grid-template-columns:repeat(2,1fr)}.lmsum{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px;min-height:0}.lmsum .lmring0{margin:0}.lmsum .lmsp{display:none}.lmsum .lmsegs{flex-basis:100%}.lmc{min-height:0}}
+@media(max-width:900px){.lmwk{grid-template-columns:1fr}.lmchips{min-width:0;justify-self:stretch}.lmres{grid-template-columns:1fr}.lmresl{border-bottom:1px solid var(--lb)}.lmcells{grid-template-columns:repeat(2,1fr)}.lmcell:nth-child(n+5){border-bottom:1px solid var(--lb)}.lmcell:nth-child(odd){border-left:0}.lmcell:nth-child(n+7){border-bottom:0}}
+@media(max-width:760px){.lmtop{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:20px}.lmsel{text-align:left}.lmsh2>span{display:none}.lmsh2.lmsh3>span.lmpill{display:inline-flex}.lmcards{gap:10px}.lmc{padding:14px 12px 12px}.lmcv{font-size:22px}.lmbd{font-size:10.5px;padding:3px 7px}.lmct{font-size:13.5px}
+.lmtr.hd{display:none}.lmtr{grid-template-columns:1fr 1fr 1fr;grid-template-areas:"d d g" "s s s" "c r t";padding:12px 14px;row-gap:8px;min-height:0}
+.lmtr>:nth-child(1){grid-area:d}.lmtr>:nth-child(2){grid-area:s}.lmtr>:nth-child(3){grid-area:c}.lmtr>:nth-child(4){grid-area:r}.lmtr>:nth-child(5){grid-area:t}.lmtr>:nth-child(6){grid-area:g;align-items:flex-end}
+.lmtr>[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--lm);margin-bottom:3px}
+.lmrow.nd .lmtr>:nth-child(n+2):nth-child(-n+5){display:none}
+.lmwk{padding:18px 16px}.lmwkl{flex-wrap:wrap}.lmres .lmresl{padding:18px}.lmcell{padding:14px 12px}.lmcvv{font-size:18px}.lmpop{padding:16px 14px}.lmpop .lmcards{grid-template-columns:1fr 1fr}}
 /* ===== Live & mål – ljus stil ===== */
 html:not([data-theme="dark"]) body:has(.d-hero) .xlive{background:#fff;color:#1a2420;border:1px solid #e8e6df;box-shadow:none}
 html:not([data-theme="dark"]) body:has(.d-hero) .xlive .xlh{border-bottom-color:#eceae3}
@@ -3245,6 +3321,30 @@ function htmlDash(){
       if(!isT&&!fut){if(act!=null&&plan){tot.s+=act;tot.p+=plan;}if(act!=null&&py){tot.pa+=act;tot.py+=py;}if(hrs!=null&&tgt!=null){tot.h+=hrs;tot.t+=tgt;}}
       rd.split('').forEach(function(c){tot.rn++;tot.rt+=+c;});});
     var f1=function(v){return nf(v,(v%1)?1:0);},ggf=function(v){var x=Math.abs(v*100);return (v<-0.00001?'−':'')+(Math.abs(x-Math.round(x))<0.0001?String(Math.round(x)):x.toFixed(1).replace('.',','))+' %';};
+    var LMhead=function(n){return n>=4?'Alla mål uppfyllda':n===3?'Bra jobbat':n===2?'På väg':'Behöver fokus';};
+    var LMi=function(ic,sz,ok){return '<span class="lmic '+(ok===true?'ok':ok===false?'bad':'')+'">'+S1(IC[ic],sz||19)+'</span>';};
+    var LMtk=function(ok,s){s=s||22;var g=Math.round(s*0.6);return ok===true?'<i class="lmk ok" style="width:'+s+'px;height:'+s+'px"><svg viewBox="0 0 24 24" width="'+g+'" height="'+g+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':ok===false?'<i class="lmk bad" style="width:'+s+'px;height:'+s+'px"><svg viewBox="0 0 24 24" width="'+g+'" height="'+g+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></i>':'<i class="lmk no" style="width:'+s+'px;height:'+s+'px"></i>';};
+    var LMring=function(n,t,sz){var r=42,c=2*Math.PI*r,f=t?n/t:0;return '<div class="lmring" style="width:'+sz+'px;height:'+sz+'px"><svg viewBox="0 0 100 100" width="'+sz+'" height="'+sz+'"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--lrt)" stroke-width="8"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--lg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><div><b>'+n+'</b><span>av '+t+' mål</span></div></div>';};
+    var LMsegs=function(a){return '<div class="lmsegs">'+a.map(function(o){return '<i class="'+(o===true?'ok':o===false?'bad':'no')+'"></i>';}).join('')+'</div>';};
+    var LMnames=['Comp Sale','Försäljning','Recensioner','Timmar'];
+    var LMnext=function(a){for(var i=0;i<a.length;i++)if(a[i]!==true)return LMnames[i];return null;};
+    var LMbd=function(o){return o===true?'<span class="lmbd ok">✓ Uppfyllt</span>':o===false?'<span class="lmbd bad">✕ Ej uppfyllt</span>':'<span class="lmbd no">Väntar</span>';};
+    var LMcl=function(o){return o===true?'pos':o===false?'neg':'';};
+    var LMcards=function(w){var isT=w.isT,mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,oks=w.oks,n=w.n,hv=w.hrs,tg=w.tgt;
+      var card=function(ic,ti,sub,val,bot,foot,ok,fcl){return '<div class="lmc"><div class="lmch">'+LMi(ic,19,ok)+LMbd(ok)+'</div><div class="lmct">'+ti+'</div><div class="lmcs">'+sub+'</div><div class="lmcv '+LMcl(ok)+'">'+val+'</div><div class="lmsp"></div><div class="lmcb">'+bot+'</div><div class="lmcf '+(fcl||LMcl(ok))+'">'+foot+'</div></div>';};
+      var c1=card('bars','Försäljning','Utfall mot '+(isT?'dagens':'dagens')+' plan',act>0?nf(act)+' kr'+(pl?'<em class="'+LMcl(oks[1])+'">'+sg(act/pl-1,0)+'</em>':''):'–',pl?'<div class="lmpl"><span>Plan '+nf(pl)+' kr</span><b>'+Math.round(act/pl*100)+' %</b></div><div class="lmbar"><i class="'+(oks[1]===true?'ok':'bad')+'" style="width:'+Math.max(0,Math.min(100,Math.round(act/pl*100)))+'%"></i></div>':'plan saknas',
+        (pl&&act>0)?(act>=pl?'↗ '+nf(act-pl)+' kr över plan':nf(pl-act)+' kr kvar till plan'):'',oks[1]);
+      var c2=card('coin','Comp Sale','Mot samma dag i fjol',w.comp==null?'–':sg(w.comp),pyv?'Fjolårets dag: '+nf(pyv)+' kr':'saknar jämförelsetal',
+        oks[0]===true?LMtk(true,18)+' '+(cg2?'Över målet ('+ggf(cg2)+')':'Över jämförelseåret'):oks[0]===false?LMtk(false,18)+' '+(cg2?'Under målet ('+ggf(cg2)+')':'Under jämförelseåret'):'',oks[0]);
+      var c3=card('star','Recensioner','Snittbetyg '+(isT?'idag':'dagen'),w.ravg==null?'–':w.ravg.toFixed(1).replace('.',','),w.ravg==null?'inga recensioner'+(isT?' idag än':'')+' · mål '+nf(rg2,(rg2%1)?1:0):w.nrev+' st'+(isT?' idag':'')+' · mål '+nf(rg2,(rg2%1)?1:0),
+        oks[2]===true?LMtk(true,18)+' Över målbetyg':LMtk(false,18)+(w.ravg==null?' Inga recensioner':' Under målbetyg'),oks[2]);
+      var hTxt,hBot,hFoot;if(isT){hTxt=hv==null?'–':f1(hv)+' h';hBot=mF?'Försäljning för att nå mål ('+f1(mF.hs)+' tim): <b>'+(mF.over?'över högsta nivån i tabellen':nf(mF.need)+' kr')+'</b>':'Mål: –';
+        hFoot=oks[3]===true?LMtk(true,18)+' Timmålet nått':oks[3]===false?LMtk(false,18)+' '+((mF&&!mF.over&&mF.left>0)?nf(mF.left)+' kr kvar till målet':'Ej nått'):'';}
+      else{hTxt=w.th!=null?hs(w.th):'–';hBot='Mål: ≤ '+(tg!=null?f1(tg)+' h':'–')+(hv!=null?' · '+f1(hv)+' h arbetade':'');hFoot=oks[3]===true?LMtk(true,18)+' Inom timmålet':oks[3]===false?LMtk(false,18)+' Över timmålet':'';}
+      var c4=card('people','Timmar',isT?'Schemalagda timmar idag':'Differens mot timmålet',hTxt,hBot,hFoot,oks[3]);
+      var nx=LMnext(oks);
+      var sm='<div class="lmc lmsum"><div class="lmring0">'+LMring(n,4,96)+'</div><span class="lmpillm">◎ MÅLSTATUS</span><div class="lmhd">'+LMhead(n)+'</div><div class="lmsub">'+n+' av 4 mål uppfyllda</div><div class="lmsp"></div>'+LMsegs(oks)+'<div class="lmnext">'+(nx?'Nästa fokus: <b>'+nx+'</b>':'Alla mål nådda')+'</div></div>';
+      return '<div class="lmcards">'+sm+c1+c2+c3+c4+'</div>';};
     var dayCard=function(w){var mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,isT=w.isT;
       var tkL=function(ok){return ok===true?tk(true,16):(ok===false&&!isT)?tk(false,16):tk(null);};
       var bar=function(f,t){f=Math.max(0,Math.min(1,f||0));return '<div class="xlb"><i style="width:'+Math.round(f*100)+'%"></i>'+(t!=null?'<u style="left:'+Math.round(Math.max(0,Math.min(1,t))*100)+'%"></u>':'')+'</div>';};
@@ -3294,7 +3394,39 @@ function htmlDash(){
     else b3+='<div class="xwn xwdash">Inget utfall än</div>';
     b3+='</div>';
     var isCurW=tIx>=0,mn=function(d){return MONTHS[d.getMonth()].toLowerCase();},rng=(mon.getMonth()===end.getMonth())?mon.getDate()+' – '+end.getDate()+' '+mn(end):mon.getDate()+' '+mn(mon).slice(0,3)+' – '+end.getDate()+' '+mn(end).slice(0,3);
-    wkB='<div class="xlive xweek"><div class="xlh"><span class="xlic big">'+S1(IC.bars,26)+'</span><div class="xlt1"><b>Vecka '+wn+' – Mål &amp; Utfall per dag</b><span>'+rng+(isCurW?' • Uppdateras i realtid':'')+'</span></div>'+(isCurW?'<span class="xlp"><i class="xdot"></i>Live</span>':'')+'</div><div class="xwscroll">'+tbl+'</div><div class="xwsum">'+b2+'</div></div>';})();
+    wkB='<div class="xlive xweek"><div class="xlh"><span class="xlic big">'+S1(IC.bars,26)+'</span><div class="xlt1"><b>Vecka '+wn+' – Mål &amp; Utfall per dag</b><span>'+rng+(isCurW?' • Uppdateras i realtid':'')+'</span></div>'+(isCurW?'<span class="xlp"><i class="xdot"></i>Live</span>':'')+'</div><div class="xwscroll">'+tbl+'</div><div class="xwsum">'+b2+'</div></div>';
+    var LMwd=['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'];
+    var rsS=((mon.getMonth()===end.getMonth())?mon.getDate():mon.getDate()+' '+mn(mon).slice(0,3))+'–'+end.getDate()+' '+mn(end).slice(0,3)+' '+end.getFullYear();
+    var lmDash='<span class="lmdash">–</span>';
+    var lmRows=W.map(function(w){var has=w.has,isT=w.isT,key=chIso(w.dt),o=w.oks;
+      var c1=has?'<div class="lmsales"><b>'+nf(w.act)+' kr</b><small>'+(w.plan?'av '+nf(w.plan)+' kr'+(w.pct!=null?' (<em class="'+LMcl(o[1])+'">'+sg(w.pct,0)+'</em>)':''):'plan saknas')+'</small></div>':'<div>'+lmDash+'</div>';
+      var c2='<div data-l="Comp Sale">'+((has&&w.comp!=null)?'<span class="lmv '+LMcl(o[0])+'">'+sg(w.comp)+'</span>':lmDash)+'</div>';
+      var c3='<div data-l="Recensioner">'+(has?(w.ravg!=null?'<span class="lmv '+LMcl(o[2])+'">'+S1(IC.star,15)+w.ravg.toFixed(1).replace('.',',')+'</span>':'<span class="lmv no">'+S1(IC.star,15)+' –</span>'):lmDash)+'</div>';
+      var c4='<div data-l="Timmar">'+(has&&(isT?w.hrs!=null:w.th!=null)?'<span class="lmv '+LMcl(o[3])+'">'+(isT?nf(w.hrs,(w.hrs%1)?1:0)+' h':hs(w.th))+'</span>':lmDash)+'</div>';
+      var sg4=o.map(function(x,ix){return has?(x===true?true:(x===false&&(!isT||(ix===2&&w.ravg==null)))?false:null):null;});
+      var c5='<div class="lmgoal"><span class="lmnp'+((has&&w.n===4)?' full':'')+'">'+((has&&w.n===4)?'✓ ':'')+(has?w.n:0)+' / 4</span>'+LMsegs(sg4)+'</div>';
+      return '<div class="lmrow'+(has?'':' nd')+'"'+(has?' data-wx="'+key+'"':'')+' data-t="'+DNm[w.dt.getDay()]+' '+w.dt.getDate()+'/'+(w.dt.getMonth()+1)+'"><div class="lmtr'+(isT?' t':'')+'"><div class="lmday"><span class="lmdb'+(isT?' t':'')+'">'+DNm[w.dt.getDay()]+'</span><div><b>'+w.dt.getDate()+'/'+(w.dt.getMonth()+1)+'</b>'+(isT?'<small>Idag</small>':'')+'</div></div>'+c1+c2+c3+c4+c5+'</div>'+(has?'<div class="xwx"><div class="xwxc">'+LMcards(w)+'</div></div>':'')+'</div>';}).join('');
+    var lmTbl='<div class="lm lmweek"><div class="lmsh2 lmsh3"><div><small>'+rng+'</small><h3>Mål &amp; utfall per dag</h3></div><span>'+S1(IC.bars,14)+' Tryck på en dag för att se detaljerna</span></div><div class="lmtbl"><div class="lmtr hd"><div>Dag</div><div>Försäljning / plan</div><div>Comp Sale</div><div>Recensioner</div><div>Timmar</div><div>Dagens mål</div></div>'+lmRows+'</div></div>';
+    var wo=[ccg,cpl,crv,chh],wn4=wo.filter(function(x){return x===true;}).length,wnx=LMnext(wo);
+    var fcOk=(fcv2!=null&&fcAct!=null)?fcAct<=lim:null,kvOk=wBase>0?wLeft>=0:null;
+    var tkc=[ccg,cpl,crv,chh,fcOk,kvOk].filter(function(x){return x!==null&&x!==undefined;}),tkn=tkc.filter(function(x){return x===true;}).length;
+    var cell=function(ic,lab,val,sub,ok){return '<div class="lmcell"><div class="lmcellh">'+LMi(ic,16)+(ok===undefined?'':LMtk(ok,22))+'</div><div class="lmcl">'+lab+'</div><div class="lmcvv '+(ok===undefined?'':LMcl(ok))+'">'+val+'</div><div class="lmcs2">'+sub+'</div></div>';};
+    var cgs=Math.abs(cg*100-Math.round(cg*100))<0.0001?String(Math.round(cg*100)):(cg*100).toFixed(1).replace('.',',');
+    var lmRes='<div class="lm lmwres"><div class="lmsh2 lmsh3"><div><small>Ackumulerat</small><h3>Veckans resultat</h3></div><span class="lmpill">Vecka '+wn+'</span></div>'
+      +'<div class="lmwk"><div class="lmwkl">'+LMring(wn4,4,92)+'<div><span class="lmpillm">◎ VECKANS MÅLSTATUS</span><div class="lmhd">'+(wn4>=4?'Toppvecka':wn4===3?'Stark vecka':wn4===2?'Godkänd vecka':'Behöver fokus')+'</div><div class="lmsub">'+wn4+' av 4 mål uppfyllda</div></div></div>'
+      +'<div class="lmchips">'+LMnames.map(function(nm,i){return '<span class="lmchip">'+nm+LMtk(wo[i],22)+'</span>';}).join('')+'</div>'+LMsegs(wo)+'<div class="lmnext">'+(wnx?'Nästa fokus: <b>'+wnx+'</b>':'Alla veckomål nådda')+'</div></div>'
+      +'<div class="lmres"><div class="lmresl"><div class="lmlab">Veckans utfall</div><div class="lmbig">'+nf(tot.act)+' <small>kr</small></div><div class="lmdl">'+(vFgT!=null?'<span class="'+(vFgT>=0?'pos':'neg')+'">'+(vFgT>=0?'↗ ':'↘ ')+sg(vFgT)+' mot föregående år</span>':'')+(vPl!=null?'<span class="'+(vPl>=0?'pos':'neg')+'">'+(vPl>=0?'↗ ':'↘ ')+sg(vPl)+' mot plan</span>':'')+'</div></div><div class="lmcells">'
+      +cell('coin','Comp Sale',vFgT!=null?sg(vFgT):'–','Mål ≥ '+cgs+' %',ccg)
+      +cell('bars','Försäljning',vPl!=null?sg(vPl,0):'–','Mot plan',cpl)
+      +cell('star','Recensioner',ravgW!=null?ravgW.toFixed(1).replace('.',','):'–','Mål ≥ '+nf(rg,(rg%1)?1:0),crv)
+      +cell('people','Timmar',hDiff!=null?hs(hDiff):'–',tot.t>0?'Mål ≤ '+nf(tot.t)+' h':'',chh)
+      +cell('coin','Foodcost',fcv2!=null?pf(fcv2):'–','Mål ≤ '+pf(lim,0),fcOk)
+      +cell('bars','Kvar att köpa in',wBase>0?(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr':'–',wBase>0?'Av budget '+nf(wBud)+' kr':'',kvOk)
+      +cell('bars','Waste &amp; P-mat',nf(WM.w+WM.p)+' kr',MS>0?pf((WM.w+WM.p)/MS)+' av försäljningen':'',undefined)
+      +'<div class="lmcell lmsumc">'+LMtk(tkn===tkc.length&&tkc.length>0?true:null,34)+'<div><b>'+tkn+' av '+tkc.length+' veckomått</b><small>ligger inom mål</small></div></div></div></div></div>';
+    wkB=lmTbl+lmRes;
+    if(tIx>=0&&W[tIx]){var wT=W[tIx];lvB='<div class="lm lmlive"><div class="lmtop"><div><div class="lmlv"><span class="lmbadge"><i></i>Live</span><span>Vecka '+wn+' · '+rsS+'</span></div><h2 class="lmh1">Dagen mot mål</h2><p class="lmp">Se direkt vad som är uppfyllt och var dagens fokus behövs.</p></div><div class="lmsel"><small>VALD DAG</small><b>'+LMwd[wT.dt.getDay()]+' '+wT.dt.getDate()+' '+mn(wT.dt)+'</b></div></div><div class="lmsh2"><h3>'+S1(IC.tgt,18)+' '+LMwd[wT.dt.getDay()]+'s mål</h3><span>Målstatus uppdateras med dagens utfall</span></div>'+LMcards(wT)+'</div>';}
+})();
     var xmob='';(function(){var kk=function(x){return nf(x)+' kr';};var m1='';if(tIx>=0){var tr1=rows[tIx],wd1=['sön','mån','tis','ons','tors','fre','lör'][days[tIx].getDay()],ocM=(typeof LIVE!=='undefined'&&LIVE.open||{})[UNIT],oN=0;if(ocM&&ocM.tables>0&&ocM.n>0&&Date.now()-ocM.t<900000)oN=Math.round(ocM.sum*0.8);var nT=(tr1&&tr1.act!=null&&tr1.act>0?tr1.act:0)+oN;
     m1='<div class="xm1"><div class="xm1h"><span class="xmic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="2.6"/><path d="M3 6v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V6"/><path d="M3 10v4c0 1.4 2.7 2.6 6 2.6"/><path d="M3 14v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6"/><ellipse cx="16" cy="13" rx="5" ry="2.2"/><path d="M11 13v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4"/></svg></span><div class="xm1t"><b>Aktuell försäljning idag</b><span>'+wd1.charAt(0).toUpperCase()+wd1.slice(1)+' '+days[tIx].getDate()+'/'+(days[tIx].getMonth()+1)+'</span></div><span class="xm1j"><i class="xdot"></i>Just nu</span></div><div class="xm1v">'+(nT>0?kk(nT):'<span class="xnone">Inget utfall än</span>')+'</div>'+((nT>0&&tr1&&tr1.py>0)?'<div class="xm1c">Comp sale: '+kk(tr1.py)+'<i></i>'+(Math.abs(nT/tr1.py-1)<0.0005?'±0 %':dashSgn(nT/tr1.py-1))+'</div>':'');
     if(mF){m1+='<div class="xm1f"><div class="xm1a"><span class="xmic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="17" height="15" rx="2.5"/><path d="M3 9.5h17M8 3v3.5M15 3v3.5"/><circle cx="17" cy="17" r="4.2" fill="#143f34"/><path d="M17 15v2.2l1.5 1"/></svg></span><div><span>Att nå ('+nf(mF.hs,(mF.hs%1)?1:0)+' tim)</span><b>'+(mF.over?'över tabellen':kk(mF.need))+'</b></div></div>'+(mF.over?'':'<div class="xm1a"><span class="xmic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l7-7"/></svg></span><div><span>Kvar till mål</span><b>'+(mF.left>0?kk(mF.left):'<em>Nått</em>')+'</b></div></div>')+'</div>';}
@@ -3310,7 +3442,7 @@ function htmlDash(){
   return h+hHero+hMiss+hChart+'<div class="d-two">'+hMonth+hTodo+'</div>';
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
-document.addEventListener('click',function(e){var po=e.target.closest&&e.target.closest('.xwpop');if(po){po.parentNode.removeChild(po);return;}var rr=e.target.closest&&e.target.closest('.xweek .xwrow[data-wx]');if(rr&&e.target.closest('.xwr')&&V.view==='dash'){var cd=rr.querySelector('.xwx .xwxc'),dl=rr.querySelector('.xwday b');if(!cd)return;var el=document.createElement('div');el.className='xwpop';el.innerHTML='<div class="xlive xweek xwpc"><div class="xlh"><span class="xlic big"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-6M11 20V9M17 20V4"/></svg></span><div class="xlt1"><b>'+(dl?dl.textContent:'')+'</b><span>Dagen mot mål</span></div><button type="button" class="xwclose" aria-label="Stäng">✕</button></div>'+cd.outerHTML+'</div>';document.body.appendChild(el);}});
+document.addEventListener('click',function(e){var po=e.target.closest&&e.target.closest('.xwpop');if(po){po.parentNode.removeChild(po);return;}var rr=e.target.closest&&e.target.closest('.lmweek .lmrow[data-wx]');if(rr&&e.target.closest('.lmtr')&&V.view==='dash'){var cd=rr.querySelector('.xwx .xwxc');if(!cd)return;var el=document.createElement('div');el.className='xwpop';el.innerHTML='<div class="lm lmpop xwpc"><div class="lmpoph"><div><small>Dagen mot mål</small><h3>'+(rr.getAttribute('data-t')||'')+'</h3></div><button type="button" class="xwclose" aria-label="Stäng">✕</button></div>'+cd.innerHTML+'</div>';document.body.appendChild(el);}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=document.querySelector('.xwpop');if(p)p.parentNode.removeChild(p);}});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
 
@@ -8012,4 +8144,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796590914';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796591302';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
