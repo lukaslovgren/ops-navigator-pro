@@ -934,6 +934,12 @@ html[data-theme="dark"] .lm{--lc:#1b2a26;--lb:#2c3d38;--lt:#e8efec;--lm:#94a49e;
 .lmtr>[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--lm);margin-bottom:3px}
 .lmrow.nd .lmtr>:nth-child(n+2):nth-child(-n+5){display:none}
 .lmwk{padding:18px 16px}.lmwkl{flex-wrap:wrap}.lmres .lmresl{padding:18px}.lmcell{padding:14px 12px}.lmcvv{font-size:18px}.lmpop{padding:16px 14px}.lmpop .lmcards{grid-template-columns:1fr 1fr}}
+
+.lmk.bad{background:var(--lrb);color:var(--lr)}
+.lmcellh .lmic.bad{color:var(--lm)}
+.lmres3 .lmcells{grid-template-columns:repeat(3,1fr)}.lmres3 .lmcell:nth-child(n+4){border-bottom:0}.lmres3 .lmcell:nth-child(-n+3){border-bottom:1px solid var(--lb)}
+.lmmonth{margin-top:8px}
+@media(max-width:900px){.lmres3 .lmcells{grid-template-columns:repeat(2,1fr)}.lmres3 .lmcell:nth-child(n+4){border-bottom:1px solid var(--lb)}.lmres3 .lmcell:nth-child(-n+3){border-bottom:1px solid var(--lb)}.lmres3 .lmcell:nth-child(n+5){border-bottom:0}}
 /* ===== Live & mål – ljus stil ===== */
 html:not([data-theme="dark"]) body:has(.d-hero) .xlive{background:#fff;color:#1a2420;border:1px solid #e8e6df;box-shadow:none}
 html:not([data-theme="dark"]) body:has(.d-hero) .xlive .xlh{border-bottom-color:#eceae3}
@@ -3283,7 +3289,7 @@ function htmlDash(){
   var share=A.exp>0?A.sales/A.exp:0,cmpTxt=vsPy!=null?'<span class="xchip '+cl(cA(vsPy))+'">'+arrowOf(dashSgn(vsPy))+' '+dashSgn(vsPy)+' mot fg år</span>':'';
   var tIx=-1;for(var ti=0;ti<days.length;ti++)if(days[ti].toDateString()===t.toDateString()){tIx=ti;break;}
   var nowTxt='',mF=null,mNow=null;if(tIx>=0){var tr0=rows[tIx],wdN=['sön','mån','tis','ons','tors','fre','lör'][days[tIx].getDay()];var oc=(typeof LIVE!=='undefined'&&LIVE.open||{})[UNIT],oNet=0;if(oc&&oc.tables>0&&oc.n>0&&Date.now()-oc.t<900000){oNet=Math.round(oc.sum*0.8);}var nTot=(tr0&&tr0.act!=null&&tr0.act>0?tr0.act:0)+oNet;var bl=0;if(nTot>0){var tp=tr0&&tr0.plan>0?tr0.plan:0;bl=tp?Math.max(1,Math.min(4,Math.ceil(4*nTot/tp))):4;}var bh=[9,16,24,33],bars='<svg class="xbars" viewBox="0 0 54 36" width="54" height="36" aria-hidden="true">';for(var bi=0;bi<4;bi++)bars+='<rect x="'+(bi*14)+'" y="'+(36-bh[bi])+'" width="9" height="'+bh[bi]+'" rx="2" fill="'+(bi<bl?'#2fe38f':'rgba(255,255,255,.25)')+'"/>';bars+='</svg>';nowTxt='<div class="xnowbox"><div class="xnl">Aktuell försäljning idag</div><div class="xnr"><span>'+wdN.charAt(0).toUpperCase()+wdN.slice(1)+' '+days[tIx].getDate()+'/'+(days[tIx].getMonth()+1)+'</span><span class="xnj"><i class="xdot"></i>Just nu</span></div><div class="xnv">'+(nTot>0?'<b>'+nf(nTot)+' kr</b>':'<b class="xnone">Inget utfall än</b>')+'</div>'+((nTot>0&&tr0&&tr0.py>0)?'<div class="xnc">Comp sale '+nf(tr0.py)+' kr · '+(Math.abs(nTot/tr0.py-1)<0.0005?'±0 %':dashSgn(nTot/tr0.py-1))+' just nu</div>':'')+(function(){var sc=(typeof LIVE!=='undefined'&&LIVE.sched||{})[UNIT];if(!(sc&&sc.d===liveDate(0)&&sc.h>0))return '';var cd=chDay(days[tIx])||{},sem=cd.sem||0,Hs=sc.h,need=null,Tt=htRows();for(var q=0;q<Tt.length;q++){if(Tt[q][1]+6*sem>=Hs&&(need==null||Tt[q][0]<need))need=Tt[q][0];}if(20+6*sem>=Hs)need=0;var lab='Försäljning att nå för schemalagda timmar ('+nf(Hs,(Hs%1)?1:0)+' tim)';if(need==null){mF={hs:Hs,over:1};return '<div class="xnh"><span>'+lab+'</span><b>över högsta nivån i timtabellen</b></div>';}var left=Math.max(0,need-nTot);mF={hs:Hs,need:need,left:left};return '<div class="xnh"><span>'+lab+'</span><b>'+nf(need)+' kr</b> · '+(left>0?'kvar '+nf(left)+' kr':'<em>nått, timmarna är gröna</em>')+'</div>';})()+'</div>';}
-    var lvB='';(function(){if(tIx<0)return;var S1=function(p,w){return '<svg viewBox="0 0 24 24" width="'+(w||22)+'" height="'+(w||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';};
+    var LMX={};var lvB='';(function(){if(tIx<0)return;var S1=function(p,w){return '<svg viewBox="0 0 24 24" width="'+(w||22)+'" height="'+(w||22)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';};
     var IC={bars:'<path d="M5 20v-6M11 20V9M17 20V4"/>',coin:'<ellipse cx="9" cy="6" rx="6" ry="2.6"/><path d="M3 6v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V6"/><path d="M3 10v4c0 1.4 2.7 2.6 6 2.6"/><path d="M3 14v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6"/><ellipse cx="16" cy="13" rx="5" ry="2.2"/><path d="M11 13v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4"/>',star:'<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>',people:'<circle cx="9" cy="8" r="3.2"/><path d="M3.2 19c.4-3.3 2.8-5.2 5.8-5.2s5.4 1.9 5.8 5.2"/><circle cx="17.2" cy="9" r="2.5"/><path d="M16.5 13.9c2.4.1 4 1.6 4.4 4.3"/>',tgt:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12l7-7"/>'};
     var tk=function(ok){return ok?'<i class="xlk ok"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':'<i class="xlk no"></i>';};
     var cdL=chDay(days[tIx])||{},mo=days[tIx].getMonth(),pyv=tr0&&tr0.py>0?tr0.py:0,pl=tr0&&tr0.plan>0?tr0.plan:0;
@@ -3326,7 +3332,7 @@ function htmlDash(){
     var LMtk=function(ok,s){s=s||22;var g=Math.round(s*0.6);return ok===true?'<i class="lmk ok" style="width:'+s+'px;height:'+s+'px"><svg viewBox="0 0 24 24" width="'+g+'" height="'+g+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>':ok===false?'<i class="lmk bad" style="width:'+s+'px;height:'+s+'px"><svg viewBox="0 0 24 24" width="'+g+'" height="'+g+'" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></i>':'<i class="lmk no" style="width:'+s+'px;height:'+s+'px"></i>';};
     var LMring=function(n,t,sz){var r=42,c=2*Math.PI*r,f=t?n/t:0;return '<div class="lmring" style="width:'+sz+'px;height:'+sz+'px"><svg viewBox="0 0 100 100" width="'+sz+'" height="'+sz+'"><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--lrt)" stroke-width="8"/><circle cx="50" cy="50" r="'+r+'" fill="none" stroke="var(--lg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="'+(c*f).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg><div><b>'+n+'</b><span>av '+t+' mål</span></div></div>';};
     var LMsegs=function(a){return '<div class="lmsegs">'+a.map(function(o){return '<i class="'+(o===true?'ok':o===false?'bad':'no')+'"></i>';}).join('')+'</div>';};
-    var LMnames=['Comp Sale','Försäljning','Recensioner','Timmar'];
+    var LMnames=['Försäljning','Comp Sale','Recensioner','Timmar'];
     var LMnext=function(a){for(var i=0;i<a.length;i++)if(a[i]!==true)return LMnames[i];return null;};
     var LMbd=function(o){return o===true?'<span class="lmbd ok">✓ Uppfyllt</span>':o===false?'<span class="lmbd bad">✕ Ej uppfyllt</span>':'<span class="lmbd no">Väntar</span>';};
     var LMcl=function(o){return o===true?'pos':o===false?'neg':'';};
@@ -3342,8 +3348,8 @@ function htmlDash(){
         hFoot=oks[3]===true?LMtk(true,18)+' Timmålet nått':oks[3]===false?LMtk(false,18)+' '+((mF&&!mF.over&&mF.left>0)?nf(mF.left)+' kr kvar till målet':'Ej nått'):'';}
       else{hTxt=w.th!=null?hs(w.th):'–';hBot='Mål: ≤ '+(tg!=null?f1(tg)+' h':'–')+(hv!=null?' · '+f1(hv)+' h arbetade':'');hFoot=oks[3]===true?LMtk(true,18)+' Inom timmålet':oks[3]===false?LMtk(false,18)+' Över timmålet':'';}
       var c4=card('people','Timmar',isT?'Schemalagda timmar idag':'Differens mot timmålet',hTxt,hBot,hFoot,oks[3]);
-      var nx=LMnext(oks);
-      var sm='<div class="lmc lmsum"><div class="lmring0">'+LMring(n,4,96)+'</div><span class="lmpillm">◎ MÅLSTATUS</span><div class="lmhd">'+LMhead(n)+'</div><div class="lmsub">'+n+' av 4 mål uppfyllda</div><div class="lmsp"></div>'+LMsegs(oks)+'<div class="lmnext">'+(nx?'Nästa fokus: <b>'+nx+'</b>':'Alla mål nådda')+'</div></div>';
+      var ord=function(a){return [a[1],a[0],a[2],a[3]];},nx=LMnext(ord(oks));
+      var sm='<div class="lmc lmsum"><div class="lmring0">'+LMring(n,4,96)+'</div><span class="lmpillm">◎ MÅLSTATUS</span><div class="lmhd">'+LMhead(n)+'</div><div class="lmsub">'+n+' av 4 mål uppfyllda</div><div class="lmsp"></div>'+LMsegs(ord(oks))+'<div class="lmnext">'+(nx?'Nästa fokus: <b>'+nx+'</b>':'Alla mål nådda')+'</div></div>';
       return '<div class="lmcards">'+sm+c1+c2+c3+c4+'</div>';};
     var dayCard=function(w){var mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,isT=w.isT;
       var tkL=function(ok){return ok===true?tk(true,16):(ok===false&&!isT)?tk(false,16):tk(null);};
@@ -3407,14 +3413,14 @@ function htmlDash(){
       var c5='<div class="lmgoal"><span class="lmnp'+((has&&w.n===4)?' full':'')+'">'+((has&&w.n===4)?'✓ ':'')+(has?w.n:0)+' / 4</span>'+LMsegs(sg4)+'</div>';
       return '<div class="lmrow'+(has?'':' nd')+'"'+(has?' data-wx="'+key+'"':'')+' data-t="'+DNm[w.dt.getDay()]+' '+w.dt.getDate()+'/'+(w.dt.getMonth()+1)+'"><div class="lmtr'+(isT?' t':'')+'"><div class="lmday"><span class="lmdb'+(isT?' t':'')+'">'+DNm[w.dt.getDay()]+'</span><div><b>'+w.dt.getDate()+'/'+(w.dt.getMonth()+1)+'</b>'+(isT?'<small>Idag</small>':'')+'</div></div>'+c1+c2+c3+c4+c5+'</div>'+(has?'<div class="xwx"><div class="xwxc">'+LMcards(w)+'</div></div>':'')+'</div>';}).join('');
     var lmTbl='<div class="lm lmweek"><div class="lmsh2 lmsh3"><div><small>'+rng+'</small><h3>Mål &amp; utfall per dag</h3></div><span>'+S1(IC.bars,14)+' Tryck på en dag för att se detaljerna</span></div><div class="lmtbl"><div class="lmtr hd"><div>Dag</div><div>Försäljning / plan</div><div>Comp Sale</div><div>Recensioner</div><div>Timmar</div><div>Dagens mål</div></div>'+lmRows+'</div></div>';
-    var wo=[ccg,cpl,crv,chh],wn4=wo.filter(function(x){return x===true;}).length,wnx=LMnext(wo);
+    var wo=[cpl,ccg,crv,chh],wn4=wo.filter(function(x){return x===true;}).length,wnx=LMnext(wo);
     var fcOk=(fcv2!=null&&fcAct!=null)?fcAct<=lim:null,kvOk=wBase>0?wLeft>=0:null;
     var tkc=[ccg,cpl,crv,chh,fcOk,kvOk].filter(function(x){return x!==null&&x!==undefined;}),tkn=tkc.filter(function(x){return x===true;}).length;
     var cell=function(ic,lab,val,sub,ok){return '<div class="lmcell"><div class="lmcellh">'+LMi(ic,16)+(ok===undefined?'':LMtk(ok,22))+'</div><div class="lmcl">'+lab+'</div><div class="lmcvv '+(ok===undefined?'':LMcl(ok))+'">'+val+'</div><div class="lmcs2">'+sub+'</div></div>';};
     var cgs=Math.abs(cg*100-Math.round(cg*100))<0.0001?String(Math.round(cg*100)):(cg*100).toFixed(1).replace('.',',');
     var lmRes='<div class="lm lmwres"><div class="lmsh2 lmsh3"><div><small>Ackumulerat</small><h3>Veckans resultat</h3></div><span class="lmpill">Vecka '+wn+'</span></div>'
       +'<div class="lmwk"><div class="lmwkl">'+LMring(wn4,4,92)+'<div><span class="lmpillm">◎ VECKANS MÅLSTATUS</span><div class="lmhd">'+(wn4>=4?'Toppvecka':wn4===3?'Stark vecka':wn4===2?'Godkänd vecka':'Behöver fokus')+'</div><div class="lmsub">'+wn4+' av 4 mål uppfyllda</div></div></div>'
-      +'<div class="lmchips">'+LMnames.map(function(nm,i){return '<span class="lmchip">'+nm+LMtk(wo[i],22)+'</span>';}).join('')+'</div>'+LMsegs(wo)+'<div class="lmnext">'+(wnx?'Nästa fokus: <b>'+wnx+'</b>':'Alla veckomål nådda')+'</div></div>'
+      +'<div class="lmchips">'+LMnames.map(function(nm,i){return '<span class="lmchip">'+nm+LMtk(wo[i],22)+'</span>';}).join('')+'</div>'+LMsegs(wo)+'<div class="lmnext">'+(wnx?'Nästa fokus: <b>'+wnx+'</b>':'Samtliga fyra mål är uppfyllda. Fortsätt på samma väg.')+'</div></div>'
       +'<div class="lmres"><div class="lmresl"><div class="lmlab">Veckans utfall</div><div class="lmbig">'+nf(tot.act)+' <small>kr</small></div><div class="lmdl">'+(vFgT!=null?'<span class="'+(vFgT>=0?'pos':'neg')+'">'+(vFgT>=0?'↗ ':'↘ ')+sg(vFgT)+' mot föregående år</span>':'')+(vPl!=null?'<span class="'+(vPl>=0?'pos':'neg')+'">'+(vPl>=0?'↗ ':'↘ ')+sg(vPl)+' mot plan</span>':'')+'</div></div><div class="lmcells">'
       +cell('coin','Comp Sale',vFgT!=null?sg(vFgT):'–','Mål ≥ '+cgs+' %',ccg)
       +cell('bars','Försäljning',vPl!=null?sg(vPl,0):'–','Mot plan',cpl)
@@ -3424,7 +3430,7 @@ function htmlDash(){
       +cell('bars','Kvar att köpa in',wBase>0?(wLeft<0?'−':'')+nf(Math.abs(wLeft))+' kr':'–',wBase>0?'Av budget '+nf(wBud)+' kr':'',kvOk)
       +cell('bars','Waste &amp; P-mat',nf(WM.w+WM.p)+' kr',MS>0?pf((WM.w+WM.p)/MS)+' av försäljningen':'',undefined)
       +'<div class="lmcell lmsumc">'+(tkn===tkc.length&&tkc.length>0?LMtk(true,34):'')+'<div><b>'+tkn+' av '+tkc.length+' veckomått</b><small>ligger inom mål</small></div></div></div></div></div>';
-    wkB=lmTbl+lmRes;
+    wkB=lmTbl+lmRes;LMX={ring:LMring,segs:LMsegs,tk:LMtk,cell:cell,next:LMnext,names:LMnames,wd:LMwd};
     if(tIx>=0&&W[tIx]){var wT=W[tIx];lvB='<div class="lm lmlive"><div class="lmtop"><div><div class="lmlv"><span class="lmbadge"><i></i>Live</span><span>Vecka '+wn+' · '+rsS+'</span></div><h2 class="lmh1">Dagen mot mål</h2><p class="lmp">Se direkt vad som är uppfyllt och var dagens fokus behövs.</p></div><div class="lmsel"><small>VALD DAG</small><b>'+LMwd[wT.dt.getDay()]+' '+wT.dt.getDate()+' '+mn(wT.dt)+'</b></div></div><div class="lmsh2"><h3>'+S1(IC.tgt,18)+' '+LMwd[wT.dt.getDay()]+'s mål</h3><span>Målstatus uppdateras med dagens utfall</span></div>'+LMcards(wT)+'</div>';}
 })();
     var xmob='';(function(){var kk=function(x){return nf(x)+' kr';};var m1='';if(tIx>=0){var tr1=rows[tIx],wd1=['sön','mån','tis','ons','tors','fre','lör'][days[tIx].getDay()],ocM=(typeof LIVE!=='undefined'&&LIVE.open||{})[UNIT],oN=0;if(ocM&&ocM.tables>0&&ocM.n>0&&Date.now()-ocM.t<900000)oN=Math.round(ocM.sum*0.8);var nT=(tr1&&tr1.act!=null&&tr1.act>0?tr1.act:0)+oN;
@@ -3438,8 +3444,22 @@ function htmlDash(){
    +'<div><span>'+MONTHS[mm]+' prognos</span><b>'+(mL.n?nf(mExp)+' kr':'–')+'</b></div>'
    +(remPlan>0?'<div><span>Utfall + plan</span><b>'+nf(planLand)+' kr</b></div>':'')
    +'</div>'+spark+'</div></div>';
-  var hMonth='<div class="panel d-month xmonth"><div class="xmh"><div class="xmt"><b>'+mn2+'</b><em>'+YEAR+'</em></div><span class="xmpill">Hela månaden</span></div><div class="body"><div class="d-kpis">'+MP.join('').split(' '+mn2+'</span>').join('</span>')+'</div></div></div>';
-  return h+hHero+hMiss+hChart+'<div class="d-two">'+hMonth+hTodo+'</div>';
+  var hMonth=(function(){var X=LMX;if(!X||!X.cell)return '';var cgM=compGoal(mm),cgsM=Math.abs(cgM*100-Math.round(cgM*100))<0.0001?String(Math.round(cgM*100)):(cgM*100).toFixed(1).replace('.',','),rgM=revGoal();
+    var hasMh=mh>0,dh=mh-mt,mDays2=new Date(YEAR,mm+1,0).getDate();
+    var oS=(mL.n&&mL.pAll>0&&typeof mPl==='number')?(mPl>=mL.pAll):null,oC=(cm&&cm.T.comp!=null)?(cm.T.comp>=cgM-0.00001):null,oR=rm.n?(rm.avg>=rgM-0.00001):false,oH=hasMh?(dh<=0.0001):null,oF=(fcv2!=null&&fcAct!=null)?(fcAct<=lim):null;
+    var mo4=[oS,oC,oR,oH],n4=mo4.filter(function(x){return x===true;}).length,nx4=X.next(mo4);
+    return '<div class="lm lmmonth"><div class="lmsh2 lmsh3"><div><small>Hela månaden · 1–'+mDays2+' '+mn2+' '+YEAR+'</small><h3>Månadens resultat</h3></div><span class="lmpill">'+MONTHS[mm]+'</span></div>'
+     +'<div class="lmwk"><div class="lmwkl">'+X.ring(n4,4,92)+'<div><span class="lmpillm">◎ MÅNADENS MÅLSTATUS</span><div class="lmhd">'+(n4>=4?'Alla mål nådda':n4===3?'Stark månad':n4===2?'Godkänd månad':'Behöver fokus')+'</div><div class="lmsub">'+n4+' av 4 mål uppfyllda</div></div></div>'
+     +'<div class="lmchips">'+X.names.map(function(nm,i){return '<span class="lmchip">'+nm+X.tk(mo4[i],22)+'</span>';}).join('')+'</div>'+X.segs(mo4)+'<div class="lmnext">'+(nx4?'Nästa fokus: <b>'+nx4+'</b>':'Samtliga fyra mål är uppfyllda. Fortsätt på samma väg.')+'</div></div>'
+     +'<div class="lmres lmres3"><div class="lmresl"><div class="lmlab">Väntas landa på</div><div class="lmbig">'+(mL.n?nf(mExp):'–')+' <small>kr</small></div><div class="lmdl"><span>Prognos för hela '+mn2+(mL.pAll?' · plan '+nf(mL.pAll)+' kr':'')+'</span></div></div><div class="lmcells">'
+     +X.cell('bars','Utfall + plan',(mL.n&&mL.pr>0&&typeof mPl==='number')?nf(mPl)+' kr':'–',mL.pAll?'Plan hela månaden '+nf(mL.pAll)+' kr':'Hela '+mn2,oS)
+     +X.cell('coin','Comp Sale',(cm&&cm.T.comp!=null)?dashSgn(cm.T.comp):'–','Mål ≥ '+cgsM+' %',oC)
+     +X.cell('people','Timmar mot mål',hasMh?(dh>0?'+':dh<0?'−':'')+nf(Math.abs(dh))+' h':'–',oH===true?'Inom timmålet':oH===false?'Över timmålet':'Fylls i när timmar finns',oH)
+     +X.cell('star','Recensioner',rm.n?rm.avg.toFixed(2).replace('.',','):'–','Mål ≥ '+nf(rgM,(rgM%1)?1:0),oR)
+     +X.cell('coin','Foodcost',fcv2!=null?pf(fcv2):'–','Mål ≤ '+pf(lim,0),oF)
+     +X.cell('bars','Waste &amp; P-mat',nf(WM.w+WM.p)+' kr','Hela '+mn2,undefined)
+     +'</div></div></div>';})();
+  return h+hHero+hMiss+hChart+hMonth+hTodo;
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
 document.addEventListener('click',function(e){var po=e.target.closest&&e.target.closest('.xwpop');if(po){po.parentNode.removeChild(po);return;}var rr=e.target.closest&&e.target.closest('.lmweek .lmrow[data-wx]');if(rr&&e.target.closest('.lmtr')&&V.view==='dash'){var cd=rr.querySelector('.xwx .xwxc');if(!cd)return;var el=document.createElement('div');el.className='xwpop';el.innerHTML='<div class="lm lmpop xwpc"><div class="lmpoph"><div><small>Dagen mot mål</small><h3>'+(rr.getAttribute('data-t')||'')+'</h3></div><button type="button" class="xwclose" aria-label="Stäng">✕</button></div>'+cd.innerHTML+'</div>';document.body.appendChild(el);}});
@@ -8144,4 +8164,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796591479';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796591721';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
