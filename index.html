@@ -940,6 +940,14 @@ html[data-theme="dark"] .lm{--lc:#1b2a26;--lb:#2c3d38;--lt:#e8efec;--lm:#94a49e;
 .lmres3 .lmcells{grid-template-columns:repeat(3,1fr)}.lmres3 .lmcell:nth-child(n+4){border-bottom:0}.lmres3 .lmcell:nth-child(-n+3){border-bottom:1px solid var(--lb)}
 .lmmonth{margin-top:8px}
 @media(max-width:900px){.lmres3 .lmcells{grid-template-columns:repeat(2,1fr)}.lmres3 .lmcell:nth-child(n+4){border-bottom:1px solid var(--lb)}.lmres3 .lmcell:nth-child(-n+3){border-bottom:1px solid var(--lb)}.lmres3 .lmcell:nth-child(n+5){border-bottom:0}}
+@media(max-width:760px){.lmlive{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lmlive>.lmtop{grid-column:1/-1;order:1;margin:10px 0 6px}.lmlive>.lmsh2{grid-column:1/-1;order:2;margin:0}.lmlive>.lmcards{display:contents}.lmlive .lmsum{grid-column:1/-1;order:0}.lmlive .lmc:not(.lmsum){order:3}}
+
+.lmcards{grid-template-columns:1fr 1fr!important}
+.lmcards .lmsum{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:18px;padding:24px 28px;min-height:0;align-items:stretch}
+.lmsumtop{display:flex;align-items:center;gap:22px}.lmsum .lmhd{font-size:clamp(24px,2.6vw,32px);margin-top:12px;line-height:1.15}.lmsum .lmsegs{height:auto}.lmsum .lmsegs i{height:7px}.lmsum .lmnext{margin:0;font-size:14px}
+.lmc{min-height:0;padding:22px 24px 18px}.lmcv{font-size:clamp(28px,3vw,40px)}.lmcv em{font-size:14px}.lmcb{margin-top:10px}.lmpg{margin-top:18px}.lmpg .lmbar{height:9px;margin-top:8px}.lmsp{min-height:18px}.lmcf{min-height:40px;font-size:13.5px}.lmic{width:46px;height:46px;border-radius:14px}.lmct{font-size:16px;margin-top:20px}
+.lmbd{font-size:12.5px;padding:5px 12px}
+@media(max-width:760px){.lmcards{grid-template-columns:1fr 1fr!important}.lmcards .lmsum{padding:18px 16px}.lmsumtop{gap:14px}.lmc{padding:14px 12px 12px}.lmic{width:36px;height:36px;border-radius:11px}.lmcv{font-size:22px}.lmct{font-size:13.5px;margin-top:12px}.lmbd{font-size:10.5px;padding:3px 7px}.lmpg{margin-top:10px}}
 /* ===== Live & mål – ljus stil ===== */
 html:not([data-theme="dark"]) body:has(.d-hero) .xlive{background:#fff;color:#1a2420;border:1px solid #e8e6df;box-shadow:none}
 html:not([data-theme="dark"]) body:has(.d-hero) .xlive .xlh{border-bottom-color:#eceae3}
@@ -3337,19 +3345,24 @@ function htmlDash(){
     var LMbd=function(o){return o===true?'<span class="lmbd ok">✓ Uppfyllt</span>':o===false?'<span class="lmbd bad">✕ Ej uppfyllt</span>':'<span class="lmbd no">Väntar</span>';};
     var LMcl=function(o){return o===true?'pos':o===false?'neg':'';};
     var LMcards=function(w){var isT=w.isT,mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,oks=w.oks,n=w.n,hv=w.hrs,tg=w.tgt;
-      var card=function(ic,ti,sub,val,bot,foot,ok,fcl){return '<div class="lmc"><div class="lmch">'+LMi(ic,19,ok)+LMbd(ok)+'</div><div class="lmct">'+ti+'</div><div class="lmcs">'+sub+'</div><div class="lmcv '+LMcl(ok)+'">'+val+'</div><div class="lmsp"></div><div class="lmcb">'+bot+'</div><div class="lmcf '+(fcl||LMcl(ok))+'">'+foot+'</div></div>';};
-      var c1=card('bars','Försäljning','Utfall mot '+(isT?'dagens':'dagens')+' plan',act>0?nf(act)+' kr'+(pl?'<em class="'+LMcl(oks[1])+'">'+sg(act/pl-1,0)+'</em>':''):'–',pl?'<div class="lmpl"><span>Plan '+nf(pl)+' kr</span><b>'+Math.round(act/pl*100)+' %</b></div><div class="lmbar"><i class="'+(oks[1]===true?'ok':'bad')+'" style="width:'+Math.max(0,Math.min(100,Math.round(act/pl*100)))+'%"></i></div>':'plan saknas',
-        (pl&&act>0)?(act>=pl?'↗ '+nf(act-pl)+' kr över plan':nf(pl-act)+' kr kvar till plan'):'',oks[1]);
-      var c2=card('coin','Comp Sale','Mot samma dag i fjol',w.comp==null?'–':sg(w.comp),pyv?'Fjolårets dag: '+nf(pyv)+' kr':'saknar jämförelsetal',
-        oks[0]===true?LMtk(true,18)+' '+(cg2?'Över målet ('+ggf(cg2)+')':'Över jämförelseåret'):oks[0]===false?LMtk(false,18)+' '+(cg2?'Under målet ('+ggf(cg2)+')':'Under jämförelseåret'):'',oks[0]);
-      var c3=card('star','Recensioner','Snittbetyg '+(isT?'idag':'dagen'),w.ravg==null?'–':w.ravg.toFixed(1).replace('.',','),w.ravg==null?'inga recensioner'+(isT?' idag än':'')+' · mål '+nf(rg2,(rg2%1)?1:0):w.nrev+' st'+(isT?' idag':'')+' · mål '+nf(rg2,(rg2%1)?1:0),
-        oks[2]===true?LMtk(true,18)+' Över målbetyg':LMtk(false,18)+(w.ravg==null?' Inga recensioner':' Under målbetyg'),oks[2]);
-      var hTxt,hBot,hFoot;if(isT){hTxt=hv==null?'–':f1(hv)+' h';hBot=mF?'Försäljning för att nå mål ('+f1(mF.hs)+' tim): <b>'+(mF.over?'över högsta nivån i tabellen':nf(mF.need)+' kr')+'</b>':'Mål: –';
-        hFoot=oks[3]===true?LMtk(true,18)+' Timmålet nått':oks[3]===false?LMtk(false,18)+' '+((mF&&!mF.over&&mF.left>0)?nf(mF.left)+' kr kvar till målet':'Ej nått'):'';}
-      else{hTxt=w.th!=null?hs(w.th):'–';hBot='Mål: ≤ '+(tg!=null?f1(tg)+' h':'–')+(hv!=null?' · '+f1(hv)+' h arbetade':'');hFoot=oks[3]===true?LMtk(true,18)+' Inom timmålet':oks[3]===false?LMtk(false,18)+' Över timmålet':'';}
-      var c4=card('people','Timmar',isT?'Schemalagda timmar idag':'Differens mot timmålet',hTxt,hBot,hFoot,oks[3]);
+      var clp=function(x){return Math.max(0,Math.min(1,x||0));};
+      var prog=function(lab,fr,ok){return '<div class="lmpl"><span>'+lab+'</span><b>'+Math.round(fr*100)+' %</b></div><div class="lmbar"><i class="'+(ok===false?'bad':'ok')+'" style="width:'+Math.round(fr*100)+'%"></i></div>';};
+      var card=function(ic,ti,sub,val,pg,bot,foot,ok,fcl){return '<div class="lmc"><div class="lmch">'+LMi(ic,19,ok)+LMbd(ok)+'</div><div class="lmct">'+ti+'</div><div class="lmcs">'+sub+'</div><div class="lmcv '+LMcl(ok)+'">'+val+'</div><div class="lmsp"></div>'+(pg?'<div class="lmpg">'+pg+'</div>':'')+(bot?'<div class="lmcb">'+bot+'</div>':'')+'<div class="lmcf '+(fcl||LMcl(ok))+'">'+foot+'</div></div>';};
+      var c1=card('bars','Försäljning','Utfall mot dagens plan',act>0?nf(act)+' kr'+(pl?'<em class="'+LMcl(oks[1])+'">'+sg(act/pl-1,0)+'</em>':''):'–',pl?prog('Plan '+nf(pl)+' kr',clp(act/pl),oks[1]):'','',
+        (pl&&act>0)?(act>=pl?'↗ '+nf(act-pl)+' kr över plan':nf(pl-act)+' kr kvar till plan'):(pl?'':'plan saknas'),oks[1]);
+      var cF=w.comp==null?0:clp((1+w.comp)/(1+cg2));
+      var c2=card('coin','Comp Sale','Mot samma dag i fjol',w.comp==null?'–':sg(w.comp),w.comp==null?'':prog('Mål ≥ '+ggf(cg2),cF,oks[0]),pyv?'Fjolårets dag: '+nf(pyv)+' kr':'saknar jämförelsetal',
+        oks[0]===true?LMtk(true,28)+' '+(cg2?'Över målet ('+ggf(cg2)+')':'Över jämförelseåret'):oks[0]===false?LMtk(false,28)+' '+(cg2?'Under målet ('+ggf(cg2)+')':'Under jämförelseåret'):'',oks[0]);
+      var c3=card('star','Recensioner','Snittbetyg '+(isT?'idag':'dagen'),w.ravg==null?'–':w.ravg.toFixed(1).replace('.',','),w.ravg==null?'':prog('Mål ≥ '+nf(rg2,(rg2%1)?1:0),clp(w.ravg/rg2),oks[2]),w.ravg==null?'inga recensioner'+(isT?' idag än':'')+' · mål '+nf(rg2,(rg2%1)?1:0):w.nrev+' st'+(isT?' idag':'')+' · mål '+nf(rg2,(rg2%1)?1:0),
+        oks[2]===true?LMtk(true,28)+' Över målbetyg':LMtk(false,28)+(w.ravg==null?' Inga recensioner':' Under målbetyg'),oks[2]);
+      var hTxt,hPg='',hBot,hFoot;if(isT){hTxt=hv==null?'–':f1(hv)+' h';
+        if(mF&&!mF.over&&mF.need>0)hPg=prog('Mål '+nf(mF.need)+' kr',clp(act/mF.need),oks[3]);
+        hBot=mF?'Försäljning för att nå mål ('+f1(mF.hs)+' tim): <b>'+(mF.over?'över högsta nivån i tabellen':nf(mF.need)+' kr')+'</b>':'Mål: –';
+        hFoot=oks[3]===true?LMtk(true,28)+' Timmålet nått':oks[3]===false?LMtk(false,28)+' '+((mF&&!mF.over&&mF.left>0)?nf(mF.left)+' kr kvar till målet':'Ej nått'):'';}
+      else{hTxt=w.th!=null?hs(w.th):'–';if(hv!=null&&tg)hPg=prog('Mål ≤ '+f1(tg)+' h',clp(hv/tg),oks[3]);hBot=(hv!=null?f1(hv)+' h arbetade':'')+(tg!=null?(hv!=null?' · ':'')+'mål ≤ '+f1(tg)+' h':'');hFoot=oks[3]===true?LMtk(true,28)+' Inom timmålet':oks[3]===false?LMtk(false,28)+' Över timmålet':'';}
+      var c4=card('people','Timmar',isT?'Schemalagda timmar idag':'Differens mot timmålet',hTxt,hPg,hBot,hFoot,oks[3]);
       var ord=function(a){return [a[1],a[0],a[2],a[3]];},nx=LMnext(ord(oks));
-      var sm='<div class="lmc lmsum"><div class="lmring0">'+LMring(n,4,96)+'</div><span class="lmpillm">◎ MÅLSTATUS</span><div class="lmhd">'+LMhead(n)+'</div><div class="lmsub">'+n+' av 4 mål uppfyllda</div><div class="lmsp"></div>'+LMsegs(ord(oks))+'<div class="lmnext">'+(nx?'Nästa fokus: <b>'+nx+'</b>':'Alla mål nådda')+'</div></div>';
+      var sm='<div class="lmc lmsum"><div class="lmsumtop">'+LMring(n,4,110)+'<div><span class="lmpillm">◎ MÅLSTATUS</span><div class="lmhd">'+n+' av 4 mål uppfyllda</div></div></div>'+LMsegs(ord(oks))+'<div class="lmnext">'+(nx?'Nästa fokus: <b>'+nx+'</b>':'Alla mål nådda')+'</div></div>';
       return '<div class="lmcards">'+sm+c1+c2+c3+c4+'</div>';};
     var dayCard=function(w){var mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,isT=w.isT;
       var tkL=function(ok){return ok===true?tk(true,16):(ok===false&&!isT)?tk(false,16):tk(null);};
@@ -8159,4 +8172,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796591974';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796592180';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
