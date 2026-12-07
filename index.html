@@ -3164,7 +3164,7 @@ function htmlDay(){
     +'<td class="in-act">'+inp(k+'.hrs')+'</td><td class="c" data-c="'+k+'.vs"></td><td class="c" data-c="'+k+'.lab"></td><td class="c"><button type="button" class="btn alt rvb" data-rv="'+k+'" data-c="'+k+'.rev" aria-label="Recensioner">+</button></td>'
     +'<td>'+inp(k+'.guests')+'</td><td class="c dgl"></td><td>'+inp(k+'.cmt','t','t')+'</td></tr>';
   }
-  return '<div class="dayv"><div class="dvh"><div><h1>Dag för dag</h1><p>Mål &amp; utfall per dag · '+MONTHS[V.m]+' '+YEAR+'</p></div><label class="dvs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dsearch" type="search" placeholder="Sök dag…" autocomplete="off"></label></div>'
+  return '<div class="dayv"><div class="dvh"><div><h1>Dag för dag</h1><p>Mål &amp; utfall per dag · '+MONTHS[V.m]+' '+YEAR+'</p></div></div>'
   +cards([['Försäljning','c1'],['Timmar mot mål','c2'],['Comp sales','c5']])
   +'<div class="panel dvp"><div class="scroll"><table class="dtbl daytbl"><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="dgh">Dagens mål</th><th class="l">Kommentar</th></tr></thead><tbody>'+rows
   +'<tr class="tot"><td class="c l" colspan="2">Summa</td><td class="c" data-c="t.plan"></td><td class="c" data-c="t.act"></td><td class="c" data-c="t.diff"></td><td class="c" data-c="t.py"></td><td class="c" data-c="t.comp"></td><td class="c" data-c="t.tgt"></td><td class="c" data-c="t.hrs"></td><td class="c" data-c="t.vs"></td><td class="c" data-c="t.lab"></td><td class="c" data-c="t.rev"></td><td colspan="2" class="c l" data-c="t.note"></td><td></td></tr>'
@@ -8481,6 +8481,7 @@ function startUnit(){
     if(live)requestAnimationFrame(tick);else looping=false;
   }
   function kick(){if(!looping){looping=true;requestAnimationFrame(tick);}}
+  window._lmFillAll=function(){try{all().forEach(function(el){var key=keyOf(el),t=target(el);ST[key]={t0:performance.now()-1e6,from:0,to:t,started:true};if(io)io.unobserve(el);el.setAttribute('data-an','1');draw(el,t,t);});}catch(e){}};
   function begin(el){
     var key=keyOf(el),a=ST[key];
     if(!a||a.started)return;
@@ -8549,7 +8550,7 @@ document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='dsea
 (function(){var nav=document.getElementById('dnav');if(!nav)return;var ids=['lmlive','lmwres','lmmonth'];
 var lock=-1,lt=0;function setOn(cur){[].forEach.call(nav.querySelectorAll('button'),function(b,i){var on=i===cur;if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',String(on));});}
 nav.addEventListener('click',function(e){var b=e.target.closest('button[data-jump]');if(!b)return;var t=document.querySelector('#view .'+b.dataset.jump);var i=ids.indexOf(b.dataset.jump);lock=i;setOn(i);
-var mob=window.innerWidth<=760,sb=document.querySelector('#view>.tfs:first-child'),sh=mob?56+nav.offsetHeight:130+(sb?sb.offsetHeight:0);
+if(window._lmFillAll)window._lmFillAll();var mob=window.innerWidth<=760,sb=document.querySelector('#view>.tfs:first-child'),sh=mob?56+nav.offsetHeight:130+(sb?sb.offsetHeight:0);
 var y=t?t.getBoundingClientRect().top+window.pageYOffset-sh-10:0;if(y<0)y=0;window.scrollTo({top:y,behavior:mob?'auto':'smooth'});clearTimeout(lt);lt=setTimeout(function(){lock=-1;},mob?250:900);});
 var tk=0;function upd(){tk=0;if(lock>=0){clearTimeout(lt);lt=setTimeout(function(){lock=-1;upd();},mob0()?200:250);return;}var off=window.innerWidth<=760?140:200,cur=0;ids.forEach(function(c,i){var el=document.querySelector('#view .'+c);if(el&&el.getBoundingClientRect().top<=off)cur=i;});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){var last=-1;ids.forEach(function(c,i){if(document.querySelector('#view .'+c))last=i;});if(last>=0)cur=last;}
 setOn(cur);}
@@ -8578,4 +8579,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',close,{passive:true});window.addEventListener('resize',close);})();
 </script>
 
-<script>window.__BUILD='1796678179';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796678341';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
