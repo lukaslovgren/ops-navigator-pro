@@ -556,7 +556,7 @@ thead th{font-weight:600;letter-spacing:.02em}
 .xwpop .xwpc{width:100%;max-width:900px;max-height:92vh;overflow:auto;margin:0;cursor:default;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .xwpop .xwpc .xwx,.xwpop .xwpc .xwx{display:block!important}
 .xwpop .xwxc{border:0;background:none;padding:0}
-@media(max-width:760px){.xwpop{align-items:flex-start;padding:12px 10px}.xwpop .xwpc{padding:14px 12px}.xwpop .xlv{font-size:25px!important}.xwpop .xlc{padding:12px 8px 10px!important}.xwpop .xlch b{font-size:13px}.xwpop .xlg{font-size:12px}}
+@media(max-width:760px){.xwpop .xwpc::before{content:'';display:block;width:42px;height:4px;border-radius:2px;background:rgba(128,128,128,.45);margin:-4px auto 10px}.xwpop{align-items:flex-start;padding:12px 10px}.xwpop .xwpc{padding:14px 12px}.xwpop .xlv{font-size:25px!important}.xwpop .xlc{padding:12px 8px 10px!important}.xwpop .xlch b{font-size:13px}.xwpop .xlg{font-size:12px}}
 .xwpop .xwclose{margin-left:auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:16px;cursor:pointer;flex:none}
 .d-hero.x1{grid-template-columns:1fr}
 .xmob{display:none}
@@ -3483,6 +3483,42 @@ function htmlDash(){
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
 document.addEventListener('click',function(e){var po=e.target.closest&&e.target.closest('.xwpop');if(po){po.parentNode.removeChild(po);return;}var rr=e.target.closest&&e.target.closest('.lmweek .lmrow[data-wx]');if(rr&&e.target.closest('.lmtr')&&V.view==='dash'){var cd=rr.querySelector('.xwx .xwxc');if(!cd)return;var el=document.createElement('div');el.className='xwpop';el.innerHTML='<div class="lm lmpop xwpc"><div class="lmpoph"><div><small>Dagen mot mål</small><h3>'+(rr.getAttribute('data-t')||'')+'</h3></div><button type="button" class="xwclose" aria-label="Stäng">✕</button></div>'+cd.innerHTML+'</div>';document.body.appendChild(el);}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=document.querySelector('.xwpop');if(p)p.parentNode.removeChild(p);}});
+// ---- svep nedåt för att stänga dagskortet (mobil) ----
+(function(){
+  var sy=0,st=0,pop=null,pan=null,drag=false,lastY=0,lastT=0,vel=0;
+  function inPop(t){return t&&t.closest&&t.closest('.xwpop');}
+  document.addEventListener('touchstart',function(e){
+    var p=inPop(e.target);if(!p||!e.touches||e.touches.length!==1){pop=null;return;}
+    pop=p;pan=p.querySelector('.xwpc');drag=false;sy=lastY=e.touches[0].clientY;lastT=Date.now();vel=0;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!pop||!pan||!e.touches||!e.touches.length)return;
+    var y=e.touches[0].clientY,dy=y-sy,now=Date.now();
+    if(now>lastT){vel=(y-lastY)/(now-lastT);lastY=y;lastT=now;}
+    if(!drag){
+      if(dy>8&&pan.scrollTop<=0&&pop.scrollTop<=0)drag=true;else return;
+    }
+    if(e.cancelable)e.preventDefault();
+    pan.style.transition='none';pan.style.transform='translateY('+Math.max(0,dy)+'px)';
+    pop.style.background='rgba(0,0,0,'+(0.6*Math.max(0.15,1-Math.max(0,dy)/500)).toFixed(2)+')';
+  },{passive:false});
+  function end(e){
+    if(!pop||!pan)return;
+    var p=pop,n=pan,was=drag;pop=null;pan=null;drag=false;
+    if(!was)return;
+    var y=(e.changedTouches&&e.changedTouches[0])?e.changedTouches[0].clientY:lastY,dy=y-sy;
+    window._swipeClosed=Date.now();
+    if(dy>110||vel>0.6){
+      n.style.transition='transform .2s ease-in';n.style.transform='translateY(110%)';p.style.transition='opacity .2s';p.style.opacity='0';
+      setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},210);
+    }else{
+      n.style.transition='transform .2s ease-out';n.style.transform='translateY(0)';p.style.background='';
+    }
+  }
+  document.addEventListener('touchend',end,{passive:true});
+  document.addEventListener('touchcancel',end,{passive:true});
+  document.addEventListener('click',function(e){if(window._swipeClosed&&Date.now()-window._swipeClosed<400){e.stopPropagation();e.preventDefault();}},true);
+})();
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-dw]');if(!b||V.view!=='dash')return;var v=parseInt(b.dataset.dw,10);V.wk=v===0?0:(V.wk||0)+v;renderView();});
 
 function htmlOver(){
@@ -8289,4 +8325,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796667766';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796668015';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
