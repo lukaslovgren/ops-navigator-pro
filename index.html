@@ -7694,7 +7694,7 @@ function liveSetStr(ds,field,v){
 function liveSync(force){
   if(!liveOK()||!db||!canWrite)return;
   if(LIVE.busy){LIVE.again=true;return;}
-  if(!LIVE.ready[UNIT]){if(++LIVE.wait<30)setTimeout(function(){liveSync();},1000);return;}
+  if(!LIVE.ready[UNIT]){if(++LIVE.wait<300)setTimeout(function(){liveSync();},1000);return;}
   LIVE.wait=0;LIVE.busy=true;LIVE.again=false;
   var u=UNIT,yr=YEAR,today=liveDate(0),errs=[],changed=0,days=[];
   for(var i=0;i<=7;i++){var ds=liveDate(i);if(+ds.slice(0,4)===yr)days.push(ds);}
@@ -7772,6 +7772,7 @@ function liveSync(force){
     var t=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
     liveStatus(errs.length?('Live: kunde inte hämta '+errs.join(' och ')):('Live · uppdaterad '+t),!!errs.length);
     if(LIVE.again)setTimeout(function(){liveSync();},500);
+    else if(errs.length){LIVE.rt=(LIVE.rt||0)+1;if(LIVE.rt<=8)setTimeout(function(){liveSync(true);},6000);}else LIVE.rt=0;
     try{liveItems();}catch(e){}
   });
 }
@@ -8218,4 +8219,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796665016';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796665113';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
