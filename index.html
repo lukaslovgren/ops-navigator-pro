@@ -1032,6 +1032,9 @@ html:not([data-theme="dark"]) body:has(.d-hero) .xwpop .xwpc{box-shadow:0 20px 6
 @media(max-width:760px){.dayv .cards{grid-template-columns:1fr;gap:10px}.dayv .dvs{min-width:0;width:100%}.dayv .cards .card{padding:16px 18px}}
 
 .dtbl tbody tr[data-d] td.d,.dtbl tbody tr[data-d] td.c:not(.semc){cursor:pointer}
+
+.dtbl th.dgh{text-align:left;padding-left:14px}.dtbl td.dgl{padding:6px 12px;text-align:left}.dtbl td.dgl .lmgoal{justify-content:flex-start}
+@media(max-width:760px){.dtbl td.dgl,.dtbl th.dgh{display:none!important}}
 </style>
 
 <div class="wrap">
@@ -3034,12 +3037,12 @@ function htmlDay(){
     +'<td class="in-plan">'+inp(k+'.plan')+'</td><td class="in-act">'+inp(k+'.act')+'</td>'
     +'<td class="c" data-c="'+k+'.diff"></td><td>'+inp(k+'.py')+'</td><td class="c" data-c="'+k+'.comp"></td><td class="c semc" data-sem="'+k+'" data-c="'+k+'.tgt" style="color:var(--accent);font-weight:600;cursor:pointer" title="Tryck för TJM Sem"></td>'
     +'<td class="in-act">'+inp(k+'.hrs')+'</td><td class="c" data-c="'+k+'.vs"></td><td class="c" data-c="'+k+'.lab"></td><td class="c"><button type="button" class="btn alt rvb" data-rv="'+k+'" data-c="'+k+'.rev" aria-label="Recensioner">+</button></td>'
-    +'<td>'+inp(k+'.guests')+'</td><td>'+inp(k+'.cmt','t','t')+'</td></tr>';
+    +'<td>'+inp(k+'.guests')+'</td><td>'+inp(k+'.cmt','t','t')+'</td><td class="c dgl"></td></tr>';
   }
   return '<div class="dayv"><div class="dvh"><div><h1>Dag för dag</h1><p>Mål &amp; utfall per dag · '+MONTHS[V.m]+' '+YEAR+'</p></div><label class="dvs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dsearch" type="search" placeholder="Sök dag…" autocomplete="off"></label></div>'
   +cards([['Försäljning','c1'],['Timmar mot mål','c2'],['Comp sales','c5']])
-  +'<div class="panel dvp"><div class="scroll"><table class="dtbl daytbl"><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="l">Kommentar</th></tr></thead><tbody>'+rows
-  +'<tr class="tot"><td class="c l" colspan="2">Summa</td><td class="c" data-c="t.plan"></td><td class="c" data-c="t.act"></td><td class="c" data-c="t.diff"></td><td class="c" data-c="t.py"></td><td class="c" data-c="t.comp"></td><td class="c" data-c="t.tgt"></td><td class="c" data-c="t.hrs"></td><td class="c" data-c="t.vs"></td><td class="c" data-c="t.lab"></td><td class="c" data-c="t.rev"></td><td colspan="2" class="c l" data-c="t.note"></td></tr>'
+  +'<div class="panel dvp"><div class="scroll"><table class="dtbl daytbl"><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="l">Kommentar</th><th class="dgh">Dagens mål</th></tr></thead><tbody>'+rows
+  +'<tr class="tot"><td class="c l" colspan="2">Summa</td><td class="c" data-c="t.plan"></td><td class="c" data-c="t.act"></td><td class="c" data-c="t.diff"></td><td class="c" data-c="t.py"></td><td class="c" data-c="t.comp"></td><td class="c" data-c="t.tgt"></td><td class="c" data-c="t.hrs"></td><td class="c" data-c="t.vs"></td><td class="c" data-c="t.lab"></td><td class="c" data-c="t.rev"></td><td colspan="2" class="c l" data-c="t.note"></td><td class="dgl"></td></tr>'
   +'</tbody></table></div></div>'
   +'<div class="dvleg"><span><i class="lp"></i>Plan</span><span><i class="la"></i>Faktiskt</span><span><i class="lw"></i>Helg</span><span><i class="lt"></i>Idag</span></div></div>'
   +'<p class="note">Mål timmar slås upp i måltimmarstabellen på faktisk försäljning, eller plan om faktiskt saknas, och är 0 för dagar utan försäljning. Skriv ett eget tal i rutan för att ändra målet för just den dagen. Rensa rutan för att gå tillbaka till tabellens värde. Comp sales = utfall jämfört med samma dag föregående år, på dagar där båda finns. Labor % = (timmar × timkostnad + fast kostnad per dag) ÷ försäljning. Vs mål: plus betyder fler timmar än målet. Värdena ändras i Inställningar.</p>';
@@ -3680,6 +3683,11 @@ function refresh(){
     put(k+'.sales',nf(d.sales));
     put(k+'.bp',d.sales>0?pf(d.buyTot/d.sales):'');
     put(k+'.week',d.week!=null&&d.week!==undefined?pf(d.week):'');
+    if(V.view==='day'){var gc0=document.querySelector('[data-c="'+k+'.date"]'),gr0=gc0&&gc0.parentElement,gl=gr0&&gr0.querySelector('.dgl');if(gl){var isT0=ty===YEAR&&tm===V.m&&td===d.d,ra=revArr(d.rev),ravg0=ra.length?ra.reduce(function(x,y){return x+y;},0)/ra.length:null,hasA=d.act>0,mo0=V.m;
+      var o4=hasA?[d.comp!=null?cA(d.comp)>=-0.00001:null,(d.plan>0?d.act>=d.plan:null),ravg0!=null?ravg0>=revGoal(mo0)-0.00001:false,d.vs!=null?d.vs<=0.0001:null]:[null,null,null,null];
+      var ord=[1,0,2,3],ics=['<path d="M5 20v-6M11 20V9M17 20V4"/>','<ellipse cx="9" cy="6" rx="6" ry="2.6"/><path d="M3 6v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V6"/><path d="M3 10v4c0 1.4 2.7 2.6 6 2.6"/><path d="M3 14v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6"/><ellipse cx="16" cy="13" rx="5" ry="2.2"/><path d="M11 13v4c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-4"/>','<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],nok=0;
+      var th=ord.map(function(ix,j){var x=o4[ix];if(x===true)nok++;var st=x===true?true:(x===false&&(!isT0||(ix===2&&ravg0==null)))?false:null;var ic=ics[[1,0,2,3].indexOf(ix)];return '<span class="lmti '+(st===true?'ok':st===false?'bad':'no')+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic+'</svg><i class="lmtb">'+(st===true?'✓':st===false?'×':'–')+'</i></span>';}).join('');
+      var hh='<div class="lm" style="margin:0"><div class="lmgoal" title="'+nok+' av 4 mål uppfyllda">'+th+'</div></div>';if(gl.dataset.h!==hh){gl.dataset.h=hh;gl.innerHTML=hh;}}}
     var dc=document.querySelector('[data-c="'+k+'.date"]'),sr=dc&&dc.parentElement;
     if(sr){var cl=(d.dow===6?'sat':d.dow===0?'sun':'')+(ty===YEAR&&tm===V.m&&td===d.d?' today':'');if(sr.className!==cl)sr.className=cl;}
   });
@@ -8413,4 +8421,4 @@ renderView();
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='dsearch')return;var q=t.value.trim().toLowerCase();document.querySelectorAll('.dtbl tbody tr[data-d]').forEach(function(r){var tx=(r.cells[0].textContent+' '+r.cells[1].textContent+' '+r.dataset.d).toLowerCase();r.classList.toggle('dhide',!!q&&tx.indexOf(q)<0);});});
 </script>
 
-<script>window.__BUILD='1796671327';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796671451';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
