@@ -7634,6 +7634,7 @@ function unitPick(early){
 
 // ---------- live: Baemingo (försäljning) + Personalkollen (timmar) via ops-data-workern ----------
 var LIVE={open:{},url:'https://ops-data.fz2vkk4d8n.workers.dev/',busy:false,again:false,staff:{},seen:{},timer:null,ready:{},tready:{},wait:0,ibusy:false};
+try{var _lc=JSON.parse(localStorage.getItem('liveCache')||'{}');if(_lc.o)LIVE.open=_lc.o;if(_lc.s)LIVE.sched=_lc.s;}catch(x){}
 function liveOK(){try{return !!(window.firebase&&firebase.auth&&firebase.auth().currentUser);}catch(x){return false;}}
 function liveCall(b){
   return firebase.auth().currentUser.getIdToken().then(function(tok){
@@ -7768,6 +7769,7 @@ function liveSync(force){
   chain=chain.then(function(){return schedP;});
   chain.then(function(){
     LIVE.busy=false;LIVE.last=Date.now();
+    try{localStorage.setItem('liveCache',JSON.stringify({o:LIVE.open,s:LIVE.sched}));}catch(x){}
     if(changed){var f=document.activeElement;if(!(f&&f.closest&&f.closest('#view')&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)))refresh();else setTimeout(function(){refresh();},3000);}
     var t=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
     liveStatus(errs.length?('Live: kunde inte hämta '+errs.join(' och ')):('Live · uppdaterad '+t),!!errs.length);
@@ -7779,7 +7781,7 @@ function liveSync(force){
 function liveInit(){
   if(LIVE.timer||!liveOK())return;
   LIVE.timer=setInterval(function(){if(document.visibilityState==='visible'){liveSync();try{dataPing();}catch(e){}}},60000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&Date.now()-(LIVE.last||0)>20000)liveSync();});
-  setTimeout(function(){liveSync();},2500);
+  setTimeout(function(){liveSync();},300);
 }
 
 // ---- daglig produktförsäljning från Baemingo till Teoretisk foodcost (ersätter månadsrapporten) ----
@@ -8219,4 +8221,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796665113';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796665448';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
