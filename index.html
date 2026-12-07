@@ -8291,7 +8291,7 @@ function startUnit(){
     var a=ST[key];if(!a||!a.started)return true;
     var r=cur(a,now);draw(el,r.done?a.to:r.v,a.to);return r.done;
   }
-  function all(){return [].slice.call(document.querySelectorAll('.lmring,.lmbar i[data-w]')).filter(function(el){return !el.closest('.xwx');});}
+  function all(){return [].slice.call(document.querySelectorAll('.lmring,.lmbar i[data-w]')).filter(function(el){return !el.closest('.xwx')&&!el.closest('.xwpop');});}
   function tick(){
     var now=performance.now(),live=false;
     all().forEach(function(el){if(!apply(el,keyOf(el),now))live=true;});
@@ -8364,4 +8364,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796668354';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796668527';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
