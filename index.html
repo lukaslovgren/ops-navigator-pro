@@ -1158,6 +1158,12 @@ html body .tfs .seg button[aria-pressed=true]{background:rgba(255,255,255,.22)!i
 #unitmenu button:hover{background:rgba(255,255,255,.12)}
 #unitmenu button[aria-selected="true"]{background:rgba(255,255,255,.2);color:#fff;font-weight:700}
 #unitmenu button i{width:14px;font-style:normal;color:#8ee0b0}
+
+@media(max-width:760px){
+ html body .d-head>div:first-child{width:100%}
+ html body #view .d-head h1{justify-content:center!important;text-align:center!important;width:100%}
+ html body #view .d-head h1 .d-dot{margin-left:-6px}
+}
 header.top h1{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </style>
 
@@ -8586,4 +8592,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',close,{passive:true});window.addEventListener('resize',close);})();
 </script>
 
-<script>window.__BUILD='1796678890';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796679036';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
