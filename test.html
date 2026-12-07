@@ -1030,6 +1030,8 @@ html:not([data-theme="dark"]) body:has(.d-hero) .xwpop .xwpc{box-shadow:0 20px 6
 .dvleg span{display:inline-flex;align-items:center;gap:7px}.dvleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .dvleg .lp{background:var(--plan)}.dvleg .la{background:var(--actual)}.dvleg .lw{background:var(--sun)}.dvleg .lt{background:var(--accent)}
 @media(max-width:760px){.dayv .cards{grid-template-columns:1fr;gap:10px}.dayv .dvs{min-width:0;width:100%}.dayv .cards .card{padding:16px 18px}}
+
+.dtbl tbody tr[data-d] td.d,.dtbl tbody tr[data-d] td.c:not(.semc){cursor:pointer}
 </style>
 
 <div class="wrap">
@@ -3408,6 +3410,14 @@ function htmlDash(){
       var ord=function(a){return [a[1],a[0],a[2],a[3]];},nx=LMnext(ord(oks));
       var sm='<div class="lmc lmsum"><div class="lmsumtop">'+LMring(n,4,110)+'<div><span class="lmpillm">◎ MÅLSTATUS</span><div class="lmhd">'+(n===4?'Bra jobbat':n+' av 4 mål uppfyllda')+'</div>'+(n===4?'<div class="lmsub">4 av 4 mål uppfyllda</div>':'')+'</div></div>'+LMsegs(ord(oks))+'<div class="lmnext">'+(nx?'Nästa fokus: <b>'+nx+'</b>':'Alla mål nådda')+'</div></div>';
       return '<div class="lmcards">'+sm+c1+c2+c3+c4+'</div>';};
+    window._lmMkW=function(dt){var cd=chDay(dt)||{},mo=dt.getMonth(),isT=dt.toDateString()===t.toDateString();
+      var act=isT?(nT>0?nT:null):(cd.act>0?cd.act:null),plan=cd.plan>0?cd.plan:null,py=cd.py>0?cd.py:null;
+      var rd=String(cd.rev==null?'':cd.rev).replace(/[^1-5]/g,''),ravg=rd.length?rd.split('').reduce(function(a,b){return a+(+b);},0)/rd.length:null;
+      var hrs=null;if(isT&&sc3&&sc3.d===liveDate(0)&&sc3.h>0)hrs=sc3.h;else if(cd.hrs>0)hrs=cd.hrs;var tgt=cd.tgt>0?cd.tgt:null;
+      var pct=(act&&plan)?act/plan-1:null,comp=(act&&py)?act/py-1:null,th=(hrs!=null&&tgt!=null)?hrs-tgt:null;
+      var oc=comp!=null?comp>=compGoal(mo)-0.00001:null,op=pct!=null?act>=plan:null,orr=ravg!=null?ravg>=revGoal(mo)-0.00001:false,oh=isT?((mF&&mF.hs>0)?(!mF.over&&mF.left<=0):null):(th!=null?th<=0.0001:null);
+      var oks=[oc,op,orr,oh],n=oks.filter(function(x){return x===true;}).length;
+      return LMcards({dt:dt,i:0,isT:isT,hrs:hrs,tgt:tgt,nrev:rd.length,act:act,plan:plan,py:py,pct:pct,comp:comp,ravg:ravg,th:th,oks:oks,n:n,has:true,mo:mo});};
     var dayCard=function(w){var mo=w.mo,cg2=compGoal(mo),rg2=revGoal(mo),act=w.act||0,pl=w.plan||0,pyv=w.py||0,isT=w.isT;
       var tkL=function(ok){return ok===true?tk(true,16):(ok===false&&!isT)?tk(false,16):tk(null);};
       var bar=function(f,t){f=Math.max(0,Math.min(1,f||0));return '<div class="xlb"><i style="width:'+Math.round(f*100)+'%"></i>'+(t!=null?'<u style="left:'+Math.round(Math.max(0,Math.min(1,t))*100)+'%"></u>':'')+'</div>';};
@@ -3515,9 +3525,13 @@ function htmlDash(){
   return h+hHero+hMonth+hTodo;
 }
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-xgo]');if(!b)return;var g=String(b.dataset.xgo).split(':');if(g[0]==='waste'){V.view='tfc';TV.sub='waste';TV.msg='';}else{V.view=g[0];if(g[0]==='food'&&g[1]!==undefined&&g[1]!=='')V.m=parseInt(g[1],10);if(g[0]==='tfc'){TV.sub=g[1]||'sum';TV.msg='';}else if(V.view==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderView();try{window.scrollTo(0,0);}catch(x){}});
-document.addEventListener('click',function(e){var po=e.target.closest&&e.target.closest('.xwpop');if(po){po.parentNode.removeChild(po);return;}var rr=e.target.closest&&e.target.closest('.lmweek .lmrow[data-wx]');if(rr&&e.target.closest('.lmtr')&&V.view==='dash'){window._lmOpenDay(rr,0,null);}});
-window._lmDayInner=function(rr){var cd=rr.querySelector('.xwx .xwxc');if(!cd)return null;return '<div class="lmpoph"><div><small>Dagen mot mål</small><h3>'+(rr.getAttribute('data-t')||'')+'</h3></div><button type="button" class="xwclose" aria-label="Stäng">✕</button></div>'+cd.innerHTML;};
-window._lmOpenDay=function(rr,dir,old){var inner=window._lmDayInner(rr);if(inner==null)return false;var el=document.createElement('div');el.className='xwpop';el.setAttribute('data-key',rr.getAttribute('data-wx')||'');el.innerHTML='<div class="lm lmpop xwpc">'+inner+'</div>';document.body.appendChild(el);if(old&&old.parentNode)old.parentNode.removeChild(old);
+document.addEventListener('click',function(e){var po=e.target.closest&&e.target.closest('.xwpop');if(po){var eb=e.target.closest('.xwedit');po.parentNode.removeChild(po);if(eb){var er=document.querySelector('.dtbl tbody tr[data-d="'+eb.dataset.edd+'"]'),mn=document.getElementById('mdaynav');setTimeout(function(){var tg=(mn&&mn.offsetParent)?mn:er;if(tg&&tg.scrollIntoView)tg.scrollIntoView({behavior:'smooth',block:'center'});if(!(mn&&mn.offsetParent)&&er){var ip=er.querySelector('input');if(ip)ip.focus({preventScroll:true});}},60);}return;}var rr=e.target.closest&&e.target.closest('.lmweek .lmrow[data-wx]');if(rr&&e.target.closest('.lmtr')&&V.view==='dash'){window._lmOpenDay(rr,0,null);return;}if(V.view==='day'){var dr=e.target.closest&&e.target.closest('.dtbl tbody tr[data-d]');if(dr&&!e.target.closest('input,button,.semc')){var tdc=e.target.closest('td');if(tdc&&(tdc.classList.contains('d')||tdc.classList.contains('c'))&&!(window._swipeClosed&&Date.now()-window._swipeClosed<400))window._lmOpenDay(dr,0,null);}}});
+window._lmDayInner=function(rr){var ttl=rr.getAttribute('data-t')||'',html;
+  if(rr.hasAttribute('data-d')&&!rr.hasAttribute('data-wx')){if(!window._lmMkW){try{htmlDash();}catch(x){}}if(!window._lmMkW)return null;var dd=+rr.getAttribute('data-d'),dt=new Date(YEAR,V.m,dd);ttl=['Sön','Mån','Tis','Ons','Tors','Fre','Lör'][dt.getDay()]+' '+dd+'/'+(V.m+1);try{html=window._lmMkW(dt);}catch(x){return null;}}
+  else{var cd=rr.querySelector('.xwx .xwxc');if(!cd)return null;html=cd.innerHTML;}
+  return '<div class="lmpoph"><div><small>Dagen mot mål</small><h3>'+ttl+'</h3></div><button type="button" class="xwclose" aria-label="Stäng">✕</button></div>'+html+(rr.hasAttribute('data-d')&&!rr.hasAttribute('data-wx')?'<button type="button" class="btn xwedit" data-edd="'+rr.getAttribute('data-d')+'" style="width:100%;margin-top:14px">Fyll i / redigera dagen</button>':'');};
+window._lmRowKey=function(r){return r.getAttribute('data-wx')||(r.hasAttribute('data-d')?'d'+r.getAttribute('data-d'):'');};
+window._lmOpenDay=function(rr,dir,old){var inner=window._lmDayInner(rr);if(inner==null)return false;var el=document.createElement('div');el.className='xwpop';el.setAttribute('data-key',window._lmRowKey(rr));el.innerHTML='<div class="lm lmpop xwpc">'+inner+'</div>';document.body.appendChild(el);if(old&&old.parentNode)old.parentNode.removeChild(old);
   if(dir){var pn=el.querySelector('.xwpc');try{pn.animate([{transform:'translateX('+(dir>0?-70:70)+'px)',opacity:0},{transform:'translateX(0)',opacity:1}],{duration:220,easing:'ease-out'});}catch(x){}}
   return true;};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=document.querySelector('.xwpop');if(p)p.parentNode.removeChild(p);}});
@@ -3544,8 +3558,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=docum
     if(!axis){
       if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){
         axis='x';
-        var rows=[].slice.call(document.querySelectorAll('.lmweek .lmrow[data-wx]')),key=pop.getAttribute('data-key'),i=-1;
-        rows.forEach(function(r,k){if(r.getAttribute('data-wx')===key)i=k;});
+        var rows=[].slice.call(document.querySelectorAll(V.view==='day'?'.dtbl tbody tr[data-d]:not(.dhide)':'.lmweek .lmrow[data-wx]')),key=pop.getAttribute('data-key'),i=-1;
+        rows.forEach(function(r,k){if(window._lmRowKey(r)===key)i=k;});
         rn=i<0?null:rows[i+1];rp=i<0?null:rows[i-1];
         W=pan.getBoundingClientRect().width;nbN=mkNb(rn);nbP=mkNb(rp);pop.style.overflow='hidden';
       }
@@ -6506,7 +6520,7 @@ chBoot();
       host.addEventListener('click',function(e){
         var r=e.target.closest('[data-ml]');if(!r)return;
         dayState.d=+r.dataset.ml;applyDay();applyList();
-        var n=document.getElementById('mdaynav');if(n&&n.scrollIntoView)n.scrollIntoView({behavior:'smooth',block:'start'});
+        var tr0=document.querySelector('.daytbl tr[data-d="'+dayState.d+'"]');if(tr0&&window._lmOpenDay&&window._lmOpenDay(tr0,0,null))return;var n=document.getElementById('mdaynav');if(n&&n.scrollIntoView)n.scrollIntoView({behavior:'smooth',block:'start'});
       });
     }
     var c;try{c=calcMonth(V.m);}catch(x){return;}
@@ -8399,4 +8413,4 @@ renderView();
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='dsearch')return;var q=t.value.trim().toLowerCase();document.querySelectorAll('.dtbl tbody tr[data-d]').forEach(function(r){var tx=(r.cells[0].textContent+' '+r.cells[1].textContent+' '+r.dataset.d).toLowerCase();r.classList.toggle('dhide',!!q&&tx.indexOf(q)<0);});});
 </script>
 
-<script>window.__BUILD='1796670020';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796671327';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
