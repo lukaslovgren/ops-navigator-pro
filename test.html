@@ -902,7 +902,7 @@ html[data-theme="dark"] .lm{--lc:#1b2a26;--lb:#2c3d38;--lt:#e8efec;--lm:#94a49e;
 .lmtr.t{background:var(--lsm)!important;box-shadow:inset 3px 0 0 var(--lg)}
 .lmday{display:flex;align-items:center;gap:10px}.lmdb{width:34px;height:34px;border-radius:50%;background:var(--lh);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex:none}.lmdb.t{background:#0f3a2f;color:#fff}
 .lmday b{font-size:13.5px}.lmday small{display:block;color:var(--lg);font-size:11px;font-weight:700}
-.lmsales b{font-size:14px}.lmsales small{display:block;font-size:12px;color:var(--lm)}.lmsales em{font-style:normal;font-weight:600}
+.lmsales b{font-size:14px}.lmsales small{display:block;font-size:12px;color:var(--lm)}.lmc2s{display:block;font-size:12px;color:var(--lm);font-weight:400;margin-top:2px}.lmsales em{font-style:normal;font-weight:600}
 .lmv{font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:5px}.lmv.no,.lmdash{color:var(--lm)}.lmv.pos{color:var(--lg)}.lmv.neg{color:var(--lr)}
 .lmgoal{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.lmgoal .lmsegs{width:64px}
 .lmnp{display:inline-block;background:var(--lh);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.lmnp.full{background:var(--lgb);color:var(--lg)}
@@ -3429,7 +3429,7 @@ function htmlDash(){
     var lmDash='<span class="lmdash">–</span>';
     var lmRows=W.map(function(w){var has=w.has,isT=w.isT,key=chIso(w.dt),o=w.oks;
       var c1=has?'<div class="lmsales"><b>'+nf(w.act)+' kr</b><small>'+(w.plan?'av '+nf(w.plan)+' kr'+(w.pct!=null?' (<em class="'+LMcl(o[1])+'">'+sg(w.pct,0)+'</em>)':''):'plan saknas')+'</small></div>':'<div>'+lmDash+'</div>';
-      var c2='<div data-l="Comp Sale">'+((has&&w.comp!=null)?'<span class="lmv '+LMcl(o[0])+'">'+sg(w.comp)+'</span>':lmDash)+'</div>';
+      var c2='<div data-l="Comp Sale">'+((has&&w.comp!=null)?'<span class="lmv '+LMcl(o[0])+'">'+sg(w.comp)+'</span>':lmDash)+((has&&w.py)?'<small class="lmc2s">förra året '+nf(w.py)+' kr</small>':(has?'<small class="lmc2s">saknar jämförelsetal</small>':''))+'</div>';
       var c3='<div data-l="Recensioner">'+(has?(w.ravg!=null?'<span class="lmv '+LMcl(o[2])+'">'+S1(IC.star,15)+w.ravg.toFixed(1).replace('.',',')+'</span>':'<span class="lmv no">'+S1(IC.star,15)+' –</span>'):lmDash)+'</div>';
       var c4='<div data-l="Timmar">'+(has&&(isT?w.hrs!=null:w.th!=null)?'<span class="lmv '+LMcl(o[3])+'">'+(isT?nf(w.hrs,(w.hrs%1)?1:0)+' h':hs(w.th))+'</span>':lmDash)+'</div>';
       var sg4=o.map(function(x,ix){return has?(x===true?true:(x===false&&(!isT||(ix===2&&w.ravg==null)))?false:null):null;});
@@ -8213,4 +8213,4 @@ renderView();
 })();
 </script>
 
-<script>window.__BUILD='1796664601';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796664752';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
