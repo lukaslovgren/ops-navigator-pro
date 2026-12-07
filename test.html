@@ -998,6 +998,38 @@ html:not([data-theme="dark"]) body:has(.d-hero) .xweek .xwxc{border-color:#e8e6d
 html:not([data-theme="dark"]) body:has(.d-hero) .xweek .xwl2>div+div{border-left-color:#e8e6df}
 html:not([data-theme="dark"]) body:has(.d-hero) .xwpop .xwpc{box-shadow:0 20px 60px rgba(0,0,0,.25)}
 @media(max-width:760px){html:not([data-theme="dark"]) body:has(.d-hero) .d-head h1{font-size:36px}.d-head h1 .d-range{font-size:14px;flex-basis:100%;margin-top:4px}html:not([data-theme="dark"]) body:has(.d-hero) .xlive{padding:16px 14px 14px}html:not([data-theme="dark"]) body:has(.d-hero) .d-month .d-kpis{grid-template-columns:1fr 1fr}}
+
+/* Dag för dag – Lovable-design */
+.dayv .dvh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:4px 0 18px;flex-wrap:wrap}
+.dayv .dvh h1{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin:0;color:var(--ink)}
+.dayv .dvh p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.dayv .dvs{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:42px;color:var(--muted);min-width:220px}
+.dayv .dvs input{border:0;background:transparent;outline:0;font:14px var(--f-body);color:var(--ink);width:100%}
+.dayv .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.dayv .cards .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 1px 2px rgba(15,35,45,.05),0 8px 24px -16px rgba(15,35,45,.18)}
+.dayv .cards .card .l{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dayv .cards .card .v{font-size:clamp(26px,2.6vw,34px);font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.dayv .cards .card .s{font-size:12.5px;color:var(--muted);margin-top:6px}
+.dayv .dvp{border-radius:18px;box-shadow:0 1px 2px rgba(15,35,45,.05),0 8px 24px -16px rgba(15,35,45,.18)}
+.dtbl th{font-size:10.5px}
+.dtbl td.d:first-child{padding-left:12px;min-width:104px}
+.dtbl td.d:first-child::before{content:attr(data-dn);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:var(--lh,#eef2f1);color:var(--ink);font:700 12.5px var(--f-body);margin-right:9px;vertical-align:middle}
+.dtbl tr.sat td.d:first-child::before,.dtbl tr.sun td.d:first-child::before{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.dtbl tr.today td.d:first-child::before{background:var(--accent);color:#fff}
+.dtbl tr.today td{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 35%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
+.dtbl tr.today td.d:first-child{box-shadow:inset 3px 0 0 var(--accent),inset 0 1px 0 color-mix(in srgb,var(--accent) 35%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--accent) 35%,transparent)}
+.dtbl td.d+td.d{color:var(--muted);font-weight:500}
+.dtbl td.pos::before,.dtbl td.neg::before,.dtbl td.over::before,.dtbl td.under::before{display:none}
+.dtbl td.pos,.dtbl td.under{background:none;color:var(--good-ink)}.dtbl td.neg,.dtbl td.over{background:none;color:var(--bad-ink)}
+.dtbl td.pos::after,.dtbl td.under::after{content:' ↗';font-size:11px}.dtbl td.neg::after,.dtbl td.over::after{content:' ↘';font-size:11px}
+.dtbl td.under::after{content:' ↘'}.dtbl td.over::after{content:' ↗'}
+.dtbl .rvb{border-radius:99px;padding:3px 11px;font-size:12px;font-weight:700;background:var(--lh,#eef2f1);color:var(--ink);border:0}
+.dtbl tr.tot td{background:color-mix(in srgb,var(--good-ink) 11%,var(--surface));border-top:2px solid color-mix(in srgb,var(--good-ink) 30%,transparent);font-weight:700}
+.dtbl tr.dhide{display:none}
+.dvleg{display:flex;gap:18px;flex-wrap:wrap;margin:2px 4px 12px;font-size:12.5px;color:var(--muted)}
+.dvleg span{display:inline-flex;align-items:center;gap:7px}.dvleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.dvleg .lp{background:var(--plan)}.dvleg .la{background:var(--actual)}.dvleg .lw{background:var(--sun)}.dvleg .lt{background:var(--accent)}
+@media(max-width:760px){.dayv .cards{grid-template-columns:1fr;gap:10px}.dayv .dvs{min-width:0;width:100%}.dayv .cards .card{padding:16px 18px}}
 </style>
 
 <div class="wrap">
@@ -2996,16 +3028,18 @@ function cards(a){return '<div class="cards">'+a.map(function(c){return '<div cl
 function htmlDay(){
   var n=nDays(V.m),rows='';
   for(var d=1;d<=n;d++){var k=dk(d);
-    rows+='<tr data-d="'+d+'"><td class="c l d" data-c="'+k+'.date"></td><td class="c l d" data-c="'+k+'.wd"></td>'
+    rows+='<tr data-d="'+d+'"><td class="c l d" data-dn="'+d+'" data-c="'+k+'.date"></td><td class="c l d" data-c="'+k+'.wd"></td>'
     +'<td class="in-plan">'+inp(k+'.plan')+'</td><td class="in-act">'+inp(k+'.act')+'</td>'
     +'<td class="c" data-c="'+k+'.diff"></td><td>'+inp(k+'.py')+'</td><td class="c" data-c="'+k+'.comp"></td><td class="c semc" data-sem="'+k+'" data-c="'+k+'.tgt" style="color:var(--accent);font-weight:600;cursor:pointer" title="Tryck för TJM Sem"></td>'
     +'<td class="in-act">'+inp(k+'.hrs')+'</td><td class="c" data-c="'+k+'.vs"></td><td class="c" data-c="'+k+'.lab"></td><td class="c"><button type="button" class="btn alt rvb" data-rv="'+k+'" data-c="'+k+'.rev" aria-label="Recensioner">+</button></td>'
     +'<td>'+inp(k+'.guests')+'</td><td>'+inp(k+'.cmt','t','t')+'</td></tr>';
   }
-  return cards([['Försäljning','c1'],['Timmar mot mål','c2'],['Comp sales','c5']])
-  +'<div class="panel"><div class="scroll"><table class="daytbl"><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="l">Kommentar</th></tr></thead><tbody>'+rows
+  return '<div class="dayv"><div class="dvh"><div><h1>Dag för dag</h1><p>Mål &amp; utfall per dag · '+MONTHS[V.m]+' '+YEAR+'</p></div><label class="dvs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dsearch" type="search" placeholder="Sök dag…" autocomplete="off"></label></div>'
+  +cards([['Försäljning','c1'],['Timmar mot mål','c2'],['Comp sales','c5']])
+  +'<div class="panel dvp"><div class="scroll"><table class="dtbl daytbl"><thead><tr><th class="l">Datum</th><th class="l">Dag</th><th>Plan (kr)</th><th>Faktiskt (kr)</th><th>Avvikelse</th><th>Föregående år (kr)</th><th>Comp sales</th><th>Mål timmar</th><th>Faktiska timmar</th><th>Vs mål</th><th>Labor %</th><th>Recensioner</th><th>Bokade gäster</th><th class="l">Kommentar</th></tr></thead><tbody>'+rows
   +'<tr class="tot"><td class="c l" colspan="2">Summa</td><td class="c" data-c="t.plan"></td><td class="c" data-c="t.act"></td><td class="c" data-c="t.diff"></td><td class="c" data-c="t.py"></td><td class="c" data-c="t.comp"></td><td class="c" data-c="t.tgt"></td><td class="c" data-c="t.hrs"></td><td class="c" data-c="t.vs"></td><td class="c" data-c="t.lab"></td><td class="c" data-c="t.rev"></td><td colspan="2" class="c l" data-c="t.note"></td></tr>'
   +'</tbody></table></div></div>'
+  +'<div class="dvleg"><span><i class="lp"></i>Plan</span><span><i class="la"></i>Faktiskt</span><span><i class="lw"></i>Helg</span><span><i class="lt"></i>Idag</span></div></div>'
   +'<p class="note">Mål timmar slås upp i måltimmarstabellen på faktisk försäljning, eller plan om faktiskt saknas, och är 0 för dagar utan försäljning. Skriv ett eget tal i rutan för att ändra målet för just den dagen. Rensa rutan för att gå tillbaka till tabellens värde. Comp sales = utfall jämfört med samma dag föregående år, på dagar där båda finns. Labor % = (timmar × timkostnad + fast kostnad per dag) ÷ försäljning. Vs mål: plus betyder fler timmar än målet. Värdena ändras i Inställningar.</p>';
 }
 
@@ -8362,6 +8396,7 @@ renderView();
   var _lw=0,_li=setInterval(function(){if(liveOK()){clearInterval(_li);liveInit();}else if(++_lw>40)clearInterval(_li);},500);
 })();
 })();
+document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='dsearch')return;var q=t.value.trim().toLowerCase();document.querySelectorAll('.dtbl tbody tr[data-d]').forEach(function(r){var tx=(r.cells[0].textContent+' '+r.cells[1].textContent+' '+r.dataset.d).toLowerCase();r.classList.toggle('dhide',!!q&&tx.indexOf(q)<0);});});
 </script>
 
-<script>window.__BUILD='1796669069';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796670020';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
