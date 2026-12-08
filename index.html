@@ -4131,10 +4131,11 @@ function sendDirect(){
   if(!revDone(V.mailDate)){msg.textContent='Lägg in recensioner för dagen (eller tryck Inga recensioner) under Dag för dag först.';revWarn();return;}
   if(!to.length){msg.textContent='Lägg till minst en mottagare först.';var mi=$('#mto');if(mi)mi.focus();return;}
   if(!window.confirm('Skicka stängningsmejlet till '+to.join(', ')+'?'))return;
-  var html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+MPCSS+'</head><bo'+'dy style="margin:0;padding:0;background:#ffffff">'+mailHtml(V.mailDate)+'</bo'+'dy></html>';
+  var nowD=new Date(),stamp=('0'+nowD.getHours()).slice(-2)+':'+('0'+nowD.getMinutes()).slice(-2),subj=t.subject+' · '+stamp;
+  var html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+MPCSS+'</head><bo'+'dy style="margin:0;padding:0;background:#ffffff"><div style="font:11px Helvetica,Arial,sans-serif;color:#8a979e;padding:0 0 6px 2px">Skickat '+nowD.toLocaleDateString('sv-SE')+' '+stamp+'</div>'+mailHtml(V.mailDate)+'</bo'+'dy></html>';
   msg.textContent='Skickar…';if(btn)btn.disabled=true;
   var okL=[],badL=[],cfg=false;
-  var one=function(a){return liveCall({kind:'sendmail',unit:UNIT,to:[a],subject:t.subject,html:html,text:t.body}).then(function(r){if(r&&r.ok)okL.push(a);else{if(r&&r.error==='no_mail_config')cfg=true;badL.push(a);}},function(){badL.push(a);});};
+  var one=function(a){return liveCall({kind:'sendmail',unit:UNIT,to:[a],subject:subj,html:html,text:'Skickat '+nowD.toLocaleDateString('sv-SE')+' '+stamp+'\n\n'+t.body}).then(function(r){if(r&&r.ok)okL.push(a);else{if(r&&r.error==='no_mail_config')cfg=true;badL.push(a);}},function(){badL.push(a);});};
   to.reduce(function(p,a){return p.then(function(){return one(a);});},Promise.resolve()).then(function(){
     if(btn)btn.disabled=false;
     if(cfg){msg.textContent='Mejltjänsten är inte inställd än (saknar nyckel). Använd Öppna i mejlprogram i stället.';return;}
@@ -8635,4 +8636,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',close,{passive:true});window.addEventListener('resize',close);})();
 </script>
 
-<script>window.__BUILD='1796680338';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796705012';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
