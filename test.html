@@ -2296,7 +2296,7 @@ function fnxBar(){
     return '<div class="tfnote" style="margin:0 0 10px">Fortnox: kontrollerar kopplingen…</div>';}
   if(st.connected){
     var until=st.refreshValidUntil?String(st.refreshValidUntil).slice(0,10):'';
-    return '<div style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="flag ok">Fortnox kopplat</span><span class="tfnote">Nya leverantörsfakturor hämtas automatiskt och läggs nedan för granskning. Inget bokas utan att du trycker Boka leverans.</span><button class="btn alt" data-iv="fnx"'+dis+'>'+(FNX.busy[u]?'Hämtar…':'Hämta från Fortnox nu')+'</button></div>';
+    return '<div style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="flag ok">Fortnox kopplat</span><span class="tfnote">Nya fakturor från råvaruleverantörerna denna månad hämtas automatiskt och läggs nedan för granskning. Inget bokas utan att du trycker Boka leverans.</span><button class="btn alt" data-iv="fnx"'+dis+'>'+(FNX.busy[u]?'Hämtar…':'Hämta från Fortnox nu')+'</button></div>';
   }
   return '<div style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="flag warn">Fortnox ej kopplat för '+esc(fnxUnitName(u))+'</span><button class="btn alt" data-iv="fnxc"'+dis+'>Koppla Fortnox</button><span class="tfnote">Logga in i Fortnox som systemadministratör för rätt bolag och godkänn.</span></div>';
 }
@@ -2329,7 +2329,7 @@ async function fnxSync(force){
     FNX.busy[u]=true;FNX.last[u]=Date.now();if(V.view==='food'&&force)renderView();
     var review=[],errs=[],skipped=0,other=0,seen=S.fnxSeen||{};
     try{
-      var from=new Date(Date.now()-45*864e5).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
+      var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'}),from=today.slice(0,8)+'01';
       var res=await liveCall({kind:'fortnox',unit:u,path:'supplierinvoices',query:{fromdate:from,limit:100}});
       if(res&&res.ok===false&&res.status)throw new Error('Fortnox svarade '+res.status);
       var list=(res&&res.data&&res.data.SupplierInvoices)||[];
@@ -2337,6 +2337,8 @@ async function fnxSync(force){
         if(u!==UNIT)break;
         var inv=list[i],gn=String(inv.GivenNumber),lbl=(inv.SupplierName||'Faktura')+' '+(inv.InvoiceNumber||gn);
         if(seen[gn]||inv.Cancelled)continue;
+        if(String(inv.InvoiceDate||'').slice(0,7)!==from.slice(0,7))continue;
+        if(!INVSUP.some(function(s){return s[1].test(String(inv.SupplierName||''));})){other++;continue;}
         if(fnxBooked(inv.InvoiceNumber)){fnxMarkDone({fnx:gn},'redan');skipped++;continue;}
         if((TV.irev||[]).some(function(q){return q.fnx===gn&&q.fnxUnit===u;}))continue;
         try{
@@ -2361,7 +2363,7 @@ async function fnxSync(force){
     var parts=[];
     if(review.length)parts.push('Från Fortnox: <b>'+review.length+'</b> ny'+(review.length>1?'a':'')+' faktur'+(review.length>1?'or':'a')+' att granska ('+review.map(esc).join(', ')+'). Kontrollera och tryck <b>Boka leverans</b>.');
     else if(force&&!errs.length)parts.push('Fortnox: inga nya leverantörsfakturor.');
-    if(other)parts.push('<span class="tfnote">'+other+' faktur'+(other>1?'or':'a')+' från leverantörer som inte är livsmedel (t.ex. kyla, papper, tjänster) hoppades över.</span>');
+    if(other)parts.push('<span class="tfnote">'+other+' faktur'+(other>1?'or':'a')+' från andra leverantörer än råvaruleverantörerna hoppades över.</span>');
     if(skipped)parts.push('<span class="tfnote">'+skipped+' faktur'+(skipped>1?'or':'a')+' från Fortnox var redan inlästa och hoppades över.</span>');
     if(errs.length)parts.push('<span style="color:var(--bad-ink)">Fortnox: '+errs.map(esc).join('; ')+'</span>');
     if(parts.length&&u===UNIT){TV.imsg=parts.join('<br>');}
@@ -8760,4 +8762,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796714347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796715347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
