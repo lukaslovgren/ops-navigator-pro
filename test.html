@@ -1908,7 +1908,7 @@ function invParse(text){
   var ex=(P.key==='sorunda'||P.key==='johan'||P.key==='galatea')?invExtra(P,lines,all,flag):false;
   var cur=null,last=null,pendM=[],
    reM=/^(\d{5,7}) (.+?) (?:(?:LPW )?ANBUD )?([-−]?\d+(?:,\d+)?-?) (FRP|ST|KG\/D|KG|PKT|FL|L)(?: [A-Z])? ([-−]?\d[\d ]*,\d{1,2}-?) ([-−]?\d[\d ]*,\d{2}-?)$/,
-   reS=/^(.*?) ([A-ZÅÄÖ]{2,5}) (\d{6}) (?:(\([^)]*\)|\S+(?: \S+){0,2}) )?([-−]?\d+(?:,\d{1,3})?-?) ([-−]?\d[\d ]*,\d{2}-?) (?:[A-Z] )?([-−]?\d[\d ]*,\d{2}-?)$/;
+   reS=/^(.*?) ([A-ZÅÄÖ]{2,5}) (\d{6}) (?:(\([^)]*\)|\S+(?: \S+){0,2}) )?([-−]?\d+(?:,\d{1,3})?-?) ([-−]?\d[\d ]*,\d{2}-?) (?:[A-Z] ){0,2}([-−]?\d[\d ]*,\d{2}-?)$/;
   function flag(x){x.x=(invIsNonFood(x.n)||invIsPant(x.n))?1:0;x.nf=x.x;return x;}
   lines.forEach(function(l){
     if(ex)return;
@@ -1917,6 +1917,8 @@ function invParse(text){
     var fs=l.match(/^(\d{2})-(\d{2})-(\d{2}) S:a Följesedel (\d+)\s*:\s*([-−]?\d[\d ]*,\d{2}-?)/i);
     if(fs){var g={date:invIsoDate(fs[1],fs[2],fs[3]),items:pendM,sub:invNum(fs[5])};P.groups.push(g);pendM=[];last=null;return;}
     if(/^(D=Snittpris|Svanen|ers |Ursprungsland|Säkerhetsdatablad)/i.test(l))return;
+    var fr=P.key==='menigo'&&l.match(/^(Frakt|Fraktavgift|Leveransavgift|Småorderavgift|Expeditionsavgift)[\s.]*?([-−]?\d[\d ]*,\d{2}-?)$/i);
+    if(fr){var fa=invNum(fr[2]);if(fa!=null&&Math.abs(fa)>0.004){var tg=cur||P.groups[P.groups.length-1];if(!tg){tg={date:P.fdate,items:[],undated:1};P.groups.push(tg);}tg.items.push({art:'',n:fr[1].charAt(0).toUpperCase()+fr[1].slice(1).toLowerCase(),q:1,u:'st',price:fa,amt:fa,pack:'',brand:'',x:1,nf:1});}return;}
     var it=l.match(reM);
     if(it){last=flag({art:it[1],n:it[2].replace(/\s+(LPW|ANBUD)$/,'').trim(),q:invNum(it[3]),u:it[4]==='KG/D'?'kg':it[4].toLowerCase(),price:invNum(it[5]),amt:invNum(it[6]),pack:'',brand:''});
       if(!cur){cur={date:P.fdate,items:[],undated:1};P.groups.push(cur);}cur.items.push(last);return;}
@@ -8777,4 +8779,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796717347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796718347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
