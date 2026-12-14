@@ -2313,7 +2313,8 @@ function fnxConnect(){
 async function fnxParseFile(f){
   var pages=await pdfPages(f),P=invParse(pages.map(function(p){return p.text;}).join('\n'));
   P.file=f.name;
-  if(!P.groups.length||!P.key)return null;
+  if(!P.key)return {unknown:1};
+  if(!P.groups.length)return null;
   invLearnApply(P);P.slot=invSlot(P)||'';
   return P;
 }
@@ -2326,7 +2327,7 @@ async function fnxSync(force){
     var st=await fnxStatus(force);
     if(u!==UNIT||!st||!st.connected){if(force){TV.imsg='Fortnox är inte kopplat för '+esc(fnxUnitName(u))+'.';if(V.view==='food')renderView();}return;}
     FNX.busy[u]=true;FNX.last[u]=Date.now();if(V.view==='food'&&force)renderView();
-    var review=[],errs=[],skipped=0,seen=S.fnxSeen||{};
+    var review=[],errs=[],skipped=0,other=0,seen=S.fnxSeen||{};
     try{
       var from=new Date(Date.now()-45*864e5).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
       var res=await liveCall({kind:'fortnox',unit:u,path:'supplierinvoices',query:{fromdate:from,limit:100}});
@@ -2346,7 +2347,9 @@ async function fnxSync(force){
           if(!ar||!ar.base64){errs.push(lbl+': PDF kunde inte hämtas');continue;}
           var f=fnxB64File(ar.base64,lbl+'.pdf',ar.contentType),P=await fnxParseFile(f);
           if(u!==UNIT)break;
-          if(!P){errs.push(lbl+': känns inte igen, läs in den manuellt');continue;}
+          if(P&&P.unknown){fnxMarkDone({fnx:gn},'annan');other++;continue;}
+          if(!P){errs.push(lbl+': kunde inte läsa raderna, läs in den manuellt');continue;}
+          if(P.total==null){try{var one=await liveCall({kind:'fortnox',unit:u,path:'supplierinvoices/'+gn});var si=one&&one.data&&one.data.SupplierInvoice;if(si&&isFinite(+si.Total)&&isFinite(+si.VAT)){P.total=Math.round((+si.Total-(+si.VAT)-(+si.RoundOffValue||0))*100)/100;if(P.credit)P.total=-Math.abs(P.total);P.warn.push('Fakturans summa exkl. moms ('+nf(P.total,2)+' kr) hämtades från Fortnox.');}}catch(e){}}
           if(fnxAllBooked(P)||fnxBooked(P.no)){fnxMarkDone({fnx:gn},'redan');skipped++;continue;}
           P.fnx=gn;P.fnxUnit=u;P.file='Fortnox: '+f.name;
           TV.irev=TV.irev||[];TV.irev.push(P);review.push(P.name+' '+(P.no||''));
@@ -2358,6 +2361,7 @@ async function fnxSync(force){
     var parts=[];
     if(review.length)parts.push('Från Fortnox: <b>'+review.length+'</b> ny'+(review.length>1?'a':'')+' faktur'+(review.length>1?'or':'a')+' att granska ('+review.map(esc).join(', ')+'). Kontrollera och tryck <b>Boka leverans</b>.');
     else if(force&&!errs.length)parts.push('Fortnox: inga nya leverantörsfakturor.');
+    if(other)parts.push('<span class="tfnote">'+other+' faktur'+(other>1?'or':'a')+' från leverantörer som inte är livsmedel (t.ex. kyla, papper, tjänster) hoppades över.</span>');
     if(skipped)parts.push('<span class="tfnote">'+skipped+' faktur'+(skipped>1?'or':'a')+' från Fortnox var redan inlästa och hoppades över.</span>');
     if(errs.length)parts.push('<span style="color:var(--bad-ink)">Fortnox: '+errs.map(esc).join('; ')+'</span>');
     if(parts.length&&u===UNIT){TV.imsg=parts.join('<br>');}
@@ -8756,4 +8760,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796713347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796714347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
