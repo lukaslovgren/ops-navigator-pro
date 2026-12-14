@@ -2277,8 +2277,97 @@ function invDone(P,slot,after){
   if(P.warn.length)msg+=' <b>Obs:</b> '+P.warn.map(esc).join(' ');
   return msg;
 }
+// ---------- Fortnox: leverantörsfakturor hämtas automatiskt till granskningen (godkänns manuellt) ----------
+var FNX={busy:{},last:{},st:{},stAt:{}};
+function fnxB64File(b64,name,type){
+  var bin=atob(b64),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+  return new File([u],name,{type:type||'application/pdf'});
+}
+function fnxStatus(force){
+  var u=UNIT;
+  if(!liveOK())return Promise.resolve(null);
+  if(!force&&FNX.st[u]&&Date.now()-(FNX.stAt[u]||0)<10*60000)return Promise.resolve(FNX.st[u]);
+  return liveCall({kind:'fortnox_status',unit:u}).then(function(r){FNX.st[u]=r||{connected:false};FNX.stAt[u]=Date.now();return FNX.st[u];})
+    .catch(function(e){FNX.st[u]={connected:false,err:(e&&e.message)||'fel'};FNX.stAt[u]=Date.now();return FNX.st[u];});
+}
+function fnxBar(){
+  var u=UNIT,st=FNX.st[u],dis=canWrite?'':' disabled';
+  if(!st){if(!FNX.stReq){FNX.stReq=1;fnxStatus().then(function(s){FNX.stReq=0;if(V.view==='food')renderView();if(s&&s.connected)fnxSync(false);});}
+    return '<div class="tfnote" style="margin:0 0 10px">Fortnox: kontrollerar kopplingen…</div>';}
+  if(st.connected){
+    var until=st.refreshValidUntil?String(st.refreshValidUntil).slice(0,10):'';
+    return '<div style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="flag ok">Fortnox kopplat</span><span class="tfnote">Nya leverantörsfakturor hämtas automatiskt och läggs nedan för granskning. Inget bokas utan att du trycker Boka leverans.</span><button class="btn alt" data-iv="fnx"'+dis+'>'+(FNX.busy[u]?'Hämtar…':'Hämta från Fortnox nu')+'</button></div>';
+  }
+  return '<div style="margin:0 0 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="flag warn">Fortnox ej kopplat för '+esc(fnxUnitName(u))+'</span><button class="btn alt" data-iv="fnxc"'+dis+'>Koppla Fortnox</button><span class="tfnote">Logga in i Fortnox som systemadministratör för rätt bolag och godkänn.</span></div>';
+}
+function fnxUnitName(u){return u===2?'Malmö (V Skomakargatan AB)':'Stockholm (1889 no1 AB)';}
+function fnxConnect(){
+  var w=window.open('about:blank','_blank');
+  liveCall({kind:'fortnox_start',unit:UNIT}).then(function(r){
+    if(!r||!r.url)throw new Error(r&&r.error||'ingen länk');
+    if(w)w.location.href=r.url;else location.href=r.url;
+    TV.imsg='Fortnox öppnades i ett nytt fönster. Godkänn där, stäng fönstret och tryck sedan <b>Hämta från Fortnox nu</b>.';
+    FNX.st[UNIT]=null;FNX.stAt[UNIT]=0;renderView();
+  }).catch(function(e){if(w)w.close();TV.imsg='<span style="color:var(--bad-ink)">Kunde inte starta Fortnox-kopplingen: '+esc(e&&e.message||'fel')+'</span>';renderView();});
+}
+async function fnxParseFile(f){
+  var pages=await pdfPages(f),P=invParse(pages.map(function(p){return p.text;}).join('\n'));
+  P.file=f.name;
+  if(!P.groups.length||!P.key)return null;
+  invLearnApply(P);P.slot=invSlot(P)||'';
+  return P;
+}
+async function fnxSync(force){
+  try{
+    if(!liveOK()||!canWrite)return;
+    var u=UNIT;
+    if(FNX.busy[u])return;
+    if(!force&&Date.now()-(FNX.last[u]||0)<30*60000)return;
+    var st=await fnxStatus(force);
+    if(u!==UNIT||!st||!st.connected){if(force){TV.imsg='Fortnox är inte kopplat för '+esc(fnxUnitName(u))+'.';if(V.view==='food')renderView();}return;}
+    FNX.busy[u]=true;FNX.last[u]=Date.now();if(V.view==='food'&&force)renderView();
+    var review=[],errs=[],seen=S.fnxSeen||{};
+    try{
+      var from=new Date(Date.now()-45*864e5).toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
+      var res=await liveCall({kind:'fortnox',unit:u,path:'supplierinvoices',query:{fromdate:from,limit:100}});
+      if(res&&res.ok===false&&res.status)throw new Error('Fortnox svarade '+res.status);
+      var list=(res&&res.data&&res.data.SupplierInvoices)||[];
+      for(var i=0;i<list.length;i++){
+        if(u!==UNIT)break;
+        var inv=list[i],gn=String(inv.GivenNumber),lbl=(inv.SupplierName||'Faktura')+' '+(inv.InvoiceNumber||gn);
+        if(seen[gn]||inv.Cancelled)continue;
+        if((TV.irev||[]).some(function(q){return q.fnx===gn&&q.fnxUnit===u;}))continue;
+        try{
+          var fc=await liveCall({kind:'fortnox',unit:u,path:'supplierinvoicefileconnections',query:{supplierinvoicenumber:gn}});
+          var conns=((fc&&fc.data&&fc.data.SupplierInvoiceFileConnections)||[]).filter(function(c){return String(c.SupplierInvoiceNumber||gn)===gn;});
+          if(!conns.length){errs.push(lbl+': ingen PDF i Fortnox');continue;}
+          var ar=await liveCall({kind:'fortnox',unit:u,path:'archive/'+conns[0].FileId});
+          if(!ar||!ar.base64){errs.push(lbl+': PDF kunde inte hämtas');continue;}
+          var f=fnxB64File(ar.base64,lbl+'.pdf',ar.contentType),P=await fnxParseFile(f);
+          if(u!==UNIT)break;
+          if(!P){errs.push(lbl+': känns inte igen, läs in den manuellt');continue;}
+          P.fnx=gn;P.fnxUnit=u;P.file='Fortnox: '+f.name;
+          TV.irev=TV.irev||[];TV.irev.push(P);review.push(P.name+' '+(P.no||''));
+        }catch(e){errs.push(lbl+': '+((e&&e.message)||'fel'));}
+        await new Promise(function(r){setTimeout(r,400);});
+      }
+    }catch(e){errs.push((e&&e.message)||'Fortnox svarade inte');}
+    FNX.busy[u]=false;
+    var parts=[];
+    if(review.length)parts.push('Från Fortnox: <b>'+review.length+'</b> ny'+(review.length>1?'a':'')+' faktur'+(review.length>1?'or':'a')+' att granska ('+review.map(esc).join(', ')+'). Kontrollera och tryck <b>Boka leverans</b>.');
+    else if(force&&!errs.length)parts.push('Fortnox: inga nya leverantörsfakturor.');
+    if(errs.length)parts.push('<span style="color:var(--bad-ink)">Fortnox: '+errs.map(esc).join('; ')+'</span>');
+    if(parts.length&&u===UNIT){TV.imsg=parts.join('<br>');}
+    if(V.view==='food'&&u===UNIT)renderView();
+  }catch(e){try{FNX.busy[UNIT]=false;}catch(x){}console.error(e);}
+}
+function fnxMarkDone(P,how){
+  if(!P||!P.fnx)return;S.fnxSeen=S.fnxSeen||{};
+  var v=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'})+':'+how;
+  S.fnxSeen[P.fnx]=v;writeDoc('settings/main','settings',patchOf('fnxSeen.'+P.fnx,v),function(){return clone(S);});
+}
 function invPanel(){
-  var pend=TV.ipend,h='<div class="panel"><h2>Läs in leverantörsfaktura</h2><div class="body"><div id="invdrop" style="border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)">Dra och släpp en leverantörsfaktura (PDF) här, eller <button class="btn alt" data-iv="pick"'+(canWrite?'':' disabled')+'>välj fil</button><input id="invfile" type="file" accept="application/pdf,.pdf" multiple style="display:none"><div class="tfnote" style="margin-top:6px">Fakturan läggs på leveransdagen och leverantörens rad (belopp exkl. moms, pant ingår men städ och förbrukning räknas inte) och räknas med i foodcost.</div></div>';
+  var pend=TV.ipend,h='<div class="panel"><h2>Läs in leverantörsfaktura</h2><div class="body">'+fnxBar()+'<div id="invdrop" style="border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted)">Dra och släpp en leverantörsfaktura (PDF) här, eller <button class="btn alt" data-iv="pick"'+(canWrite?'':' disabled')+'>välj fil</button><input id="invfile" type="file" accept="application/pdf,.pdf" multiple style="display:none"><div class="tfnote" style="margin-top:6px">Fakturan läggs på leveransdagen och leverantörens rad (belopp exkl. moms, pant ingår men städ och förbrukning räknas inte) och räknas med i foodcost.</div></div>';
   if(TV.imsg)h+='<p style="margin:10px 0 0">'+TV.imsg+'</p>';
   if(pend){
     h+='<div style="margin-top:10px"><b>'+esc(pend.name)+'</b> är inte en av dina leverantörer. Vilken rad ska fakturan läggas på? <select id="invslot">'+SUP.map(function(s){return '<option value="'+s+'">'+esc(invSupName(s))+'</option>';}).join('')+'</select> <button class="btn" data-iv="slot">Lägg in</button> <button class="btn alt" data-iv="cancel">Avbryt</button><div class="tfnote">Valet sparas, så nästa faktura från '+esc(pend.name)+' hamnar på samma rad.</div></div>';
@@ -2342,16 +2431,18 @@ document.addEventListener('click',function(e){
   var r=e.target.closest&&e.target.closest('[data-ir]');
   if(r&&r.tagName==='BUTTON'&&V.view==='food'&&TV.irev){
     var t=r.dataset.ir,pi=+r.dataset.p,P=TV.irev[pi];if(!P)return;
-    if(t==='cancel'){TV.irev.splice(pi,1);renderView();return;}
+    if(t==='cancel'){fnxMarkDone(P,'avbruten');TV.irev.splice(pi,1);renderView();return;}
     var g=P.groups[+r.dataset.g];
     if(t==='del'&&g){var d=g.items.splice(+r.dataset.i,1)[0];if(d&&d.o)g.dels.push(d);renderView();return;}
     if(t==='add'&&g){g.items.push({art:'',n:'',q:1,u:'ST',price:0,amt:0,pack:'',brand:'',x:0});renderView();return;}
     if(t==='book'){
+      if(P.fnxUnit&&P.fnxUnit!==UNIT){TV.imsg='Den här fakturan hämtades för '+esc(fnxUnitName(P.fnxUnit))+'. Byt enhet innan du bokar.';renderView();return;}
       if(!P.slot){TV.imsg='<b>Välj leverantörsrad</b> för '+esc(P.name)+' innan du bokar.';renderView();return;}
       S.supAlias=S.supAlias||{};if(S.supAlias[P.key]!==P.slot){S.supAlias[P.key]=P.slot;writeDoc('settings/main','settings',patchOf('supAlias.'+P.key,P.slot),function(){return clone(S);});}
       P.groups.forEach(function(g2){g2.items=g2.items.filter(function(x){return String(x.n||'').trim()||x.amt;});});
-      var nl=invLearnSave(P),msg=invDone(P,P.slot,function(m2){if(nl)m2+=' '+nl+' rättning'+(nl>1?'ar':'')+' sparad'+(nl>1?'e':'')+' för kommande fakturor.';var ix=TV.irev.indexOf(P);if(ix>=0)TV.irev.splice(ix,1);TV.imsg=m2;renderView();});
+      var nl=invLearnSave(P),msg=invDone(P,P.slot,function(m2){fnxMarkDone(P,'bokad');if(nl)m2+=' '+nl+' rättning'+(nl>1?'ar':'')+' sparad'+(nl>1?'e':'')+' för kommande fakturor.';var ix=TV.irev.indexOf(P);if(ix>=0)TV.irev.splice(ix,1);TV.imsg=m2;renderView();});
       if(msg==null)return;
+      fnxMarkDone(P,'bokad');
       if(nl)msg+=' '+nl+' rättning'+(nl>1?'ar':'')+' sparad'+(nl>1?'e':'')+' för kommande fakturor.';
       TV.irev.splice(pi,1);TV.imsg=msg;renderView();return;
     }
@@ -2360,6 +2451,8 @@ document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-iv]');if(!b||V.view!=='food')return;
   var a=b.dataset.iv;
   if(a==='pick'){var f=document.getElementById('invfile');if(f)f.click();return;}
+  if(a==='fnx'){fnxSync(true);return;}
+  if(a==='fnxc'){fnxConnect();return;}
   if(a==='tog'){TV.invopen=TV.invopen||{};TV.invopen[b.dataset.key]=!TV.invopen[b.dataset.key];renderView();return;}
   if(a==='cancel'){TV.ipend=null;renderView();return;}
   if(a==='slot'){var P=TV.ipend,sl=document.getElementById('invslot');if(!P||!sl)return;
@@ -8084,6 +8177,7 @@ function liveSync(force){
       LIVE.open[u]=nw;if(pv.n!==nw.n||pv.sum!==nw.sum)changed++;
     }).catch(function(){});
   });
+  chain=chain.then(function(){if(u===UNIT)fnxSync(false);});
   chain=chain.then(function(){
     if(u!==UNIT)return;
     LIVE.rv=LIVE.rv||{};var rk='rv'+u;if(!force&&LIVE.rv[rk]&&Date.now()-LIVE.rv[rk]<50000)return;
@@ -8652,4 +8746,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796711347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796712347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
