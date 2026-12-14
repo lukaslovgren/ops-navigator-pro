@@ -1926,6 +1926,12 @@ function invParse(text){
     var it=l.match(reM);
     if(it){last=flag({art:it[1],n:it[2].replace(/\s+(LPW|ANBUD)$/,'').trim(),q:invNum(it[3]),u:it[4]==='KG/D'?'kg':it[4].toLowerCase(),price:invNum(it[5]),amt:invNum(it[6]),pack:'',brand:''});
       if(!cur){cur={date:P.fdate,items:[],undated:1};P.groups.push(cur);}cur.items.push(last);return;}
+    if(P.key==='martin'){
+      var av=l.match(/^(.+?) (?:ST|KG|FRP|PKT) ([A-Z][A-Z0-9]{3,11}) ([-−]?\d+) ([-−]?\d[\d ]*,\d{2}-?) ([-−]?\d[\d ]*,\d{2}-?)$/);
+      if(av){last={art:av[2],n:av[1].trim(),q:invNum(av[3]),u:'st',price:invNum(av[4]),amt:invNum(av[5]),pack:'',brand:'',x:1,nf:1};pendM.push(last);return;}
+      var lv=l.match(/^Miljörabatt\/Lev\.?\s?avgift\s+([-−]?\d[\d ]*,\d{2}-?)$/i);
+      if(lv){if(!P._lav){P._lav=1;var la=invNum(lv[1]);if(la!=null&&Math.abs(la)>0.004){var tg2=P.groups[P.groups.length-1];if(!tg2){tg2={date:P.fdate,items:[],undated:1};P.groups.push(tg2);}tg2.items.push({art:'',n:'Miljörabatt/Lev.avgift',q:1,u:'st',price:la,amt:la,pack:'',brand:'',x:1,nf:1});}}return;}
+    }
     var is=l.match(reS);
     if(is&&P.key!=='menigo'){last=flag({art:is[3],n:is[1].trim(),q:invNum(is[5]),u:is[2].toLowerCase(),price:invNum(is[6]),amt:invNum(is[7]),pack:'',brand:''});pendM.push(last);return;}
     if(last&&!last.pack){var pk=l.match(/^(.*?)\s*(\d+x(?:ca ?)?[\d,]+(?:x(?:ca ?)?[\d,]+)?\s?(?:kg|g|l|ml|cl|dl|st))\s+([A-Z]{2})$/i);if(pk){last.brand=pk[1].replace(/^\.$/,'').trim();last.pack=pk[2];return;}}
@@ -2074,7 +2080,7 @@ function invLearnSave(P){
 }
 function invCheck(P){
   var n=0,all=0,xs=0,fl=0;
-  P.groups.forEach(function(g){g.items.forEach(function(x){n++;all+=x.amt||0;if(x.x)xs+=x.amt||0;});if(g.sumOnly!=null&&!g.items.length)fl++;});
+  P.groups.forEach(function(g){g.items.forEach(function(x){n++;all+=x.amt||0;if(x.x)xs+=x.amt||0;});(g.dels||[]).forEach(function(x){all+=x.amt||0;xs+=x.amt||0;});if(g.sumOnly!=null&&!g.items.length)fl++;});
   all=Math.round(all*100)/100;xs=Math.round(xs*100)/100;
   var ok=P.total!=null&&Math.abs(all-P.total)<=0.5&&!fl&&n>0,sum=Math.round((all-xs)*100)/100;
   return {n:n,sum:sum,ok:ok,sumOnly:fl,xs:xs,total:(ok&&P.total!=null)?Math.round((P.total-xs)*100)/100:P.total};
@@ -8802,4 +8808,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796720347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796721347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
