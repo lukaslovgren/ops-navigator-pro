@@ -2015,6 +2015,19 @@ function invEditLine(id,key,i,pack,q){
   renderView();
 }
 function invLK(x){var b=x.art?'a'+x.art:'n'+tfNorm(x.o&&x.o.n!=null?x.o.n:x.n);return b.replace(/[.\s\/#$\[\]]+/g,'_');}
+function invNumSig(t){return (String(t).match(/\d+/g)||[]).join('|');}
+function invFuzzyKey(L,x){
+  if(!L||x.art)return null;
+  var me=invLK({n:x.n}).slice(1).replace(/_/g,' '),sig=invNumSig(me),best=null,bs=0,sec=0;
+  Object.keys(L).forEach(function(k){
+    var l=L[k];if(k.charAt(0)!=='n'||!l||l.d)return;
+    var kn=k.slice(1).replace(/_/g,' ');if(invNumSig(kn)!==sig)return;
+    var a=syToks(me),b=syToks(kn);if(!a.length||!b.length||Math.abs(a.length-b.length)>2)return;
+    var sc=(syScore(me,kn)+syScore(kn,me))/2;
+    if(sc>bs){sec=bs;bs=sc;best=k;}else if(sc>sec)sec=sc;
+  });
+  return best&&bs>=0.85&&bs-sec>=0.05?best:null;
+}
 function invSnap(x){return {n:x.n||'',u:x.u||'',pack:x.pack||'',brand:x.brand||'',x:x.x?1:0,ing:(x.ingm&&x.ing)?x.ing:''};}
 function invIngLabels(){var c={},o={};TF.lib.ing.forEach(function(x){var k=tfNorm(x.n);c[k]=(c[k]||0)+1;});
   TF.lib.ing.forEach(function(x){o[x.id]=x.n;});return o;}
@@ -2026,7 +2039,7 @@ function invLearnApply(P){
     g.dels=[];
     if(!L)return;
     g.items=g.items.filter(function(x){
-      var l=L[invLK(x)];if(!l)return true;
+      var l=L[invLK(x)];if(!l){var fk=invFuzzyKey(L,x);if(fk){l=L[fk];x.lf=fk.slice(1).replace(/_/g,' ');}}if(!l)return true;
       if(l.d&&!invIsPant(x.n)){g.dels.push(x);return false;}
       if(l.d){x.x=1;x.nf=1;x.l=1;return true;}
       if(l.n!=null)x.n=l.n;if(l.u!=null)x.u=l.u;if(l.pack!=null)x.pack=l.pack;if(l.brand!=null)x.brand=l.brand;if(l.x!=null)x.x=l.x?1:0;
@@ -2092,11 +2105,11 @@ function invRevHtml(P,pi){
     if(!g.items.length){h+='<div class="tfnote">Inga produktrader kunde läsas, bara summan ('+nf(g.sumOnly,2)+' kr) bokas.</div>';return;}
     var inp=function(f,x,ii,w,num){return '<input'+(f==='pack'?' readonly title="Klicka för att ändra förpackning och antal"':'')+' data-ir="f" data-f="'+f+'" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'" value="'+esc(num?(x[f]==null?'':x[f]):(x[f]||''))+'" style="width:'+w+'px'+(num?';text-align:right':'')+'"'+dis+'>';};
     h+='<div class="scroll"><table class="tf" style="margin-top:4px"><thead><tr><th>Räknas</th><th class="l">Art.nr</th><th class="l">Produkt</th><th class="l">Råvara</th><th class="l">Förp.</th><th>Antal</th><th>Enh.</th><th title="Omräknat till basråvarans enhet">Mängd (basenhet)</th><th>Pris</th><th>Belopp</th><th></th></tr></thead><tbody>'+
-    g.items.map(function(x,ii){return '<tr'+(x.x?' style="opacity:.6"':'')+'><td><input type="checkbox" data-ir="x" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'"'+(x.x?'':' checked')+dis+'></td><td>'+inp('art',x,ii,80)+'</td><td>'+inp('n',x,ii,210)+(x.l?' <span class="flag mute" title="Rättad enligt tidigare korrigering">lärd</span>':'')+'</td><td>'+(x.x?'<span class="tfnote">–</span>':'<select data-lazy="ing" data-ir="ing" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'" style="width:210px'+(x.ing?'':';border-color:var(--bad,#c62828)')+'"'+dis+'><option value="'+esc(x.ing||'')+'">'+esc(x.ing&&LB[x.ing]||'Välj råvara…')+'</option></select>')+'</td><td>'+inp('pack',x,ii,80)+'</td><td>'+inp('q',x,ii,60,1)+'</td><td>'+inp('u',x,ii,44)+'</td><td class="n" style="white-space:nowrap">'+invBaseCell(x)+'</td><td>'+inp('price',x,ii,70,1)+'</td><td>'+inp('amt',x,ii,80,1)+'</td><td><button class="btn alt" data-ir="del" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'" title="Ta bort raden"'+dis+'>×</button></td></tr>';}).join('')+'</tbody></table></div>'+
+    g.items.map(function(x,ii){return '<tr'+(x.x?' style="opacity:.6"':'')+'><td><input type="checkbox" data-ir="x" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'"'+(x.x?'':' checked')+dis+'></td><td>'+inp('art',x,ii,80)+'</td><td>'+inp('n',x,ii,210)+(x.l?(x.lf?' <span class="flag warn" title="Känd igen från liknande namn: '+esc(x.lf)+'. Kontrollera.">lärd (liknande namn)</span>':' <span class="flag mute" title="Rättad enligt tidigare korrigering">lärd</span>'):'')+'</td><td>'+(x.x?'<span class="tfnote">–</span>':'<select data-lazy="ing" data-ir="ing" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'" style="width:210px'+(x.ing?'':';border-color:var(--bad,#c62828)')+'"'+dis+'><option value="'+esc(x.ing||'')+'">'+esc(x.ing&&LB[x.ing]||'Välj råvara…')+'</option></select>')+'</td><td>'+inp('pack',x,ii,80)+'</td><td>'+inp('q',x,ii,60,1)+'</td><td>'+inp('u',x,ii,44)+'</td><td class="n" style="white-space:nowrap">'+invBaseCell(x)+'</td><td>'+inp('price',x,ii,70,1)+'</td><td>'+inp('amt',x,ii,80,1)+'</td><td><button class="btn alt" data-ir="del" data-p="'+pi+'" data-g="'+gi+'" data-i="'+ii+'" title="Ta bort raden"'+dis+'>×</button></td></tr>';}).join('')+'</tbody></table></div>'+
     '<button class="btn alt" data-ir="add" data-p="'+pi+'" data-g="'+gi+'" style="margin-top:4px"'+dis+'>+ Lägg till rad</button>';
   });
   if(TV.pdfnew&&TV.pdfnew.inv&&TV.pdfnew.inv.p===pi)h+=pdfNewModal();
-  h+='<div style="margin-top:12px"><button class="btn" data-ir="book" data-p="'+pi+'"'+dis+'>Boka leverans</button> <button class="btn alt" data-ir="cancel" data-p="'+pi+'">Avbryt</button><div class="tfnote">Dina rättelser av namn, förpackning, enhet och om raden räknas sparas och görs automatiskt nästa gång en faktura från '+esc(P.name)+' läses in.</div></div></div>';
+  h+='<div style="margin-top:12px"><button class="btn" data-ir="book" data-p="'+pi+'"'+dis+'>Boka leverans</button> <button class="btn alt" data-ir="cancel" data-p="'+pi+'">Avbryt</button><div class="tfnote">Dina rättelser av namn, förpackning, enhet, råvarukoppling och om raden räknas sparas och görs automatiskt nästa gång en faktura från '+esc(P.name)+' läses in. Rader utan artikelnummer känns även igen på liknande namn (samma siffror krävs) och märks då gult.</div></div></div>';
   return h;
 }
 var ICB={el:null,items:[],i:0};
@@ -8639,4 +8652,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796710347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
+<script>window.__BUILD='1796711347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script></body></html>
