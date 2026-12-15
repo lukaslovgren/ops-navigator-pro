@@ -891,6 +891,8 @@ html[data-theme="dark"] .lm{--lc:#1b2a26;--lb:#2c3d38;--lt:#e8efec;--lm:#94a49e;
 .lmk{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none}.lmk.ok{background:var(--lg);color:#fff}.lmk.bad{background:var(--lr);color:#fff}.lmk.no{border:2px solid var(--lb)}
 .lmring{position:relative;display:inline-block;flex:none}.lmring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.lmring b{font-size:30px;font-weight:800}.lmring span{font-size:11px;color:var(--lm)}
 .lmring0{margin-bottom:12px}
+.lmring svg{overflow:visible}.lmring .lmhalo{opacity:0;transform-box:view-box;transform-origin:50px 50px}.lmring.lmcel svg{animation:lmpulse .6s ease-out}.lmring.lmcel .lmhalo{animation:lmhalo 1s ease-out}
+@keyframes lmpulse{0%{transform:scale(1)}40%{transform:scale(1.12)}70%{transform:scale(.97)}100%{transform:scale(1)}}@keyframes lmhalo{0%{transform:scale(1);opacity:.6;stroke-width:8}100%{transform:scale(1.42);opacity:0;stroke-width:1}}
 .lmpillm{display:inline-block;background:var(--lc);border-radius:99px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--lg)}
 .lmhd{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:10px}.lmsub{font-size:13px;font-weight:700;color:var(--lg);margin-top:4px}
 .lmsegs{display:flex;gap:6px;width:100%}.lmsegs i{flex:1;height:5px;border-radius:9px;background:var(--lrt)}.lmsegs i.ok{background:var(--lg)}.lmsegs i.bad{background:#efb4ae}
@@ -8717,8 +8719,11 @@ function startUnit(){
   }
   function apply(el,key,now){
     var a=ST[key];if(!a||!a.started)return true;
-    var r=cur(a,now);draw(el,r.done?a.to:r.v,a.to);return r.done;
+    var r=cur(a,now);draw(el,r.done?a.to:r.v,a.to);
+    if(r.done&&!a.cel&&!isBar(el)){a.cel=1;var tt=+el.getAttribute('data-t')||4;if(a.to>=tt&&tt>0)celebrate(el);}
+    return r.done;
   }
+  function celebrate(el){try{var sv=el.querySelector('svg');if(!sv)return;if(!sv.querySelector('.lmhalo')){var h=document.createElementNS('http://www.w3.org/2000/svg','circle');h.setAttribute('class','lmhalo');h.setAttribute('cx','50');h.setAttribute('cy','50');h.setAttribute('r','42');h.setAttribute('fill','none');h.setAttribute('stroke','var(--lg)');h.setAttribute('stroke-width','8');sv.insertBefore(h,sv.firstChild);}el.classList.remove('lmcel');void el.offsetWidth;el.classList.add('lmcel');setTimeout(function(){el.classList.remove('lmcel');},1100);}catch(e){}}
   function all(){return [].slice.call(document.querySelectorAll('.lmring,.lmbar i[data-w]')).filter(function(el){return !el.closest('.xwx')&&!el.closest('.xwpop');});}
   function tick(){
     var now=performance.now(),live=false;
@@ -8726,7 +8731,7 @@ function startUnit(){
     if(live)requestAnimationFrame(tick);else looping=false;
   }
   function kick(){if(!looping){looping=true;requestAnimationFrame(tick);}}
-  window._lmFillAll=function(){try{all().forEach(function(el){var key=keyOf(el),t=target(el),a0=ST[key];if(a0&&a0.started&&a0.to===t&&cur(a0,performance.now()).done)return;ST[key]={t0:performance.now()-1e6,from:0,to:t,started:true};if(io)io.unobserve(el);el.setAttribute('data-an','1');draw(el,t,t);});}catch(e){}};
+  window._lmFillAll=function(){try{all().forEach(function(el){var key=keyOf(el),t=target(el),a0=ST[key];if(a0&&a0.started&&a0.to===t&&cur(a0,performance.now()).done)return;ST[key]={t0:performance.now()-1e6,from:0,to:t,started:true,cel:1};if(io)io.unobserve(el);el.setAttribute('data-an','1');draw(el,t,t);});}catch(e){}};
   function begin(el){
     if(document.getElementById('unitpick')){setTimeout(function(){if(document.body.contains(el))begin(el);},250);return;}
     var key=keyOf(el),a=ST[key];
@@ -8824,5 +8829,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796734347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script><script>document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('header.top h1');if(!h||e.target.closest('button,select,a,input'))return;var b=document.querySelector('nav.tabs button[data-v="dash"]');if(b)b.click();});</script>
+<script>window.__BUILD='1796735347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script><script>document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('header.top h1');if(!h||e.target.closest('button,select,a,input'))return;var b=document.querySelector('nav.tabs button[data-v="dash"]');if(b)b.click();});</script>
 </body></html>
