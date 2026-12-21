@@ -24,6 +24,7 @@ html.incopen,html.incopen body{overflow:hidden}
 .incchk{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 12px;cursor:pointer}.incchk input{width:22px;height:22px;accent-color:#2d5a43}
 .incnr{display:flex;gap:8px}.incatts,.incdatts{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px}.incdatts{margin:0 0 16px}.incdatts>b{font-size:13px}
 .incatt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}.incan{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}.incatt .btn{padding:4px 10px;font-size:12px}.incx.sm{width:28px;height:28px;font-size:12px}
+.acct{border-collapse:collapse;font-size:13px}.acct th{font-size:12px;font-weight:600;padding:6px 8px;white-space:nowrap;border-bottom:1px solid var(--line)}.acct td{padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.acct input[type=checkbox]{width:20px;height:20px;accent-color:#2d5a43;cursor:pointer}.acct .btn{padding:3px 8px;font-size:12px}
 .incsum{background:#eef6f1;color:#1b3b2c;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .incerr{color:#b3261e;min-height:1em;margin:4px 0 0}
 .incdoc small{color:var(--muted)}.incdoc h3{margin:2px 0 12px;font-size:20px}
@@ -3242,7 +3243,7 @@ function sinp(k,t,cls){return '<input data-s="'+k+'" data-t="'+(t||'n')+'" class
 
 function renderChrome(){
   setTimeout(fnxBadge,0);
-  $('#tabs').innerHTML=VIEWS.map(function(v){return '<button role="tab" data-v="'+v[0]+'" aria-selected="'+(v[0]==='waste'?(V.view==='tfc'&&TV.sub==='waste'):v[0]==='tfc'?(V.view==='tfc'&&TV.sub!=='waste'):V.view===v[0])+'">'+v[1]+'</button>';}).join('');
+  $('#tabs').innerHTML=VIEWS.filter(function(v){return viewOK(v[0]);}).map(function(v){return '<button role="tab" data-v="'+v[0]+'" aria-selected="'+(v[0]==='waste'?(V.view==='tfc'&&TV.sub==='waste'):v[0]==='tfc'?(V.view==='tfc'&&TV.sub!=='waste'):V.view===v[0])+'">'+v[1]+'</button>';}).join('');
   var show=(V.view==='day'||V.view==='food'||V.view==='tfc'||(V.view==='pl'&&V.plMode!=='rep'));
   $('#months').hidden=!show;
   var yh=$('#yrh');if(yh)yh.textContent=YEAR;
@@ -3358,6 +3359,7 @@ function renderView0(){
   V.mailDate=null;revClose();
   renderChrome();
   var v=$('#view');
+  if(!viewOK(accKey(V.view))){var al=VIEWS.filter(function(x){return viewOK(x[0]);});if(!al.length){v.innerHTML='<div class="panel"><div class="body"><p class="tfnote" style="margin:0">Du har inte åtkomst till någon del av portalen ännu. Kontakta Lukas Lövgren.</p></div></div>';return;}var nk=al[0][0];if(nk==='waste'){V.view='tfc';TV.sub='waste';}else{V.view=nk;if(nk==='tfc'&&TV.sub==='waste')TV.sub='sum';}renderChrome();}
   if(V.view==='over')v.innerHTML=htmlOver();
   else if(V.view==='dash'){v.innerHTML=htmlDash();return;}
   else if(V.view==='day')v.innerHTML=htmlDay();
@@ -3365,7 +3367,7 @@ function renderView0(){
   else if(V.view==='pl')v.innerHTML=htmlPl();
   else if(V.view==='tfc'){v.innerHTML=htmlTfc();tfPaint();tsInit();return;}
   else if(V.view==='staff'){v.innerHTML=htmlStaff();return;}
-  else v.innerHTML=htmlSet();
+  else{v.innerHTML=htmlSet();try{accPaint();}catch(e){}}
   refresh();
 }
 
@@ -3966,7 +3968,7 @@ function htmlOver(){
 
 function htmlSet(){
   var ht=Object.keys(S.ht||{}).sort().filter(function(k){var r=S.ht[k]||{};return r.f!=null||r.h!=null||k===HTNEW;}).map(function(k){return '<tr><td class="c">'+sinp('ht.'+k+'.f')+'</td><td class="c">'+sinp('ht.'+k+'.h')+'</td></tr>';}).join('');
-  return '<div class="grid2">'+htmlOther()+htmlFc()+'<div class="panel"><h2>Resultat</h2><div class="body"><div class="form"><label>Personalkostnad per timme (används även för Labor %)</label><span>'+sinp('plHour')+' <span class="u">kr/tim</span></span><label>Fast personalkostnad per månad (fördelas per dag i Labor %)</label><span>'+sinp('plFixed')+' <span class="u">kr</span></span><label>Franchiseavgift</label><span>'+sinp('franchise','p')+' <span class="u">%</span></span></div></div></div>'
+  return '<div class="grid2">'+accPanel()+htmlOther()+htmlFc()+'<div class="panel"><h2>Resultat</h2><div class="body"><div class="form"><label>Personalkostnad per timme (används även för Labor %)</label><span>'+sinp('plHour')+' <span class="u">kr/tim</span></span><label>Fast personalkostnad per månad (fördelas per dag i Labor %)</label><span>'+sinp('plFixed')+' <span class="u">kr</span></span><label>Franchiseavgift</label><span>'+sinp('franchise','p')+' <span class="u">%</span></span></div></div></div>'
   +'<div class="panel"><h2>Fasta kostnader per månad</h2><div class="body"><p class="note" style="margin-top:0">Startvärden är månadssnitt för januari–augusti 2026 enligt huvudboken (konton 5xxx och 6xxx, utan avskrivningar). Summan används som Övriga kostnader i Resultat för varje månad, och kan skrivas över per månad. Reparationer läggs separat per månad.</p><div class="form">'+fixRows()+'<label><b>Summa fasta kostnader</b></label><span><b data-c="fixtot"></b> <span class="u">kr/mån</span></span></div>'+'<div class="toolbar" style="margin-top:10px"><button class="btn alt" data-fxa="1"'+(canWrite?'':' disabled')+'>+ Lägg till kostnad</button></div>'+fixUpPanel()+'</div></div>'
   +'<div class="panel" style="grid-column:1/-1"><h2>Mål per månad</h2><div class="scroll"><table class="mgt"><thead><tr><th class="l">Månad</th><th>Foodcost (%)</th><th>COMP SALE (%)</th><th>Recensioner (snitt)</th></tr></thead><tbody>'+MONTHS.map(function(n,i){return '<tr><td class="c l">'+n+'</td><td class="c">'+sinp('fcM.'+mk2(i),'p','mgi')+'</td><td class="c">'+sinp('cgM.'+mk2(i),'p','mgi')+'</td><td class="c">'+sinp('rgM.'+mk2(i),'n','mgi')+'</td></tr>';}).join('')+'</tbody></table></div><div class="body"><p class="note" style="margin:0">Fyll i målet för varje månad. Foodcost över målet visas rött. COMP SALE (mot samma dag förra året) och snittbetyg på recensioner visas rött under målet och grönt över. En tom ruta använder grundvärdet som står i rutan (foodcost 20 %, COMP SALE 0 %, recensioner 4,4) tills du skriver ett eget mål.</p></div></div>'
   +'<div class="panel"><h2>Måltimmar</h2><div class="scroll" style="max-height:340px"><table><thead><tr><th>Försäljning från (kr)</th><th>Golvtimmar</th></tr></thead><tbody>'+ht+'</tbody></table></div><div class="body" style="padding-top:8px"><button type="button" class="btn alt" data-htadd="1"'+(canWrite?'':' disabled')+'>+ Lägg till rad</button></div></div></div>'
@@ -6887,6 +6889,7 @@ chBoot();
     if(!bn)return;
     var sel=document.querySelector('#tabs button[aria-selected="true"]'),v=sel?sel.dataset.v:'';
     [].forEach.call(bn.querySelectorAll('button'),function(b){
+      if(b.dataset.mn!=='more'&&window._viewOK)b.hidden=!window._viewOK(b.dataset.mn);
       b.classList.toggle('on',b.dataset.mn===v||(b.dataset.mn==='more'&&['food','tfc','staff','over','set'].indexOf(v)>=0));
     });
   }
@@ -8868,7 +8871,7 @@ var INC_TYPES=[
 var INC_TAIL='\n\nVad som hände:\n\n\nMedarbetaren har informerats om att beteendet inte är acceptabelt och att en upprepning kan leda till ytterligare åtgärder.';
 var INC={list:null,unit:null,q:'',person:null,open:null,f:null,busy:false,msg:''};
 // Behörighet: i dag alla inloggade. Senare styrs detta av roller.
-function incAllowed(){try{return !!(firebase.auth().currentUser)&&canWrite;}catch(e){return false;}}
+function incAllowed(){try{return !!(firebase.auth().currentUser)&&canWrite&&viewOK('staff');}catch(e){return false;}}
 function incType(id){for(var i=0;i<INC_TYPES.length;i++)if(INC_TYPES[i][0]===id)return INC_TYPES[i];return [id,id,''];}
 function incLoad(force){
   if(!db)return;
@@ -9067,6 +9070,69 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='incfi
 document.addEventListener('change',function(e){if(!e.target||e.target.id!=='incwit'||!INC.f)return;var f=INC.f;f.wit=e.target.checked;var w=document.getElementById('incwitw');if(w)w.style.display=f.wit?'flex':'none';var l=document.getElementById('incempl');if(l)l.innerHTML=incEmpLbl(f);var c=document.getElementById('sigemp');if(c){c.getContext('2d').clearRect(0,0,c.width,c.height);c._n=0;}if(f.wit){var n=document.getElementById('incwitn');if(n)n.focus();}});
 document.addEventListener('input',function(e){if(!e.target||e.target.id!=='incwitn'||!INC.f)return;INC.f.witName=e.target.value;var l=document.getElementById('incempl');if(l)l.innerHTML=incEmpLbl(INC.f);});
 
+
+// ---------- Behörigheter per användare (superadmin styr vilka flikar som syns) ----------
+var ACC_SUPER=['l.lovgren@fastfine.com'];
+var ACC={email:'',admin:false,rules:null,users:{},ready:false,started:false,msg:''};
+function accEmail(){try{var u=firebase.auth().currentUser;return u&&u.email?String(u.email).toLowerCase():'';}catch(e){return '';}}
+function accKey(v){return v==='tfc'&&TV.sub==='waste'?'waste':v;}
+function viewOK(k){
+  var em=ACC.email||accEmail();
+  if(ACC_SUPER.indexOf(em)>=0)return true;
+  if(!ACC.ready)return k!=='staff';
+  var r=ACC.rules&&ACC.rules[em];
+  if(!r||!Array.isArray(r.views))return k!=='staff';
+  return r.views.indexOf(k)>=0;
+}
+window._viewOK=viewOK;
+function accInit(){
+  if(ACC.started)return;var em=accEmail();if(!db||!em)return;
+  ACC.started=true;ACC.email=em;ACC.admin=ACC_SUPER.indexOf(em)>=0;
+  try{var u=firebase.auth().currentUser;db.collection('users').doc(u.uid).set({email:em,lastSeen:new Date().toISOString()},{merge:true}).catch(function(){});}catch(e){}
+  db.doc('access/main').onSnapshot(function(s){
+    ACC.rules=(s.exists&&s.data().users)||{};ACC.ready=true;
+    try{renderChrome();renderView();}catch(e){}
+  },function(e){console.error(e);ACC.ready=true;ACC.rules={};try{renderView();}catch(x){}});
+  if(ACC.admin)db.collection('users').onSnapshot(function(s){ACC.users={};s.forEach(function(d){var x=d.data();if(x.email)ACC.users[String(x.email).toLowerCase()]=x.lastSeen||'';});if(V.view==='set')try{accPaint();}catch(e){}},function(){});
+}
+(function(){var n=0,iv=setInterval(function(){if(ACC.started||++n>240){clearInterval(iv);return;}accInit();},500);})();
+function accDefault(){return VIEWS.map(function(v){return v[0];}).filter(function(k){return k!=='staff';});}
+function accPanel(){
+  if(!ACC.admin)return '';
+  return '<div class="panel" style="grid-column:1/-1"><h2>Behörigheter</h2><div class="body"><p class="note" style="margin-top:0">Välj vilka flikar varje inloggning ser. Bara du som superadmin ser den här rutan. Användare utan egna val ser allt utom Personal. Nya inloggningar dyker upp här efter att de loggat in en gång, eller lägg till e-post nedan.</p><div id="accw"></div>'
+   +'<div class="toolbar" style="margin-top:10px;gap:8px"><input id="accnew" type="email" placeholder="namn@exempel.se" autocomplete="off" style="height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:15px;min-width:220px"><button type="button" class="btn alt" data-acc="add">+ Lägg till e-post</button></div></div></div>';
+}
+function accPaint(){
+  var w=document.getElementById('accw');if(!w||!ACC.admin)return;
+  var em={};Object.keys(ACC.users||{}).forEach(function(k){em[k]=1;});Object.keys(ACC.rules||{}).forEach(function(k){em[k]=1;});
+  ACC_SUPER.forEach(function(k){delete em[k];});
+  var list=Object.keys(em).sort();
+  if(!list.length){w.innerHTML='<p class="tfnote">Inga andra användare ännu.</p>';return;}
+  w.innerHTML='<div class="scroll"><table class="acct"><thead><tr><th class="l">Användare</th>'+VIEWS.map(function(v){return '<th>'+esc(v[1])+'</th>';}).join('')+'<th></th></tr></thead><tbody>'
+   +list.map(function(e){var r=ACC.rules[e],vs=(r&&Array.isArray(r.views))?r.views:accDefault();
+     return '<tr><td class="l"><b>'+esc(e)+'</b>'+(r?'':'<br><span class="tfnote">standard</span>')+'</td>'+VIEWS.map(function(v){return '<td class="c"><input type="checkbox" data-acc="tg" data-e="'+esc(e)+'" data-v="'+v[0]+'"'+(vs.indexOf(v[0])>=0?' checked':'')+' aria-label="'+esc(v[1])+'"></td>';}).join('')
+     +'<td class="c"><button type="button" class="btn alt" data-acc="all" data-e="'+esc(e)+'">Alla</button> <button type="button" class="btn alt" data-acc="none" data-e="'+esc(e)+'">Inga</button></td></tr>';}).join('')
+   +'</tbody></table></div>'+(ACC.msg?'<p class="tfnote">'+esc(ACC.msg)+'</p>':'');
+}
+function accSave(e,views){
+  var o={users:{}};o.users[e]={views:views,by:ACC.email,at:new Date().toISOString()};
+  ACC.rules[e]={views:views};accPaint();
+  db.doc('access/main').set(o,{merge:true}).then(function(){ACC.msg='Sparat för '+e+'.';accPaint();}).catch(function(x){ACC.msg='Kunde inte spara ('+(x&&x.code||'fel')+').';accPaint();});
+}
+document.addEventListener('change',function(ev){
+  var c=ev.target;if(!c||!c.matches||!c.matches('input[data-acc="tg"]')||!ACC.admin)return;
+  var e=c.dataset.e,r=ACC.rules[e],vs=((r&&Array.isArray(r.views))?r.views:accDefault()).slice(),k=c.dataset.v,i=vs.indexOf(k);
+  if(c.checked&&i<0)vs.push(k);if(!c.checked&&i>=0)vs.splice(i,1);
+  accSave(e,vs);
+});
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('[data-acc]');if(!b||!ACC.admin||b.tagName==='INPUT')return;
+  var a=b.dataset.acc;
+  if(a==='all'){accSave(b.dataset.e,VIEWS.map(function(v){return v[0];}));}
+  else if(a==='none'){accSave(b.dataset.e,[]);}
+  else if(a==='add'){var n=document.getElementById('accnew'),e=String(n&&n.value||'').trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ACC.msg='Skriv en giltig e-postadress.';accPaint();return;}if(ACC_SUPER.indexOf(e)>=0)return;n.value='';accSave(e,accDefault());}
+});
+
 unitPick(true);
 renderView();
 (async function(){
@@ -9122,7 +9188,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796793347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script><script>document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('header.top h1');if(!h||innerWidth<=760||e.target.closest('#unitnow,button,select,a,input'))return;var b=document.querySelector('nav.tabs button[data-v="dash"]');if(b)b.click();});</script>
+<script>window.__BUILD='1796794347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script><script>document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('header.top h1');if(!h||innerWidth<=760||e.target.closest('#unitnow,button,select,a,input'))return;var b=document.querySelector('nav.tabs button[data-v="dash"]');if(b)b.click();});</script>
 <script>(function(){var sx=0,sy=0,el=null;document.addEventListener('touchstart',function(e){el=null;if(innerWidth>760||!e.touches||e.touches.length!==1)return;var h=e.target.closest&&e.target.closest('.d-head');if(!h||!h.querySelector('.d-wk'))return;el=h;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});document.addEventListener('touchend',function(e){if(!el)return;var h=el;el=null;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;var dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;var b=h.querySelector('.d-wk button[data-dw="'+(dx<0?'1':'-1')+'"]');if(b)b.click();},{passive:true});})();</script>
 <script>(function(){var lb=null,last=0;function mk(){if(lb)return lb;lb=document.createElement('label');lb.setAttribute('aria-hidden','true');lb.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';var i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;lb.appendChild(i);document.body.appendChild(lb);return lb;}function tap(){var n=Date.now();if(n-last<60)return;last=n;try{if(navigator.vibrate){navigator.vibrate(8);return;}var l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';var i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l);}catch(e){}}window._hap=tap;document.addEventListener('click',function(e){if(innerWidth>760||!e.isTrusted)return;var b=e.target.closest&&e.target.closest('button,[role="tab"],a[href],select,summary,[data-mn],[data-v],[data-xgo]');if(!b||b.disabled)return;tap();},true);})();</script>
 
