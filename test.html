@@ -21,6 +21,7 @@ html.incopen,html.incopen body{overflow:hidden}
 .incnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.incnav .btn{min-height:46px;padding:0 18px;font-size:15px}.incnav .btn:not(.alt){background:#2d5a43;color:#fff;border:0}
 .incsig{margin-bottom:12px}.incsl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}.incsl .btn{padding:4px 10px;font-size:12px}
 .incsig canvas{width:100%;height:170px;border:1.5px dashed #9aa8a0;border-radius:12px;background:#fff;touch-action:none;display:block;cursor:crosshair}
+.incchk{display:flex;align-items:center;gap:10px;font-size:14px;margin:0 0 12px;cursor:pointer}.incchk input{width:22px;height:22px;accent-color:#2d5a43}
 .incsum{background:#eef6f1;color:#1b3b2c;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 .incerr{color:#b3261e;min-height:1em;margin:4px 0 0}
 .incdoc small{color:var(--muted)}.incdoc h3{margin:2px 0 12px;font-size:20px}
@@ -8929,13 +8930,16 @@ function incStep(){
   }else if(f.step===4){
     var ty4=incType(f.type);
     incOverlay(incHead('Signera',4)+'<div class="incsum"><b>'+esc(ty4[1])+'</b> · '+esc(incDate(f.date))+' · '+esc(f.name)+'</div>'
-      +'<div class="incsig"><div class="incsl"><span>Medarbetare: <b>'+esc(f.name)+'</b></span><button type="button" class="btn alt" data-inc="clr" data-s="emp">Rensa</button></div><canvas id="sigemp"></canvas></div>'
+      +'<label class="incchk"><input type="checkbox" id="incwit"'+(f.wit?' checked':'')+'> Medarbetaren vill inte signera, ett vittne signerar i stället</label>'
+      +'<label class="incl" id="incwitw" style="display:'+(f.wit?'flex':'none')+'">Vittnets namn<input id="incwitn" autocomplete="off" value="'+esc(f.witName||'')+'" placeholder="Namn på vittnet"></label>'
+      +'<div class="incsig"><div class="incsl"><span id="incempl">'+incEmpLbl(f)+'</span><button type="button" class="btn alt" data-inc="clr" data-s="emp">Rensa</button></div><canvas id="sigemp"></canvas></div>'
       +'<div class="incsig"><div class="incsl"><span>Arbetsledare: <b>'+esc(f.mgr)+'</b></span><button type="button" class="btn alt" data-inc="clr" data-s="mgr">Rensa</button></div><canvas id="sigmgr"></canvas></div>'
       +'<p class="tfnote" style="margin:4px 0 0">Signera med fingret på telefonen eller med skrivplatta/mus på datorn.</p><p class="tfnote incerr" id="incerr"></p>'
       +'<div class="incnav"><button type="button" class="btn alt" data-inc="prev">‹ Tillbaka</button><button type="button" class="btn" data-inc="save">Spara och arkivera</button></div>');
     incSigInit('sigemp');incSigInit('sigmgr');
   }
 }
+function incEmpLbl(f){return f.wit?'Vittne: <b>'+esc(f.witName||'…')+'</b> <span class="tfnote">(medarbetaren vägrade signera)</span>':'Medarbetare: <b>'+esc(f.name)+'</b>';}
 function incSigInit(id){
   var c=document.getElementById(id);if(!c)return;
   var r=c.getBoundingClientRect(),dp=Math.max(1,Math.min(2,window.devicePixelRatio||1));
@@ -8958,9 +8962,10 @@ function incErr(t){var e=document.getElementById('incerr');if(e)e.textContent=t;
 function incSave(){
   var f=INC.f;if(!f||INC.saving)return;
   var se=incSigData('sigemp'),sm=incSigData('sigmgr');
-  if(!se||!sm){incErr('Båda parter behöver signera.');return;}
+  if(f.wit&&!String(f.witName||'').trim()){incErr('Skriv vittnets namn.');return;}
+  if(!se||!sm){incErr(f.wit?'Vittnet och arbetsledaren behöver signera.':'Båda parter behöver signera.');return;}
   var u=UNIT,me='';try{var cu=firebase.auth().currentUser;me=(cu&&(cu.email||cu.uid))||'';}catch(e){}
-  var rec={type:f.type,typeName:incType(f.type)[1],date:f.date,text:f.text,name:f.name,mgr:f.mgr,sigEmp:se,sigMgr:sm,createdAt:new Date().toISOString(),createdBy:me,unit:u};
+  var rec={type:f.type,typeName:incType(f.type)[1],date:f.date,text:f.text,name:f.name,mgr:f.mgr,empRefused:!!f.wit,witness:f.wit?String(f.witName).trim():'',sigEmp:se,sigMgr:sm,createdAt:new Date().toISOString(),createdBy:me,unit:u};
   INC.saving=true;incErr('Sparar…');
   db.collection(up('incidents')).add(rec).then(function(ref){
     INC.saving=false;rec.id=ref.id;if(u===UNIT){(INC.list=INC.list||[]).unshift(rec);INC.person=String(rec.name).trim().toLowerCase();}
@@ -8970,9 +8975,9 @@ function incSave(){
 function incDocHtml(x,pr){
   var ty=incType(x.type);
   return '<div class="incdoc"><div class="incdh"><small>Dokumentation av incident</small><h3>'+esc(x.typeName||ty[1])+'</h3></div>'
-   +'<table class="incmeta"><tr><td>Medarbetare</td><td><b>'+esc(x.name)+'</b></td></tr><tr><td>Datum</td><td>'+esc(incDate(x.date))+'</td></tr><tr><td>Enhet</td><td>'+esc(fnxUnitName?fnxUnitName(x.unit||UNIT):'')+'</td></tr><tr><td>Arbetsledare</td><td>'+esc(x.mgr||'')+'</td></tr><tr><td>Skapad</td><td>'+esc(String(x.createdAt||'').slice(0,16).replace('T',' '))+(x.createdBy?' av '+esc(x.createdBy):'')+'</td></tr></table>'
+   +'<table class="incmeta"><tr><td>Medarbetare</td><td><b>'+esc(x.name)+'</b></td></tr><tr><td>Datum</td><td>'+esc(incDate(x.date))+'</td></tr><tr><td>Enhet</td><td>'+esc(fnxUnitName?fnxUnitName(x.unit||UNIT):'')+'</td></tr><tr><td>Arbetsledare</td><td>'+esc(x.mgr||'')+'</td></tr>'+(x.empRefused?'<tr><td>Signatur</td><td>Medarbetaren vägrade signera. Vittne: '+esc(x.witness||'')+'</td></tr>':'')+'<tr><td>Skapad</td><td>'+esc(String(x.createdAt||'').slice(0,16).replace('T',' '))+(x.createdBy?' av '+esc(x.createdBy):'')+'</td></tr></table>'
    +'<div class="inctxt">'+esc(x.text||'').replace(/\n/g,'<br>')+'</div>'
-   +'<div class="incsigs"><div><img src="'+esc(x.sigEmp||'')+'" alt="Signatur medarbetare"><span>Medarbetare: '+esc(x.name)+'</span></div><div><img src="'+esc(x.sigMgr||'')+'" alt="Signatur arbetsledare"><span>Arbetsledare: '+esc(x.mgr||'')+'</span></div></div></div>';
+   +'<div class="incsigs"><div><img src="'+esc(x.sigEmp||'')+'" alt="Signatur medarbetare"><span>'+(x.empRefused?'Vittne: '+esc(x.witness||''):'Medarbetare: '+esc(x.name))+'</span></div><div><img src="'+esc(x.sigMgr||'')+'" alt="Signatur arbetsledare"><span>Arbetsledare: '+esc(x.mgr||'')+'</span></div></div></div>';
 }
 function incShow(id){
   var x=null;(INC.list||[]).forEach(function(r){if(r.id===id)x=r;});if(!x)return;
@@ -9013,6 +9018,8 @@ document.addEventListener('click',function(e){
 function incGrab(){var f=INC.f;if(!f)return;var t=document.getElementById('inctext'),d=document.getElementById('incdate'),n=document.getElementById('incname'),m=document.getElementById('incmgr');if(t)f.text=t.value;if(d)f.date=d.value;if(n)f.name=n.value.trim();if(m)f.mgr=m.value.trim();}
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='incq'){INC.q=e.target.value;var p=e.target.selectionStart;renderView();var q=document.getElementById('incq');if(q){q.focus();try{q.setSelectionRange(p,p);}catch(z){}}}});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('incov'))incCloseOv();});
+document.addEventListener('change',function(e){if(!e.target||e.target.id!=='incwit'||!INC.f)return;var f=INC.f;f.wit=e.target.checked;var w=document.getElementById('incwitw');if(w)w.style.display=f.wit?'flex':'none';var l=document.getElementById('incempl');if(l)l.innerHTML=incEmpLbl(f);var c=document.getElementById('sigemp');if(c){c.getContext('2d').clearRect(0,0,c.width,c.height);c._n=0;}if(f.wit){var n=document.getElementById('incwitn');if(n)n.focus();}});
+document.addEventListener('input',function(e){if(!e.target||e.target.id!=='incwitn'||!INC.f)return;INC.f.witName=e.target.value;var l=document.getElementById('incempl');if(l)l.innerHTML=incEmpLbl(INC.f);});
 
 unitPick(true);
 renderView();
@@ -9069,7 +9076,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();var 
 window.addEventListener('scroll',function(){if(!m)return;if(Date.now()-m._t<600)return;if(Math.abs(window.scrollY-m._y)>60)close();},{passive:true});window.addEventListener('resize',function(){if(m&&window.innerWidth>760)close();});})();
 </script>
 
-<script>window.__BUILD='1796786347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script><script>document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('header.top h1');if(!h||innerWidth<=760||e.target.closest('#unitnow,button,select,a,input'))return;var b=document.querySelector('nav.tabs button[data-v="dash"]');if(b)b.click();});</script>
+<script>window.__BUILD='1796787347';(function(){var done=0;function chk(){if(done)return;try{var f=document.activeElement;if(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;if(document.getElementById('unitpick')){setTimeout(chk,2500);return;}fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=/__BUILD='(\d+)'/.exec(t);if(m&&m[1]!==window.__BUILD&&+m[1]>+window.__BUILD){var k='bld'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');done=1;try{if(window._pickDone)sessionStorage.setItem('skipPick','1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}}setTimeout(chk,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(chk,800);});})();</script><script>document.addEventListener('click',function(e){var h=e.target.closest&&e.target.closest('header.top h1');if(!h||innerWidth<=760||e.target.closest('#unitnow,button,select,a,input'))return;var b=document.querySelector('nav.tabs button[data-v="dash"]');if(b)b.click();});</script>
 <script>(function(){var sx=0,sy=0,el=null;document.addEventListener('touchstart',function(e){el=null;if(innerWidth>760||!e.touches||e.touches.length!==1)return;var h=e.target.closest&&e.target.closest('.d-head');if(!h||!h.querySelector('.d-wk'))return;el=h;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});document.addEventListener('touchend',function(e){if(!el)return;var h=el;el=null;var t=e.changedTouches&&e.changedTouches[0];if(!t)return;var dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;var b=h.querySelector('.d-wk button[data-dw="'+(dx<0?'1':'-1')+'"]');if(b)b.click();},{passive:true});})();</script>
 <script>(function(){var lb=null,last=0;function mk(){if(lb)return lb;lb=document.createElement('label');lb.setAttribute('aria-hidden','true');lb.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none';var i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;lb.appendChild(i);document.body.appendChild(lb);return lb;}function tap(){var n=Date.now();if(n-last<60)return;last=n;try{if(navigator.vibrate){navigator.vibrate(8);return;}var l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';var i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l);}catch(e){}}window._hap=tap;document.addEventListener('click',function(e){if(innerWidth>760||!e.isTrusted)return;var b=e.target.closest&&e.target.closest('button,[role="tab"],a[href],select,summary,[data-mn],[data-v],[data-xgo]');if(!b||b.disabled)return;tap();},true);})();</script>
 
